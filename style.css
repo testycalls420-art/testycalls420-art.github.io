@@ -147,3 +147,51 @@ section.hero { padding-top: 120px; }
 /* TL-SONGLINKS: small link arrow beside each song */
 #plList li .plLink { margin-left: 8px; color: #ff5500; text-decoration: none; font-size: 0.85rem; }
 #plList li .plLink:hover { color: #fff; }
+
+/* TL-PHONE: phone friendly layout, only on small screens */
+html, body { overflow-x: hidden; }
+img, svg { max-width: 100%; }
+
+@media (max-width: 700px) {
+  nav { padding: 10px 14px; flex-wrap: wrap; gap: 6px; }
+  nav a { margin-left: 12px; font-size: 0.9rem; }
+  .nav-logo { height: 30px; }
+  .logo { letter-spacing: 2px; font-size: 0.85rem; gap: 8px; }
+
+  section { padding: 40px 16px; }
+  section.hero { padding: 100px 12px 60px; }
+  .hero-logo { width: 180px; max-width: 55%; }
+  .hero h1 { font-size: 2.2rem; letter-spacing: 4px; }
+  .btn { padding: 12px 24px; }
+
+  .wallscene { width: 100% !important; height: 260px !important; transform-origin: top center; }
+  .wallscene svg { width: 100% !important; height: auto !important; }
+
+  .mark, .cat-view { max-width: 100%; }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .card .img, .tab-card .img { height: 190px; }
+  .soon { height: 170px; }
+
+  .contact-info { grid-template-columns: 1fr; gap: 14px; margin: 20px auto; }
+  .contact-links { flex-direction: column; align-items: center; }
+  .contact-links .btn { width: 100%; max-width: 320px; text-align: center; }
+
+  .modal { padding: 10px; align-items: flex-start; overflow-y: auto; }
+  .modal-box { padding: 18px; gap: 16px; }
+  .m-img { flex-basis: 100%; height: 260px; }
+  .m-info { flex-basis: 100%; }
+
+  #plPanel { gap: 8px; padding: 6px 8px; flex-wrap: wrap; }
+  #plCtrl button { padding: 8px 12px; }
+  #plList { flex: 1 1 100%; order: 3; padding-bottom: 2px; }
+  #plList li { font-size: 0.72rem; padding: 6px 10px; }
+  body { padding-bottom: 110px; }
+
+  #tlFloaters img { max-width: 40px; }
+}
+
+@media (max-width: 400px) {
+  nav a { margin-left: 8px; font-size: 0.8rem; }
+  .hero h1 { font-size: 1.8rem; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
