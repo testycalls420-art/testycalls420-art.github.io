@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bastard_flows</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="meltFilter" x="-20%" y="-20%" width="140%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025 0.002" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G">
+        <animate attributeName="scale" values="60;160;60" dur="9s" repeatCount="indefinite"/>
+      </feDisplacementMap>
+    </filter>
+  </svg>
+  <div id="melt"></div>
+
+  <nav>
+    <span class="logo">BASTARD_FLOWS</span>
+    <div>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>BASTARD_FLOWS</h1>
+    <p>Trust no one. Wear it your way.</p>
+    <a class="btn" href="#shop">Shop now</a>
+  </section>
+
+  <section id="shop">
+    <h2>Collection</h2>
+
+    <div class="mark">
+      <h3 class="mark-title">TrustLess Mark 1</h3>
+      <div class="grid">
+        <div class="card">
+          <div class="img"><img src="logo-white.png" alt="bastard_flows"></div>
+          <h3>Hoodie</h3>
+          <div class="swatches"></div>
+        </div>
+        <div class="card">
+          <div class="img"><img src="logo-white.png" alt="bastard_flows"></div>
+          <h3>Pants</h3>
+          <div class="swatches"></div>
+        </div>
+        <div class="card">
+          <div class="img"><img src="logo-white.png" alt="bastard_flows"></div>
+          <h3>Cargo Pants</h3>
+          <div class="swatches"></div>
+        </div>
+        <div class="tab-card" id="teeTab">
+          <div class="img"><img src="logo-white.png" alt="bastard_flows"></div>
+          <h3>T-Shirts</h3>
+          <p class="view">View 3 styles &rarr;</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tees-view">
+      <button id="teeBack" class="btn">&larr; Back to Mark 1</button>
+      <h3 class="mark-title">TrustLess Mark 1 - T-Shirts</h3>
+      <div class="grid">
+        <div class="card tee" data-photo="box-tshirt.jpeg">
+          <div class="img"><img class="tee-photo" src="box-tshirt.jpeg" alt="bastard_flows oversized boxy tee"><div class="tee-tint"></div><img class="tee-logo" src="logo-white.png" alt="bastard_flows logo"></div>
+          <h3>Oversized Boxy Tee</h3>
+          <p class="desc">A relaxed, wide cut with dropped shoulders and a boxy hem. Heavyweight cotton, built for comfort without compromise.</p>
+          <div class="swatches"></div>
+        </div>
+        <div class="card">
+          <div class="img"><img src="logo-white.png" alt="bastard_flows"></div>
+          <h3>Classic Crew Neck Tee</h3>
+          <div class="swatches"></div>
+        </div>
+        <div class="card">
+          <div class="img"><img src="logo-white.png" alt="bastard_flows"></div>
+          <h3>Long Sleeve Tee</h3>
+          <div class="swatches"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark">
+      <h3 class="mark-title">Mark 2: Ouroboros</h3>
+      <div class="soon"><div class="spinner"></div><p>Coming soon</p></div>
+    </div>
+
+    <div class="mark">
+      <h3 class="mark-title">Mark 3: Ramesses 3</h3>
+      <div class="soon"><div class="spinner"></div><p>Coming soon</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>We make clothing designed to suit you better. Comfort should never come with a price, so we build every piece to feel as good as it looks, without compromise. Our work is guided by a simple belief: that when people feel at ease in what they wear, they carry themselves differently, and the world around them looks a little better for it. We strive to improve the view, one person at a time.</p>
+    <p>Trust no one. Wear it your way.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Order or ask us anything.</p>
+    <div class="contact-links">
+      <a class="btn" href="https://www.instagram.com/trustless_wear" target="_blank">Instagram @trustless_wear</a>
+      <a class="btn" href="https://wa.me/27681931776" target="_blank">WhatsApp +27 68 193 1776</a>
+    </div>
+  </section>
+
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <button id="mClose" class="close">&times;</button>
+      <div id="mBox" class="m-img"><img id="mImg" src="logo-white.png" alt=""></div>
+      <div class="m-info">
+        <h2 id="mName"></h2>
+        <p id="mColour"></p>
+        <div id="mDots" class="swatches"></div>
+        <label>Size
+          <select id="mSize">
+            <option>S</option>
+            <option selected>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+        </label>
+        <a id="mOrder" class="btn" target="_blank" href="#">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

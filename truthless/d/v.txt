@@ -1,0 +1,605 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\WINDOWS\system32> Set-Location -Path "D:\truthless"
+>> $file = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $file)) {
+>>     Write-Host "style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $current = Get-Content $file -Raw
+>>
+>> if ($current -match "TL-NOHERO") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $file "$file.hero.bak" -Force
+>>
+>> $css = @'
+>>
+>> /* TL-NOHERO: hero section hidden */
+>> .hero { display: none !important; }
+>> #shop { padding-top: 40px; }
+>> '@
+>>
+>> Add-Content -Path $file -Value $css -Encoding UTF8
+>> Write-Host "Done. The hero is hidden. Backup saved as style.css.hero.bak" -ForegroundColor Green
+Done. The hero is hidden. Backup saved as style.css.hero.bak
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $file = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $file)) {
+>>     Write-Host "style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $current = Get-Content $file -Raw
+>>
+>> # Step 1: bring the hero back
+>> $current = $current -replace "(?s)\r?\n/\* TL-NOHERO: hero section hidden \*/.*?#shop \{ padding-top: 40px; \}\r?\n", "`n"
+>>
+>> if ($current -match "TL-NOCARDLOGO") {
+>>     Set-Content -Path $file -Value $current -Encoding UTF8
+>>     Write-Host "Hero restored. Card logos were already hidden." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $file "$file.cards.bak" -Force
+>>
+>> # Step 2: hide the logo inside the clothing cards only
+>> $css = @'
+>>
+>> /* TL-NOCARDLOGO: no logo inside the collection and style cards */
+>> .card .img img, .tab-card .img img { display: none !important; }
+>> '@
+>>
+>> Set-Content -Path $file -Value ($current + $css) -Encoding UTF8
+>> Write-Host "Done. Hero is back and the card logos are gone. Backup saved as style.css.cards.bak" -ForegroundColor Green
+Done. Hero is back and the card logos are gone. Backup saved as style.css.cards.bak
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $html = Join-Path (Get-Location).Path "index.html"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $html) -or -not (Test-Path $css)) {
+>>     Write-Host "index.html or style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $h = Get-Content $html -Raw
+>>
+>> if ($h -match "TL-PLAYLIST") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $html "$html.music.bak" -Force
+>> Copy-Item $css "$css.music.bak" -Force
+>>
+>> $panel = @'
+>> <!-- TL-PLAYLIST -->
+>> <div id="plPanel">
+>>   <div id="plHead">&#9835; Playlist</div>
+>>   <div id="plNow">Pick a song</div>
+>>   <div id="plCtrl">
+>>     <button type="button" id="plBack" aria-label="Back">&#9664;&#9664;</button>
+>>     <button type="button" id="plPlay" aria-label="Play or pause">&#9654;</button>
+>>     <button type="button" id="plNext" aria-label="Skip">&#9654;&#9654;</button>
+>>   </div>
+>>   <ul id="plList"></ul>
+>> </div>
+>> <iframe id="plFrame" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Ftoxic-spiter%2Facid-tripping-ft-at0m-x&auto_play=false&hide_related=true&show_comments=false&show_user=false&visual=false" width="100" height="100" allow="autoplay" style="position:fixed;left:-9999px;bottom:0;border:0;" title="playlist"></iframe>
+>> <script>
+>> /* TL-PLAYLIST: songs only play when clicked */
+>> (function () {
+>>   var songs = [
+>>     { name: 'Acid Tripping', url: 'https://soundcloud.com/toxic-spiter/acid-tripping-ft-at0m-x' },
+>>     { name: 'G33ked (prod. Gkeyz)', url: 'https://soundcloud.com/user-808944260/g33ked-prod-gkeyz' },
+>>     { name: 'Beurzerk w/ Park', url: 'https://soundcloud.com/leejonescory/beurzerk-w-park-asianwokstar' },
+>>     { name: 'Memories Die', url: 'https://soundcloud.com/user-516497385/06-memories-die' },
+>>     { name: 'G Kid - I Dont Wanna Rock With', url: 'https://soundcloud.com/hella-yeezy/g-kid-i-dont-wanna-rock-with' }
+>>   ];
+>>   var frame = document.getElementById('plFrame');
+>>   var list = document.getElementById('plList');
+>>   var now = document.getElementById('plNow');
+>>   var playBtn = document.getElementById('plPlay');
+>>   if (!frame || !window.SC) { return; }
+>>   var widget = SC.Widget(frame);
+>>   var index = -1, playing = false, ready = false;
+>>
+>>   songs.forEach(function (s, i) {
+>>     var li = document.createElement('li');
+>>     li.textContent = s.name;
+>>     li.addEventListener('click', function () { choose(i); });
+>>     list.appendChild(li);
+>>   });
+>>
+>>   function mark() {
+>>     Array.prototype.forEach.call(list.children, function (li, i) {
+>>       li.className = i === index ? 'on' : '';
+>>     });
+>>     now.textContent = index >= 0 ? songs[index].name : 'Pick a song';
+>>   }
+>>
+>>   function choose(i) {
+>>     if (i < 0) { i = songs.length - 1; }
+>>     if (i >= songs.length) { i = 0; }
+>>     index = i;
+>>     mark();
+>>     widget.load(songs[i].url, { auto_play: true, hide_related: true, show_comments: false, show_user: false, visual: false });
+>>     widget.setVolume(40);
+>>   }
+>>
+>>   widget.bind(SC.Widget.Events.READY, function () { ready = true; widget.setVolume(40); });
+>>   widget.bind(SC.Widget.Events.PLAY, function () { playing = true; playBtn.innerHTML = '&#10074;&#10074;'; });
+>>   widget.bind(SC.Widget.Events.PAUSE, function () { playing = false; playBtn.innerHTML = '&#9654;'; });
+>>   widget.bind(SC.Widget.Events.FINISH, function () { choose(index + 1); });
+>>
+>>   document.getElementById('plNext').addEventListener('click', function () { choose(index < 0 ? 0 : index + 1); });
+>>   document.getElementById('plBack').addEventListener('click', function () { choose(index < 0 ? 0 : index - 1); });
+>>   playBtn.addEventListener('click', function () {
+>>     if (index < 0) { choose(0); return; }
+>>     if (playing) { widget.pause(); } else { widget.play(); }
+>>   });
+>> })();
+>> </script>
+>> '@
+>>
+>> # take out the old hidden player and the old Play button so nothing auto-starts
+>> $h = $h -replace '(?s)<iframe id="scPlayer".*?</iframe>', ''
+>> $h = $h -replace '(?s)<button id="musicBtn".*?</button>', ''
+>> $h = $h -replace '</body>', ($panel + "`n</body>")
+>> Set-Content -Path $html -Value $h -Encoding UTF8
+>>
+>> $style = @'
+>>
+>> /* TL-PLAYLIST: playlist panel */
+>> #plPanel { position: fixed; bottom: 18px; left: 18px; z-index: 20; width: 230px; background: rgba(0,0,0,0.92); border: 1px solid #555; padding: 12px; text-align: left; }
+>> #plHead { letter-spacing: 3px; text-transform: uppercase; font-size: 0.7rem; color: #aaa; margin-bottom: 8px; }
+>> #plNow { font-size: 0.85rem; margin-bottom: 10px; min-height: 1.2em; }
+>> #plCtrl { display: flex; gap: 8px; margin-bottom: 10px; }
+>> #plCtrl button { flex: 1; padding: 8px 0; background: #111; color: #fff; border: 1px solid #555; cursor: pointer; font-size: 0.8rem; }
+>> #plCtrl button:hover { border-color: #fff; }
+>> #plList { list-style: none; margin: 0; padding: 0; max-height: 150px; overflow-y: auto; }
+>> #plList li { padding: 7px 6px; font-size: 0.8rem; color: #bbb; cursor: pointer; border-top: 1px solid #222; }
+>> #plList li:hover { color: #fff; background: #111; }
+>> #plList li.on { color: #fff; background: #1a1a1a; border-left: 2px solid #fff; }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. Playlist added. Backups saved as index.html.music.bak and style.css.music.bak" -ForegroundColor Green
+Done. Playlist added. Backups saved as index.html.music.bak and style.css.music.bak
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $html = Join-Path (Get-Location).Path "index.html"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $html) -or -not (Test-Path $css)) {
+>>     Write-Host "index.html or style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $h = Get-Content $html -Raw
+>>
+>> if ($h -notmatch "TL-PLAYLIST") {
+>>     Write-Host "Run the playlist panel block first." -ForegroundColor Red
+>>     return
+>> }
+>>
+>> if ($h -match "TL-BAR") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $html "$html.bar.bak" -Force
+>> Copy-Item $css "$css.bar.bak" -Force
+>>
+>> # give Beurzerk its own volume and use it whenever a song loads or becomes ready
+>> $h = $h.Replace("{ name: 'Beurzerk w/ Park', url: 'https://soundcloud.com/leejonescory/beurzerk-w-park-asianwokstar' }", "{ name: 'Beurzerk w/ Park', url: 'https://soundcloud.com/leejonescory/beurzerk-w-park-asianwokstar', vol: 20 }")
+>> $h = $h.Replace("widget.setVolume(40);" + "`n  }", "widget.setVolume(songs[i].vol || 40);" + "`n  }")
+>> $h = $h.Replace("widget.bind(SC.Widget.Events.READY, function () { ready = true; widget.setVolume(40); });", "widget.bind(SC.Widget.Events.READY, function () { ready = true; widget.setVolume(index >= 0 ? (songs[index].vol || 40) : 40); });" + "`n  widget.bind(SC.Widget.Events.PLAY, function () { widget.setVolume(index >= 0 ? (songs[index].vol || 40) : 40); });")
+>> $h = $h.Replace("<!-- TL-PLAYLIST -->", "<!-- TL-PLAYLIST --><!-- TL-BAR -->")
+>> Set-Content -Path $html -Value $h -Encoding UTF8
+>>
+>> $style = @'
+>>
+>> /* TL-BAR: playlist across the bottom of the screen */
+>> #plPanel { left: 0; right: 0; bottom: 0; width: 100%; display: flex; align-items: center; gap: 18px; padding: 8px 18px; border: none; border-top: 1px solid #555; }
+>> #plHead { margin: 0; white-space: nowrap; }
+>> #plNow { margin: 0; min-width: 160px; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+>> #plCtrl { margin: 0; flex: 0 0 auto; }
+>> #plCtrl button { padding: 8px 16px; flex: none; }
+>> #plList { flex: 1 1 auto; display: flex; gap: 8px; max-height: none; overflow-x: auto; overflow-y: hidden; }
+>> #plList li { border: 1px solid #333; border-top: 1px solid #333; white-space: nowrap; padding: 7px 12px; }
+>> #plList li.on { border: 1px solid #fff; }
+>> body { padding-bottom: 64px; }
+>> @media (max-width: 700px) { #plHead, #plNow { display: none; } }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. Playlist is a bottom bar and Beurzerk is at half volume. Backups saved as .bar.bak" -ForegroundColor Green
+Done. Playlist is a bottom bar and Beurzerk is at half volume. Backups saved as .bar.bak
+PS D:\truthless> ^C
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $html = Join-Path (Get-Location).Path "index.html"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $html) -or -not (Test-Path $css)) {
+>>     Write-Host "index.html or style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $h = Get-Content $html -Raw
+>>
+>> if ($h -notmatch "TL-PLAYLIST") {
+>>     Write-Host "Run the playlist panel block first." -ForegroundColor Red
+>>     return
+>> }
+>>
+>> if ($h -match "TL-REACT") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $html "$html.react.bak" -Force
+>> Copy-Item $css "$css.react.bak" -Force
+>>
+>> $js = @'
+>> <script>
+>> /* TL-REACT: figure pulses and eyes change colour with the music */
+>> (function () {
+>>   var BPM = 140;
+>>   var frame = document.getElementById('plFrame');
+>>   var svg = document.querySelector('.wallscene svg');
+>>   var logo = document.querySelector('.wallscene .neonlogo');
+>>   if (!frame || !svg || !window.SC) { return; }
+>>   var widget = SC.Widget(frame);
+>>   var eyes = [];
+>>   svg.querySelectorAll('circle').forEach(function (c) {
+>>     var cx = parseFloat(c.getAttribute('cx')), cy = parseFloat(c.getAttribute('cy'));
+>>     if (cy === 134 && (cx === 238 || cx === 282)) { eyes.push(c); }
+>>   });
+>>   var colours = ['#ff0000', '#ff7a00', '#ffee00', '#00ff66', '#00e5ff', '#3a5bff', '#c400ff', '#ff00aa', '#ffffff'];
+>>   var ci = 0, timer = null, playing = false;
+>>
+>>   function beat() {
+>>     ci = (ci + 1) % colours.length;
+>>     var col = colours[ci];
+>>     eyes.forEach(function (c) {
+>>       c.style.fill = col;
+>>       c.style.transition = 'fill 0.08s';
+>>     });
+>>     if (logo) {
+>>       logo.classList.remove('tlKick');
+>>       void logo.offsetWidth;
+>>       logo.classList.add('tlKick');
+>>     }
+>>   }
+>>
+>>   function start() {
+>>     if (timer) { return; }
+>>     beat();
+>>     timer = setInterval(beat, 60000 / BPM);
+>>   }
+>>
+>>   function stop() {
+>>     if (timer) { clearInterval(timer); timer = null; }
+>>     eyes.forEach(function (c) { c.style.fill = ''; });
+>>     if (logo) { logo.classList.remove('tlKick'); }
+>>   }
+>>
+>>   widget.bind(SC.Widget.Events.PLAY, start);
+>>   widget.bind(SC.Widget.Events.PAUSE, stop);
+>>   widget.bind(SC.Widget.Events.FINISH, stop);
+>> })();
+>> </script>
+>> '@
+>>
+>> $h = $h -replace '</body>', ($js + "`n</body>")
+>> Set-Content -Path $html -Value $h -Encoding UTF8
+>>
+>> $style = @'
+>>
+>> /* TL-REACT: logo kick on the beat */
+>> @keyframes tlKick { 0% { transform: translateX(-50%) scale(1.45); } 100% { transform: translateX(-50%) scale(1); } }
+>> .wallscene .neonlogo.tlKick { animation: neonPulse 3.2s ease-in-out infinite, tlKick 0.28s ease-out 1; filter: brightness(0) saturate(100%) invert(14%) sepia(98%) saturate(7400%) hue-rotate(358deg) brightness(135%) drop-shadow(0 0 8px #ff1a1a) drop-shadow(0 0 22px #ff0000) drop-shadow(0 0 44px #ff0000); }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. The figure now reacts when a song plays. Backups saved as .react.bak" -ForegroundColor Green
+Done. The figure now reacts when a song plays. Backups saved as .react.bak
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $css)) {
+>>     Write-Host "style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $current = Get-Content $css -Raw
+>>
+>> if ($current -match "TL-SPONSROW") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $css "$css.spons.bak" -Force
+>>
+>> $style = @'
+>>
+>> /* TL-SPONSROW: sponsor circles in a row under the nav links */
+>> nav { position: sticky; top: 0; z-index: 30; }
+>> .sponsor-rail { position: fixed !important; top: 66px !important; left: auto !important; right: 0 !important; width: auto !important; flex-direction: row !important; gap: 10px !important; z-index: 25; }
+>> .sponsor-rail.left { right: 50% !important; padding-right: 5px; }
+>> .sponsor-rail.right { right: auto !important; left: 50% !important; padding-left: 5px; }
+>> .sponsor-rail.left { flex-direction: row-reverse !important; }
+>> .sponsor-slot { width: 64px !important; height: 64px !important; padding: 4px !important; font-size: 0.45rem !important; letter-spacing: 1px !important; flex: 0 0 auto; }
+>> .sponsor-sc { font-size: 0.45rem !important; }
+>> section.hero { padding-top: 120px; }
+>> @media (max-width: 1250px) { .sponsor-rail { display: flex !important; } }
+>> @media (max-width: 700px) { .sponsor-slot { width: 48px !important; height: 48px !important; font-size: 0.35rem !important; } .sponsor-rail { top: 62px !important; } }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. Sponsors now sit in a row under the nav links. Backup saved as style.css.spons.bak" -ForegroundColor Green
+Done. Sponsors now sit in a row under the nav links. Backup saved as style.css.spons.bak
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $css)) {
+>>     Write-Host "style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $current = Get-Content $css -Raw
+>>
+>> if ($current -match "TL-SPONSROW") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $css "$css.spons.bak" -Force
+>>
+>> $style = @'
+>>
+>> /* TL-SPONSROW: sponsor circles in a row under the nav links */
+>> nav { position: sticky; top: 0; z-index: 30; }
+>> .sponsor-rail { position: fixed !important; top: 66px !important; left: auto !important; right: 0 !important; width: auto !important; flex-direction: row !important; gap: 10px !important; z-index: 25; }
+>> .sponsor-rail.left { right: 50% !important; padding-right: 5px; }
+>> .sponsor-rail.right { right: auto !important; left: 50% !important; padding-left: 5px; }
+>> .sponsor-rail.left { flex-direction: row-reverse !important; }
+>> .sponsor-slot { width: 64px !important; height: 64px !important; padding: 4px !important; font-size: 0.45rem !important; letter-spacing: 1px !important; flex: 0 0 auto; }
+>> .sponsor-sc { font-size: 0.45rem !important; }
+>> section.hero { padding-top: 120px; }
+>> @media (max-width: 1250px) { .sponsor-rail { display: flex !important; } }
+>> @media (max-width: 700px) { .sponsor-slot { width: 48px !important; height: 48px !important; font-size: 0.35rem !important; } .sponsor-rail { top: 62px !important; } }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. Sponsors now sit in a row under the nav links. Backup saved as style.css.spons.bak" -ForegroundColor Green
+Already updated. Nothing to do.
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $css)) {
+>>     Write-Host "style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $current = Get-Content $css -Raw
+>>
+>> if ($current -match "TL-NARROWMARK") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $css "$css.marks.bak" -Force
+>>
+>> $style = @'
+>>
+>> /* TL-NARROWMARK: mark sections narrower and centred */
+>> .mark, .cat-view { max-width: 760px; margin-left: auto; margin-right: auto; }
+>> #shop { padding-left: 20px; padding-right: 20px; }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. Mark sections are narrower and centred. Backup saved as style.css.marks.bak" -ForegroundColor Green
+Done. Mark sections are narrower and centred. Backup saved as style.css.marks.bak
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $html = Join-Path (Get-Location).Path "index.html"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $html) -or -not (Test-Path $css)) {
+>>     Write-Host "index.html or style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $h = Get-Content $html -Raw
+>>
+>> if ($h -notmatch "TL-FLOATERS") {
+>>     Write-Host "Run the floating logos block first." -ForegroundColor Red
+>>     return
+>> }
+>>
+>> if ($h -match "TL-NOTEXT") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $html "$html.notext.bak" -Force
+>> Copy-Item $css "$css.notext.bak" -Force
+>>
+>> # mark the script so it is not applied twice
+>> $h = $h.Replace("/* TL-FLOATERS: small logos drifting in the background */", "/* TL-FLOATERS: small logos drifting in the background */ /* TL-NOTEXT */")
+>> Set-Content -Path $html -Value $h -Encoding UTF8
+>>
+>> $style = @'
+>>
+>> /* TL-NOTEXT: show only the trident, crop off the lettering */
+>> #tlFloaters img { object-fit: cover; object-position: 50% 0%; aspect-ratio: 1 / 1.1; clip-path: inset(0 0 38% 0); }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. Floating logos are now just the trident. Backups saved as .notext.bak" -ForegroundColor Green
+Run the floating logos block first.
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $html = Join-Path (Get-Location).Path "index.html"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $html) -or -not (Test-Path $css)) {
+>>     Write-Host "index.html or style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $h = Get-Content $html -Raw
+>>
+>> if ($h -notmatch "TL-FLOATERS") {
+>>     Write-Host "Run the floating logos block first." -ForegroundColor Red
+>>     return
+>> }
+>>
+>> if ($h -match "TL-NOTEXT") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $html "$html.notext.bak" -Force
+>> Copy-Item $css "$css.notext.bak" -Force
+>>
+>> # mark the script so it is not applied twice
+>> $h = $h.Replace("/* TL-FLOATERS: small logos drifting in the background */", "/* TL-FLOATERS: small logos drifting in the background */ /* TL-NOTEXT */")
+>> Set-Content -Path $html -Value $h -Encoding UTF8
+>>
+>> $style = @'
+>>
+>> /* TL-NOTEXT: show only the trident, crop off the lettering */
+>> #tlFloaters img { object-fit: cover; object-position: 50% 0%; aspect-ratio: 1 / 1.1; clip-path: inset(0 0 38% 0); }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. Floating logos are now just the trident. Backups saved as .notext.bak" -ForegroundColor Green
+Run the floating logos block first.
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $html = Join-Path (Get-Location).Path "index.html"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $html) -or -not (Test-Path $css)) {
+>>     Write-Host "index.html or style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $h = Get-Content $html -Raw
+>>
+>> if ($h -match "TL-FLOATERS") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $html "$html.float2.bak" -Force
+>> Copy-Item $css "$css.float2.bak" -Force
+>>
+>> $js = @'
+>> <script>
+>> /* TL-FLOATERS: small trident logos drifting in the background */
+>> (function () {
+>>   var box = document.createElement('div');
+>>   box.id = 'tlFloaters';
+>>   var count = 12;
+>>   for (var i = 0; i < count; i++) {
+>>     var img = document.createElement('img');
+>>     img.src = 'truthless-logo-white.png';
+>>     img.alt = '';
+>>     var size = 26 + Math.random() * 46;
+>>     img.style.width = size + 'px';
+>>     img.style.left = (Math.random() * 96) + '%';
+>>     img.style.top = (Math.random() * 92) + '%';
+>>     img.style.opacity = (0.08 + Math.random() * 0.14).toFixed(2);
+>>     img.style.animationDuration = (18 + Math.random() * 22).toFixed(1) + 's, ' + (30 + Math.random() * 40).toFixed(1) + 's';
+>>     img.style.animationDelay = (-Math.random() * 30).toFixed(1) + 's, ' + (-Math.random() * 40).toFixed(1) + 's';
+>>     box.appendChild(img);
+>>   }
+>>   document.body.insertBefore(box, document.body.firstChild);
+>> })();
+>> </script>
+>> '@
+>>
+>> $h = $h -replace '</body>', ($js + "`n</body>")
+>> Set-Content -Path $html -Value $h -Encoding UTF8
+>>
+>> $style = @'
+>>
+>> /* TL-FLOATERS: drifting background trident logos, lettering cropped off */
+>> #tlFloaters { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+>> #tlFloaters img { position: absolute; height: auto; object-fit: cover; object-position: 50% 0%; aspect-ratio: 1 / 1.1; clip-path: inset(0 0 38% 0); animation-name: tlDrift, tlSpin; animation-timing-function: ease-in-out, linear; animation-iteration-count: infinite, infinite; animation-direction: alternate, normal; }
+>> @keyframes tlDrift { 0% { transform: translate(0, 0); } 33% { transform: translate(60px, -90px); } 66% { transform: translate(-70px, 50px); } 100% { transform: translate(40px, 110px); } }
+>> @keyframes tlSpin { from { rotate: 0deg; } to { rotate: 360deg; } }
+>> '@
+>> Add-Content -Path $css -Value $style -Encoding UTF8
+>>
+>> Write-Host "Done. Small trident logos now float in the background. Backups saved as .float2.bak" -ForegroundColor Green
+Done. Small trident logos now float in the background. Backups saved as .float2.bak
+PS D:\truthless> Set-Location -Path "D:\truthless"
+>> $html = Join-Path (Get-Location).Path "index.html"
+>> $css = Join-Path (Get-Location).Path "style.css"
+>>
+>> if (-not (Test-Path $html) -or -not (Test-Path $css)) {
+>>     Write-Host "index.html or style.css not found in D:\truthless" -ForegroundColor Red
+>>     return
+>> }
+>>
+>> $h = Get-Content $html -Raw
+>>
+>> if ($h -notmatch "TL-FLOATERS") {
+>>     Write-Host "Run the floating trident logos block first." -ForegroundColor Red
+>>     return
+>> }
+>>
+>> if ($h -match "TL-ROAM") {
+>>     Write-Host "Already updated. Nothing to do." -ForegroundColor Yellow
+>>     return
+>> }
+>>
+>> Copy-Item $html "$html.roam.bak" -Force
+>> Copy-Item $css "$css.roam.bak" -Force
+>>
+>> $js = @'
+>> <script>
+>> /* TL-ROAM: each floating logo wanders across the whole screen */
+>> (function () {
+>>   var box = document.getElementById('tlFloaters');
+>>   if (!box) { return; }
+>>   var imgs = box.querySelectorAll('img');
+>>   var style = document.createElement('style');
+>>   var rules = '';
+>>   imgs.forEach(function (img, i) {
+>>     var size = parseFloat(img.style.width) || 40;
+>>     var w = window.innerWidth, h = window.innerHeight;
+>>     var pts = [];
+>>     for (var k = 0; k < 5; k++) {
+>>       pts.push({ x: Math.round(Math.random() * (w - size)), y: Math.round(Math.random() * (h - size)) });
+>>     }
+>>     var kf = '@keyframes tlRoam' + i + ' {';
+>>     for (var k = 0; k < 5; k++) {
+>>       kf += (k * 25) + '% { left: ' + pts[k].x + 'px; top: ' + pts[k].y + 'px; } ';
+>>     }
+>>     kf += '}';
+>>     rules += kf + '\n';
+>>     var dur = 40 + size * 0.8 + Math.random() * 30;
+>>     img.style.left = '0px';
+>>     img.style.top = '0px';
+>>     img.style.animation = 'tlRoam' + i + ' ' + dur.toFixed(1) + 's ease-in-out infinite alternate, tlSpin ' + (30 + Math.random() * 40).toFixed(1) + 's linear infinite';
+>>     img.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's, 0s';
+>>   });
+>>   style.textContent = rules;
+>>   document.head.appendChild(style);
+>> })();
+>> </script>
+>> '@
+>>
+>> $h = $h -replace '</body>', ($js + "`n</body>")
+>> Set-Content -Path $html -Value $h -Encoding UTF8
+>>
+>> Write-Host "Done. Floating logos now roam the whole screen. Backups saved as .roam.bak" -ForegroundColor Green
+Done. Floating logos now roam the whole screen. Backups saved as .roam.bak
+PS D:\truthless>

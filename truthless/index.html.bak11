@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TruthLess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<filter id="meltFilter" x="-20%" y="-20%" width="140%" height="160%">
+<feTurbulence type="fractalNoise" baseFrequency="0.025 0.002" numOctaves="2" seed="4" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G">
+<animate attributeName="scale" values="60;160;60" dur="9s" repeatCount="indefinite"/>
+</feDisplacementMap>
+</filter>
+</svg>
+<div id="melt"></div>
+<nav>
+<span class="logo"><img class="nav-logo" src="truthless-logo-white.png" alt="">
+<span style="display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;"><span style="display:block;">TRUTHLESS</span><span style="display:block;font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive;font-style:italic;font-weight:normal;font-size:1.3rem;letter-spacing:0;margin-top:2px;">j.k.smith</span></span></span>
+<div>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<img class="hero-logo" src="truthless-logo-white.png" alt="TruthLess logo">
+<p class="signature">by bastard_flows</p>
+
+<div class="wallscene" style="position:relative;width:520px;max-width:95%;height:300px;margin:10px auto 0;overflow:hidden;background:transparent;">
+<style>
+@keyframes neonPulse{0%,100%{opacity:1;filter:brightness(0) saturate(100%) invert(14%) sepia(98%) saturate(7400%) hue-rotate(358deg) brightness(105%) drop-shadow(0 0 4px #ff1a1a) drop-shadow(0 0 12px #ff0000) drop-shadow(0 0 26px #ff0000)}45%{opacity:0.92}50%{opacity:0.55}55%{opacity:1}}
+@keyframes emberUp{0%{opacity:0;transform:translateY(0)}20%{opacity:0.9}100%{opacity:0;transform:translateY(-140px)}}
+.wallscene .neonlogo{position:absolute;left:50%;top:88px;width:52px;height:49px;object-fit:cover;object-position:50% 0%;transform:translateX(-50%);animation:neonPulse 3.2s ease-in-out infinite;}
+.wallscene .ember{position:absolute;top:240px;width:4px;height:4px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 8px 3px rgba(255,0,0,0.7);animation:emberUp 4s ease-out infinite;}
+</style>
+<svg viewBox="0 0 520 300" width="520" style="position:absolute;left:0;top:0;max-width:100%;"><defs><radialGradient id="redGlow" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#ff0000" stop-opacity="0.35"/><stop offset="100%" stop-color="#ff0000" stop-opacity="0"/></radialGradient></defs><ellipse cx="260" cy="140" rx="230" ry="150" fill="url(#redGlow)"/><path d="M60 300 C70 240 150 225 210 215 L310 215 C370 225 450 240 460 300 Z" fill="#07070a" stroke="#1c1c24" stroke-width="2"/><path d="M170 235 C150 150 175 40 260 28 C345 40 370 150 350 235 C320 210 200 210 170 235 Z" fill="#050507" stroke="#1c1c24" stroke-width="2"/><path d="M200 215 C185 150 200 75 260 62 C320 75 335 150 320 215 C295 232 225 232 200 215 Z" fill="#000000"/><path d="M215 128 C215 90 235 78 260 78 C285 78 305 90 305 128 C305 170 285 198 260 198 C235 198 215 170 215 128 Z" fill="#0e0e12" stroke="#2a2a33" stroke-width="2"/><path d="M200 70 C215 45 305 45 320 70" fill="none" stroke="#23232c" stroke-width="2"/><defs><filter id="eyeGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="6"/></filter></defs><path d="M221 134 C229 125 247 125 255 134 C247 144 229 144 221 134 Z" fill="#000000" stroke="#2a2a33" stroke-width="1.5"/><path d="M265 134 C273 125 291 125 299 134 C291 144 273 144 265 134 Z" fill="#000000" stroke="#2a2a33" stroke-width="1.5"/><circle cx="238" cy="134" r="9" fill="#ffffff" opacity="0.9" filter="url(#eyeGlow)"><animate attributeName="opacity" values="0.9;0.5;0.9" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="282" cy="134" r="9" fill="#ffffff" opacity="0.9" filter="url(#eyeGlow)"><animate attributeName="opacity" values="0.9;0.5;0.9" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="238" cy="134" r="3.5" fill="#ffffff"/><circle cx="282" cy="134" r="3.5" fill="#ffffff"/></svg>
+<img class="neonlogo" src="truthless-logo-white.png" alt="">
+<span class="ember" style="left:90px;animation-delay:0s;"></span>
+<span class="ember" style="left:420px;animation-delay:1.4s;"></span>
+<span class="ember" style="left:250px;animation-delay:2.6s;"></span>
+</div>
+
+<div class="arena" style="display:none;position:relative;width:520px;max-width:95%;height:260px;margin:10px auto 0;overflow:hidden;">
+<style>
+@keyframes darkAtk { 0%,100%{transform:translateX(0) rotate(0)} 15%{transform:translateX(-30px) rotate(-6deg)} 30%{transform:translateX(90px) rotate(10deg)} 45%{transform:translateX(0) rotate(0)} 70%{transform:translateX(-25px) rotate(-8deg)} 85%{transform:translateX(10px) rotate(2deg)} }
+@keyframes lightAtk { 0%,100%{transform:scaleX(-1) translateX(0) rotate(0)} 20%{transform:scaleX(-1) translateX(-8px) rotate(2deg)} 32%{transform:scaleX(-1) translateX(-40px) rotate(-14deg)} 45%{transform:scaleX(-1) translateX(-12px) rotate(-4deg)} 55%{transform:scaleX(-1) translateX(-30px) rotate(-8deg)} 70%{transform:scaleX(-1) translateX(80px) rotate(10deg)} 85%{transform:scaleX(-1) translateX(0) rotate(0)} }
+@keyframes clash { 0%,28%,52%,68%,100%{opacity:0;transform:translate(-50%,-50%) scale(0.2)} 34%{opacity:1;transform:translate(-50%,-50%) scale(1.3)} 44%{opacity:0;transform:translate(-50%,-50%) scale(1.8)} 74%{opacity:1;transform:translate(-50%,-50%) scale(1.2)} 84%{opacity:0;transform:translate(-50%,-50%) scale(1.7)} }
+@keyframes shake { 0%,28%,100%{transform:translate(0,0)} 32%{transform:translate(-4px,3px)} 36%{transform:translate(4px,-3px)} 40%{transform:translate(-3px,2px)} 72%{transform:translate(4px,3px)} 76%{transform:translate(-4px,-2px)} 80%{transform:translate(2px,2px)} }
+.arena .f { position:absolute; bottom:0; height:230px; width:auto; transform-origin:50% 100%; }
+.arena .fd { left:60px; animation: darkAtk 2.4s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(120,0,0,0.7)); }
+.arena .fl { right:60px; animation: lightAtk 2.4s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(255,255,255,0.8)); }
+.arena .spark { position:absolute; left:50%; top:45%; width:90px; height:90px; border-radius:50%; background: radial-gradient(circle, #fff 0%, #ffd27a 30%, rgba(255,80,0,0) 70%); animation: clash 2.4s linear infinite; pointer-events:none; }
+.arena .ground { position:absolute; left:0; right:0; bottom:0; height:2px; background:#333; }
+.arena .inner { position:absolute; inset:0; animation: shake 2.4s linear infinite; }
+</style>
+<div class="inner">
+<svg class="f fd" viewBox="0 0 120 230" width="120" height="230"><path d="M60 18 C38 18 30 40 32 58 C34 70 40 76 60 76 C80 76 86 70 88 58 C90 40 82 18 60 18 Z" fill="#0c0c0e" stroke="#2a2a30" stroke-width="2"/><ellipse cx="60" cy="54" rx="17" ry="13" fill="#050506"/><circle cx="53" cy="54" r="3.2" fill="#ff2a2a"/><circle cx="67" cy="54" r="3.2" fill="#ff2a2a"/><path d="M22 84 L60 74 L98 84 L112 190 L8 190 Z" fill="#141418" stroke="#2a2a30" stroke-width="2"/><rect x="38" y="118" width="44" height="9" fill="#4a3320"/><rect x="54" y="116" width="12" height="13" fill="#a8842c"/><path d="M88 92 L112 104 L106 114 L84 106 Z" fill="#18181d" stroke="#2a2a30" stroke-width="2"/><rect x="36" y="188" width="20" height="36" rx="4" fill="#2b1c12"/><rect x="64" y="188" width="20" height="36" rx="4" fill="#2b1c12"/></svg>
+<svg class="f fl" viewBox="0 0 120 230" width="120" height="230"><path d="M60 18 C38 18 30 40 32 58 C34 70 40 76 60 76 C80 76 86 70 88 58 C90 40 82 18 60 18 Z" fill="#f2f2f4" stroke="#bdbdc4" stroke-width="2"/><ellipse cx="60" cy="54" rx="17" ry="13" fill="#d6d6dc"/><circle cx="53" cy="54" r="3.2" fill="#2a6bff"/><circle cx="67" cy="54" r="3.2" fill="#2a6bff"/><path d="M22 84 L60 74 L98 84 L112 190 L8 190 Z" fill="#e6e6ea" stroke="#bdbdc4" stroke-width="2"/><rect x="38" y="118" width="44" height="9" fill="#b9a58c"/><rect x="54" y="116" width="12" height="13" fill="#d9b84a"/><path d="M88 92 L112 104 L106 114 L84 106 Z" fill="#ededf0" stroke="#bdbdc4" stroke-width="2"/><rect x="36" y="188" width="20" height="36" rx="4" fill="#c9bfb2"/><rect x="64" y="188" width="20" height="36" rx="4" fill="#c9bfb2"/></svg>
+<div class="spark"></div>
+<div class="ground"></div>
+</div>
+</div>
+<!-- end of fight -->
+
+<p>Trust no one. Wear it your way.</p>
+<a class="btn" href="#shop">Shop now</a>
+</section>
+
+<section id="shop">
+<h2>Collection</h2>
+<div class="mark">
+<h3 class="mark-title">TruthLess Mark 1</h3>
+<div class="grid" id="mainGrid"></div>
+</div>
+<div id="views"></div>
+<div class="mark">
+<h3 class="mark-title">Mark 2: Ouroboros</h3>
+<div class="soon"><div class="spinner"></div><p>Coming soon</p></div>
+</div>
+<div class="mark">
+<h3 class="mark-title">Mark 3: Ramesses 3</h3>
+<div class="soon"><div class="spinner"></div><p>Coming soon</p></div>
+</div>
+</section>
+
+<section id="about">
+<h2>About</h2>
+<p>We make clothing designed to suit you better. Comfort should never come with a price, so we build every piece to feel as good as it looks, without compromise. Our work is guided by a simple belief: that when people feel at ease in what they wear, they carry themselves differently, and the world around them looks a little better for it. We strive to improve the view, one person at a time.</p>
+<p>Trust no one. Wear it your way.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Order or ask us anything.</p>
+<div class="contact-links">
+<a class="btn" href="https://www.instagram.com/truthless_rza" target="_blank">Instagram @truthless_rza</a>
+<a class="btn" href="https://wa.me/27681931776" target="_blank">WhatsApp +27 68 193 1776</a>
+</div>
+</section>
+
+<div id="modal" class="modal">
+<div class="modal-box">
+<button id="mClose" class="close">&times;</button>
+<div id="mBox" class="m-img"><img id="mImg" src="truthless-logo-white.png" alt=""></div>
+<div class="m-info">
+<h2 id="mName"></h2>
+<p id="mColour"></p>
+<div id="mDots" class="swatches"></div>
+<label>Size
+<select id="mSize">
+<option>S</option>
+<option selected>M</option>
+<option>L</option>
+<option>XL</option>
+<option>XXL</option>
+</select>
+</label>
+<a id="mOrder" class="btn" href="#">Coming soon</a>
+</div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

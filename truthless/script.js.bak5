@@ -1,0 +1,98 @@
+﻿const phone = "27681931776";
+
+const colours = [
+  { name: "Black", hex: "#111111", logo: "logo-white.png", filter: "brightness(0.12)" },
+  { name: "Dark Blue", hex: "#12203f", logo: "logo-white.png", filter: "brightness(0.3) sepia(1) hue-rotate(180deg) saturate(3)" },
+  { name: "Dark Red", hex: "#5c0f16", logo: "logo-white.png", filter: "brightness(0.4) sepia(1) hue-rotate(310deg) saturate(4)" },
+  { name: "Grey", hex: "#6e6e6e", logo: "logo-white.png", filter: "brightness(0.55)" },
+  { name: "Beige", hex: "#d8c8a8", logo: "logo-black.png", filter: "sepia(0.45) brightness(0.95)" }
+];
+
+const modal = document.getElementById("modal");
+const mBox = document.getElementById("mBox");
+const mName = document.getElementById("mName");
+const mColour = document.getElementById("mColour");
+const mDots = document.getElementById("mDots");
+const mSize = document.getElementById("mSize");
+const mOrder = document.getElementById("mOrder");
+let currentColour = "Black";
+
+function paint(box, c) {
+  const photoImg = box.querySelector(".tee-photo");
+  if (photoImg) {
+    photoImg.style.filter = c.filter;
+    box.querySelector(".tee-logo").src = c.logo;
+  } else {
+    box.style.background = c.hex;
+    box.querySelector("img").src = c.logo;
+  }
+}
+
+function makeDots(container, onPick) {
+  colours.forEach(c => {
+    const dot = document.createElement("button");
+    dot.className = "dot";
+    dot.title = c.name;
+    dot.style.background = c.hex;
+    dot.onclick = e => { e.stopPropagation(); onPick(c); };
+    container.appendChild(dot);
+  });
+}
+
+function updateOrder() {
+  const msg = "Hi bastard_flows, I want the " + mName.textContent + " in " + currentColour + ", size " + mSize.value;
+  mOrder.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+}
+
+function openModal(card) {
+  mName.textContent = card.querySelector("h3").textContent;
+  mDots.innerHTML = "";
+  const start = colours.find(c => c.name === card.dataset.colour) || colours[0];
+  currentColour = start.name;
+  mColour.textContent = start.name;
+  const photo = card.dataset.photo;
+  if (photo) {
+    mBox.innerHTML = '<img class="tee-photo" src="' + photo + '" alt=""><div class="tee-tint"></div><img class="tee-logo" src="logo-white.png" alt="">';
+    mBox.classList.add("tee-mode");
+  } else {
+    mBox.innerHTML = '<img id="mImg" src="logo-white.png" alt="">';
+    mBox.classList.remove("tee-mode");
+  }
+  paint(mBox, start);
+  makeDots(mDots, c => {
+    paint(mBox, c);
+    paint(card.querySelector(".img"), c);
+    card.dataset.colour = c.name;
+    currentColour = c.name;
+    mColour.textContent = c.name;
+    updateOrder();
+  });
+  updateOrder();
+  modal.classList.add("open");
+}
+
+document.querySelectorAll(".card").forEach(card => {
+  const box = card.querySelector(".img");
+  const swatches = card.querySelector(".swatches");
+  card.dataset.colour = "Black";
+  makeDots(swatches, c => { paint(box, c); card.dataset.colour = c.name; });
+  paint(box, colours[0]);
+  card.addEventListener("click", () => openModal(card));
+});
+
+mSize.addEventListener("change", updateOrder);
+document.getElementById("mClose").onclick = () => modal.classList.remove("open");
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+const teeView = document.getElementById("tees-view");
+const marks = document.querySelectorAll("#shop .mark");
+document.getElementById("teeTab").addEventListener("click", () => {
+  marks.forEach(m => m.style.display = "none");
+  teeView.style.display = "block";
+  document.getElementById("shop").scrollIntoView();
+});
+document.getElementById("teeBack").addEventListener("click", () => {
+  teeView.style.display = "none";
+  marks.forEach(m => m.style.display = "");
+  document.getElementById("shop").scrollIntoView();
+});
