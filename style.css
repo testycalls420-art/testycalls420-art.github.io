@@ -143,3 +143,7 @@ section.hero { padding-top: 120px; }
 #tlFloaters img { position: absolute; height: auto; object-fit: cover; object-position: 50% 0%; aspect-ratio: 1 / 1.1; clip-path: inset(0 0 38% 0); animation-name: tlDrift, tlSpin; animation-timing-function: ease-in-out, linear; animation-iteration-count: infinite, infinite; animation-direction: alternate, normal; }
 @keyframes tlDrift { 0% { transform: translate(0, 0); } 33% { transform: translate(60px, -90px); } 66% { transform: translate(-70px, 50px); } 100% { transform: translate(40px, 110px); } }
 @keyframes tlSpin { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+/* TL-SONGLINKS: small link arrow beside each song */
+#plList li .plLink { margin-left: 8px; color: #ff5500; text-decoration: none; font-size: 0.85rem; }
+#plList li .plLink:hover { color: #fff; }

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TruthLess</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="truthless-logo-black.png"><!-- TL-FAVICON -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -212,7 +213,16 @@
 
   songs.forEach(function (s, i) {
     var li = document.createElement('li');
-    li.textContent = s.name;
+    li.textContent = s.name + ' ';
+    var link = document.createElement('a');
+    link.href = s.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.className = 'plLink';
+    link.title = 'Open on SoundCloud';
+    link.innerHTML = '&#8599;';
+    link.addEventListener('click', function (e) { e.stopPropagation(); });
+    li.appendChild(link); /* TL-SONGLINKS */
     li.addEventListener('click', function () { choose(i); });
     list.appendChild(li);
   });
@@ -350,6 +360,8 @@
 </script>
 </body>
 </html>
+
+
 
 
 
