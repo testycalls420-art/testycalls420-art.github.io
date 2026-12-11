@@ -1,4 +1,4 @@
-﻿const phone = "27681931776";
+const phone = "27681931776";
 
 const PF_ID = "20595377";
 const PF_KEY = "ddd3aec0dac8d695572773ead6897d6a";
@@ -179,56 +179,6 @@ document.addEventListener('click', function (e) {
   document.body.appendChild(f);
   f.submit();
 }, true);
-
-(function () {
-  if (!window.SC) { return; }
-  var frame = document.getElementById('scPlayer');
-  if (!frame) { return; }
-
-  var SONGS = [
-    { title: "Acid Tripping ft. At0m X", url: "https://soundcloud.com/toxic-spiter/acid-tripping-ft-at0m-x" }
-  ];
-
-  var css = document.createElement('style');
-  css.textContent =
-    '#musicBtn{display:none !important}' +
-    '#tlLibBtn{position:fixed;bottom:18px;left:18px;z-index:40;width:48px;height:48px;border-radius:50%;background:#000;color:#fff;border:1px solid #555;font-size:1.3rem;cursor:pointer}' +
-    '#tlLibBtn:hover{border-color:#fff}' +
-    '#tlLib{position:fixed;bottom:78px;left:18px;z-index:40;width:260px;background:rgba(0,0,0,0.95);border:1px solid #555;padding:12px;text-align:left;display:none}' +
-    '#tlLib.open{display:block}' +
-    '#tlLibHead{display:flex;justify-content:space-between;letter-spacing:3px;text-transform:uppercase;font-size:0.7rem;color:#aaa;margin-bottom:8px}' +
-    '#tlLibHead button{background:none;border:none;color:#fff;cursor:pointer;font-size:1rem}' +
-    '#tlLibNow{font-size:0.85rem;margin-bottom:10px;min-height:1.2em}' +
-    '#tlLibCtrl{display:flex;gap:8px;margin-bottom:10px}' +
-    '#tlLibCtrl button{flex:1;padding:8px 0;background:#111;color:#fff;border:1px solid #555;cursor:pointer}' +
-    '#tlLibList{list-style:none;margin:0;padding:0;max-height:160px;overflow-y:auto}' +
-    '#tlLibList li{padding:7px 6px;font-size:0.8rem;color:#bbb;cursor:pointer;border-top:1px solid #222}' +
-    '#tlLibList li:hover{color:#fff;background:#111}' +
-    '#tlLibList li.on{color:#fff;background:#1a1a1a;border-left:2px solid #fff}';
-  document.head.appendChild(css);
-
-  var btn = document.createElement('button');
-  btn.id = 'tlLibBtn';
-  btn.type = 'button';
-  btn.innerHTML = '&#9835;';
-
-  var panel = document.createElement('div');
-  panel.id = 'tlLib';
-  panel.innerHTML =
-    '<div id="tlLibHead"><span>Library</span><button id="tlLibClose" type="button">&times;</button></div>' +
-    '<div id="tlLibNow">Pick a song</div>' +
-    '<div id="tlLibCtrl"><button id="tlPrev" type="button">&#9198;</button><button id="tlPlay" type="button">&#9654;</button><button id="tlNext" type="button">&#9197;</button></div>' +
-    '<ul id="tlLibList"></ul>';
-  document.body.appendChild(btn);
-  document.body.appendChild(panel);
-
-  var list = panel.querySelector('#tlLibList');
-  var now = panel.querySelector('#tlLibNow');
-  var playBtn = panel.querySelector('#tlPlay');
-  var w = SC.Widget(fram
-$file = "D:\truthless\script.js"
-
-$p3 = @'
 
 (function () {
   if (!window.SC) { return; }
