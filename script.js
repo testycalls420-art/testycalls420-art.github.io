@@ -259,3 +259,22 @@ document.addEventListener('click', function (e) {
   btn.addEventListener('click', function () { panel.classList.toggle('open'); });
   panel.querySelector('#tlLibClose').addEventListener('click', function () { panel.classList.remove('open'); });
 })();
+(function () {
+  var scene = document.querySelector('.wallscene');
+  if (!scene) { return; }
+  var circles = scene.querySelectorAll('svg circle');
+  document.addEventListener('pointermove', function (e) {
+    var r = scene.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height * 0.45;
+    var dx = e.clientX - cx;
+    var dy = e.clientY - cy;
+    var d = Math.sqrt(dx * dx + dy * dy) || 1;
+    var m = Math.min(5, d / 40);
+    var tx = (dx / d) * m;
+    var ty = (dy / d) * m;
+    Array.prototype.forEach.call(circles, function (c) {
+      c.setAttribute('transform', 'translate(' + tx + ' ' + ty + ')');
+    });
+  });
+})();
