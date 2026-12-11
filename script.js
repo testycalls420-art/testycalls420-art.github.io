@@ -1,4 +1,14 @@
-const phone = "27681931776";
+﻿const phone = "27681931776";
+
+const PF_ID = "20595377";
+const PF_KEY = "ddd3aec0dac8d695572773ead6897d6a";
+const PF_SITE = "https://testycalls420-art.github.io/";
+const PRICES = {
+  "Pullover Hoodie": 600, "Zip-Up Hoodie": 650, "Oversized Hoodie": 700,
+  "Joggers": 450, "Straight Fit Pants": 450, "Wide Leg Pants": 480,
+  "Relaxed Cargo": 550, "Slim Cargo": 550, "Baggy Cargo": 580,
+  "Oversized Boxy Tee": 300, "Classic Crew Neck Tee": 250, "Long Sleeve Tee": 320
+};
 
 const colours = [
   { name: "Black", hex: "#111111", logo: "truthless-logo-white.png" },
@@ -26,8 +36,6 @@ const mainGrid = document.getElementById("mainGrid");
 const views = document.getElementById("views");
 const marks = document.querySelectorAll("#shop .mark");
 
-// Build each collection: one card on Mark 1 and one page of 3 styles
-// One Collections card on Mark 1 that opens the clothing types
 const collectionsCard = document.createElement("div");
 collectionsCard.className = "tab-card";
 collectionsCard.innerHTML = '<div class="img"><img src="truthless-logo-white.png" alt=""></div><h3>Collections</h3><p class="view">View all &rarr;</p>';
@@ -41,8 +49,6 @@ typesView.innerHTML =
   '<div class="grid" id="typesGrid"></div>';
 views.appendChild(typesView);
 const typesGrid = typesView.querySelector("#typesGrid");
-
-function hideAllViews() { document.querySelectorAll(".cat-view").forEach(v => v.style.display = "none"); }
 
 collectionsCard.addEventListener("click", () => {
   marks.forEach(m => m.style.display = "none");
@@ -100,12 +106,12 @@ function makeDots(container, onPick) {
   });
 }
 
-// Everything is coming soon, so the order button is switched off
 function updateOrder() {
   mOrder.removeAttribute("href");
   mOrder.removeAttribute("target");
-  mOrder.textContent = "Coming soon";
-  mOrder.classList.add("disabled");
+  const price = PRICES[mName.textContent];
+  mOrder.textContent = price ? "Pay R" + price : "Coming soon";
+  mOrder.classList.toggle("disabled", !price);
 }
 
 function openModal(card) {
@@ -139,52 +145,167 @@ document.getElementById("mClose").onclick = () => modal.classList.remove("open")
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 updateOrder();
 
-/* TL_ORDERS: order number, WhatsApp message, optional email */
-var TL_ORDERS_OPEN = false;
-var TL_WA = '27681931776';
-var TL_FORM = '';
 function tlOrderNumber() {
   var d = new Date();
   var ds = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
   return 'TL-' + ds + '-' + Math.floor(1000 + Math.random() * 9000);
 }
+
 document.addEventListener('click', function (e) {
   var btn = e.target.closest ? e.target.closest('#mOrder') : null;
-  if (!btn || !TL_ORDERS_OPEN) { return; }
+  if (!btn) { return; }
   e.preventDefault();
-  var name = (document.getElementById('mName') || {}).textContent || '';
-  var colour = (document.getElementById('mColour') || {}).textContent || '';
-  var size = (document.getElementById('mSize') || {}).value || '';
-  var num = tlOrderNumber();
-  var text = 'New order ' + num + ': ' + name + ', ' + colour + ', size ' + size;
-  document.getElementById('orderNum').textContent = 'Order number: ' + num;
-  var wa = document.getElementById('mWhats');
-  wa.href = 'https://wa.me/' + TL_WA + '?text=' + encodeURIComponent(text);
-  document.getElementById('orderBox').style.display = 'block';
-  if (TL_FORM) {
-    fetch(TL_FORM, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ order: num, item: name, colour: colour, size: size }) });
-  }
-});
-/* TL_MUSIC: background song, starts on first click */
-(function () {
-  var btn = document.getElementById('musicBtn');
-  var frame = document.getElementById('scPlayer');
-  if (!btn || !frame || !window.SC) { return; }
-  var widget = SC.Widget(frame);
-  var playing = false, started = false;
-  widget.bind(SC.Widget.Events.READY, function () { widget.setVolume(40); });
-  widget.bind(SC.Widget.Events.PLAY, function () { playing = true; btn.innerHTML = '&#9835; Pause'; });
-  widget.bind(SC.Widget.Events.PAUSE, function () { playing = false; btn.innerHTML = '&#9835; Play'; });
-  widget.bind(SC.Widget.Events.FINISH, function () { widget.seekTo(0); widget.play(); });
-  function firstClick(e) {
-    document.removeEventListener('click', firstClick);
-    if (started || e.target === btn) { return; }
-    started = true;
-    widget.play();
-  }
-  document.addEventListener('click', firstClick);
-  btn.addEventListener('click', function () {
-    started = true;
-    if (playing) { widget.pause(); } else { widget.play(); }
+  var name = mName.textContent;
+  var price = PRICES[name];
+  if (!price) { return; }
+  var item = name + ' - ' + mColour.textContent + ' - size ' + mSize.value;
+  var f = document.createElement('form');
+  f.method = 'POST';
+  f.action = 'https://www.payfast.co.za/eng/process';
+  var fields = {
+    merchant_id: PF_ID,
+    merchant_key: PF_KEY,
+    return_url: PF_SITE,
+    cancel_url: PF_SITE,
+    m_payment_id: tlOrderNumber(),
+    amount: price.toFixed(2),
+    item_name: item
+  };
+  Object.keys(fields).forEach(function (k) {
+    var i = document.createElement('input');
+    i.type = 'hidden'; i.name = k; i.value = fields[k];
+    f.appendChild(i);
   });
+  document.body.appendChild(f);
+  f.submit();
+}, true);
+
+(function () {
+  if (!window.SC) { return; }
+  var frame = document.getElementById('scPlayer');
+  if (!frame) { return; }
+
+  var SONGS = [
+    { title: "Acid Tripping ft. At0m X", url: "https://soundcloud.com/toxic-spiter/acid-tripping-ft-at0m-x" }
+  ];
+
+  var css = document.createElement('style');
+  css.textContent =
+    '#musicBtn{display:none !important}' +
+    '#tlLibBtn{position:fixed;bottom:18px;left:18px;z-index:40;width:48px;height:48px;border-radius:50%;background:#000;color:#fff;border:1px solid #555;font-size:1.3rem;cursor:pointer}' +
+    '#tlLibBtn:hover{border-color:#fff}' +
+    '#tlLib{position:fixed;bottom:78px;left:18px;z-index:40;width:260px;background:rgba(0,0,0,0.95);border:1px solid #555;padding:12px;text-align:left;display:none}' +
+    '#tlLib.open{display:block}' +
+    '#tlLibHead{display:flex;justify-content:space-between;letter-spacing:3px;text-transform:uppercase;font-size:0.7rem;color:#aaa;margin-bottom:8px}' +
+    '#tlLibHead button{background:none;border:none;color:#fff;cursor:pointer;font-size:1rem}' +
+    '#tlLibNow{font-size:0.85rem;margin-bottom:10px;min-height:1.2em}' +
+    '#tlLibCtrl{display:flex;gap:8px;margin-bottom:10px}' +
+    '#tlLibCtrl button{flex:1;padding:8px 0;background:#111;color:#fff;border:1px solid #555;cursor:pointer}' +
+    '#tlLibList{list-style:none;margin:0;padding:0;max-height:160px;overflow-y:auto}' +
+    '#tlLibList li{padding:7px 6px;font-size:0.8rem;color:#bbb;cursor:pointer;border-top:1px solid #222}' +
+    '#tlLibList li:hover{color:#fff;background:#111}' +
+    '#tlLibList li.on{color:#fff;background:#1a1a1a;border-left:2px solid #fff}';
+  document.head.appendChild(css);
+
+  var btn = document.createElement('button');
+  btn.id = 'tlLibBtn';
+  btn.type = 'button';
+  btn.innerHTML = '&#9835;';
+
+  var panel = document.createElement('div');
+  panel.id = 'tlLib';
+  panel.innerHTML =
+    '<div id="tlLibHead"><span>Library</span><button id="tlLibClose" type="button">&times;</button></div>' +
+    '<div id="tlLibNow">Pick a song</div>' +
+    '<div id="tlLibCtrl"><button id="tlPrev" type="button">&#9198;</button><button id="tlPlay" type="button">&#9654;</button><button id="tlNext" type="button">&#9197;</button></div>' +
+    '<ul id="tlLibList"></ul>';
+  document.body.appendChild(btn);
+  document.body.appendChild(panel);
+
+  var list = panel.querySelector('#tlLibList');
+  var now = panel.querySelector('#tlLibNow');
+  var playBtn = panel.querySelector('#tlPlay');
+  var w = SC.Widget(fram
+$file = "D:\truthless\script.js"
+
+$p3 = @'
+
+(function () {
+  if (!window.SC) { return; }
+  var frame = document.getElementById('scPlayer');
+  if (!frame) { return; }
+
+  var SONGS = [
+    { title: "Acid Tripping ft. At0m X", url: "https://soundcloud.com/toxic-spiter/acid-tripping-ft-at0m-x" }
+  ];
+
+  var css = document.createElement('style');
+  css.textContent =
+    '#musicBtn{display:none !important}' +
+    '#tlLibBtn{position:fixed;bottom:18px;left:18px;z-index:40;width:48px;height:48px;border-radius:50%;background:#000;color:#fff;border:1px solid #555;font-size:1.3rem;cursor:pointer}' +
+    '#tlLibBtn:hover{border-color:#fff}' +
+    '#tlLib{position:fixed;bottom:78px;left:18px;z-index:40;width:260px;background:rgba(0,0,0,0.95);border:1px solid #555;padding:12px;text-align:left;display:none}' +
+    '#tlLib.open{display:block}' +
+    '#tlLibHead{display:flex;justify-content:space-between;letter-spacing:3px;text-transform:uppercase;font-size:0.7rem;color:#aaa;margin-bottom:8px}' +
+    '#tlLibHead button{background:none;border:none;color:#fff;cursor:pointer;font-size:1rem}' +
+    '#tlLibNow{font-size:0.85rem;margin-bottom:10px;min-height:1.2em}' +
+    '#tlLibCtrl{display:flex;gap:8px;margin-bottom:10px}' +
+    '#tlLibCtrl button{flex:1;padding:8px 0;background:#111;color:#fff;border:1px solid #555;cursor:pointer}' +
+    '#tlLibList{list-style:none;margin:0;padding:0;max-height:160px;overflow-y:auto}' +
+    '#tlLibList li{padding:7px 6px;font-size:0.8rem;color:#bbb;cursor:pointer;border-top:1px solid #222}' +
+    '#tlLibList li:hover{color:#fff;background:#111}' +
+    '#tlLibList li.on{color:#fff;background:#1a1a1a;border-left:2px solid #fff}';
+  document.head.appendChild(css);
+
+  var btn = document.createElement('button');
+  btn.id = 'tlLibBtn';
+  btn.type = 'button';
+  btn.innerHTML = '&#9835;';
+
+  var panel = document.createElement('div');
+  panel.id = 'tlLib';
+  panel.innerHTML =
+    '<div id="tlLibHead"><span>Library</span><button id="tlLibClose" type="button">&times;</button></div>' +
+    '<div id="tlLibNow">Pick a song</div>' +
+    '<div id="tlLibCtrl"><button id="tlPrev" type="button">&#9198;</button><button id="tlPlay" type="button">&#9654;</button><button id="tlNext" type="button">&#9197;</button></div>' +
+    '<ul id="tlLibList"></ul>';
+  document.body.appendChild(btn);
+  document.body.appendChild(panel);
+
+  var list = panel.querySelector('#tlLibList');
+  var now = panel.querySelector('#tlLibNow');
+  var playBtn = panel.querySelector('#tlPlay');
+  var w = SC.Widget(frame);
+  var idx = 0, loaded = false;
+
+  SONGS.forEach(function (s, i) {
+    var li = document.createElement('li');
+    li.textContent = s.title;
+    li.addEventListener('click', function () { playSong(i); });
+    list.appendChild(li);
+  });
+
+  function mark() {
+    Array.prototype.forEach.call(list.children, function (li, i) {
+      li.className = (i === idx && loaded) ? 'on' : '';
+    });
+    now.textContent = loaded ? SONGS[idx].title : 'Pick a song';
+  }
+
+  function playSong(i) {
+    idx = (i + SONGS.length) % SONGS.length;
+    loaded = true;
+    w.load(SONGS[idx].url, { auto_play: true, hide_related: true, show_comments: false, show_user: false, visual: false });
+    mark();
+  }
+
+  w.bind(SC.Widget.Events.PLAY, function () { playBtn.innerHTML = '&#10074;&#10074;'; });
+  w.bind(SC.Widget.Events.PAUSE, function () { playBtn.innerHTML = '&#9654;'; });
+  w.bind(SC.Widget.Events.FINISH, function () { playSong(idx + 1); });
+
+  playBtn.addEventListener('click', function () { if (!loaded) { playSong(0); } else { w.toggle(); } });
+  panel.querySelector('#tlNext').addEventListener('click', function () { playSong(idx + 1); });
+  panel.querySelector('#tlPrev').addEventListener('click', function () { playSong(idx - 1); });
+  btn.addEventListener('click', function () { panel.classList.toggle('open'); });
+  panel.querySelector('#tlLibClose').addEventListener('click', function () { panel.classList.remove('open'); });
 })();
