@@ -1,4 +1,4 @@
-﻿* { box-sizing: border-box; }
+* { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; background: #0b0b0b; color: #fff; }
 nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 40px; background: #000; }
 nav a { color: #fff; margin-left: 20px; text-decoration: none; }
@@ -197,3 +197,11 @@ img, svg { max-width: 100%; }
 }
 
 .card .img::after, .m-img::after { display: none !important; }
+
+/* TL-FULLSCREEN: background fills any screen */
+html { min-height: 100%; }
+body { min-height: 100vh; min-height: 100dvh; }
+#melt { width: 100vw; height: 100vh; height: 100dvh; background-position: center top !important; background-size: cover !important; }
+#tlFloaters { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: -1; overflow: hidden; pointer-events: none; }
+#tlFloaters img { position: absolute; display: block; opacity: 0.22; max-width: none; height: auto; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { #tlFloaters img { animation: none !important; } }
