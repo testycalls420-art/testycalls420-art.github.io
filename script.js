@@ -36,6 +36,8 @@ const mainGrid = document.getElementById("mainGrid");
 const views = document.getElementById("views");
 const marks = document.querySelectorAll("#shop .mark");
 
+function hideAllViews() { document.querySelectorAll(".cat-view").forEach(v => v.style.display = "none"); }
+
 const collectionsCard = document.createElement("div");
 collectionsCard.className = "tab-card";
 collectionsCard.innerHTML = '<div class="img"><img src="truthless-logo-white.png" alt=""></div><h3>Collections</h3><p class="view">View all &rarr;</p>';
@@ -180,126 +182,10 @@ document.addEventListener('click', function (e) {
   f.submit();
 }, true);
 
-
-(function () {
-  if (!window.SC) { return; }
-  var frame = document.getElementById('scPlayer');
-  if (!frame) { return; }
-
-  var SONGS = [
-    { title: "Acid Tripping ft. At0m X", url: "https://soundcloud.com/toxic-spiter/acid-tripping-ft-at0m-x" }
-  ];
-
-  var css = document.createElement('style');
-  css.textContent =
-    '#musicBtn{display:none !important}' +
-    '#tlLibBtn{position:fixed;bottom:18px;left:18px;z-index:40;width:48px;height:48px;border-radius:50%;background:#000;color:#fff;border:1px solid #555;font-size:1.3rem;cursor:pointer}' +
-    '#tlLibBtn:hover{border-color:#fff}' +
-    '#tlLib{position:fixed;bottom:78px;left:18px;z-index:40;width:260px;background:rgba(0,0,0,0.95);border:1px solid #555;padding:12px;text-align:left;display:none}' +
-    '#tlLib.open{display:block}' +
-    '#tlLibHead{display:flex;justify-content:space-between;letter-spacing:3px;text-transform:uppercase;font-size:0.7rem;color:#aaa;margin-bottom:8px}' +
-    '#tlLibHead button{background:none;border:none;color:#fff;cursor:pointer;font-size:1rem}' +
-    '#tlLibNow{font-size:0.85rem;margin-bottom:10px;min-height:1.2em}' +
-    '#tlLibCtrl{display:flex;gap:8px;margin-bottom:10px}' +
-    '#tlLibCtrl button{flex:1;padding:8px 0;background:#111;color:#fff;border:1px solid #555;cursor:pointer}' +
-    '#tlLibList{list-style:none;margin:0;padding:0;max-height:160px;overflow-y:auto}' +
-    '#tlLibList li{padding:7px 6px;font-size:0.8rem;color:#bbb;cursor:pointer;border-top:1px solid #222}' +
-    '#tlLibList li:hover{color:#fff;background:#111}' +
-    '#tlLibList li.on{color:#fff;background:#1a1a1a;border-left:2px solid #fff}';
-  document.head.appendChild(css);
-
-  var btn = document.createElement('button');
-  btn.id = 'tlLibBtn';
-  btn.type = 'button';
-  btn.innerHTML = '&#9835;';
-
-  var panel = document.createElement('div');
-  panel.id = 'tlLib';
-  panel.innerHTML =
-    '<div id="tlLibHead"><span>Library</span><button id="tlLibClose" type="button">&times;</button></div>' +
-    '<div id="tlLibNow">Pick a song</div>' +
-    '<div id="tlLibCtrl"><button id="tlPrev" type="button">&#9198;</button><button id="tlPlay" type="button">&#9654;</button><button id="tlNext" type="button">&#9197;</button></div>' +
-    '<ul id="tlLibList"></ul>';
-  document.body.appendChild(btn);
-  document.body.appendChild(panel);
-
-  var list = panel.querySelector('#tlLibList');
-  var now = panel.querySelector('#tlLibNow');
-  var playBtn = panel.querySelector('#tlPlay');
-  var w = SC.Widget(frame);
-  var idx = 0, loaded = false, kickTimer = null;
-
-  function kick() {
-    var logo = document.querySelector('.wallscene .neonlogo');
-    if (!logo) { return; }
-    logo.classList.remove('tlKick');
-    void logo.offsetWidth;
-    logo.classList.add('tlKick');
-  }
-  function startKick() { if (!kickTimer) { kick(); kickTimer = setInterval(kick, 500); } }
-  function stopKick() {
-    if (kickTimer) { clearInterval(kickTimer); kickTimer = null; }
-    var logo = document.querySelector('.wallscene .neonlogo');
-    if (logo) { logo.classList.remove('tlKick'); }
-  }
-
-  SONGS.forEach(function (s, i) {
-    var li = document.createElement('li');
-    li.textContent = s.title;
-    li.addEventListener('click', function () { playSong(i); });
-    list.appendChild(li);
-  });
-
-  function mark() {
-    Array.prototype.forEach.call(list.children, function (li, i) {
-      li.className = (i === idx && loaded) ? 'on' : '';
-    });
-    now.textContent = loaded ? SONGS[idx].title : 'Pick a song';
-  }
-
-  function playSong(i) {
-    idx = (i + SONGS.length) % SONGS.length;
-    loaded = true;
-    w.load(SONGS[idx].url, { auto_play: true, hide_related: true, show_comments: false, show_user: false, visual: false });
-    mark();
-  }
-
-  w.bind(SC.Widget.Events.PLAY, function () { playBtn.innerHTML = '&#10074;&#10074;'; startKick(); });
-  w.bind(SC.Widget.Events.PAUSE, function () { playBtn.innerHTML = '&#9654;'; stopKick(); });
-  w.bind(SC.Widget.Events.FINISH, function () { stopKick(); playSong(idx + 1); });
-
-  playBtn.addEventListener('click', function () { if (!loaded) { playSong(0); } else { w.toggle(); } });
-  panel.querySelector('#tlNext').addEventListener('click', function () { playSong(idx + 1); });
-  panel.querySelector('#tlPrev').addEventListener('click', function () { playSong(idx - 1); });
-  btn.addEventListener('click', function () { panel.classList.toggle('open'); });
-  panel.querySelector('#tlLibClose').addEventListener('click', function () { panel.classList.remove('open'); });
-})();
-
-(function () {
-  var scene = document.querySelector('.wallscene');
-  if (!scene) { return; }
-  var pupils = scene.querySelectorAll('svg circle');
-  function look(x, y) {
-    var r = scene.getBoundingClientRect();
-    var dx = x - (r.left + r.width / 2);
-    var dy = y - (r.top + r.height * 0.45);
-    var d = Math.sqrt(dx * dx + dy * dy) || 1;
-    var m = Math.min(5, d / 40);
-    var t = 'translate(' + ((dx / d) * m) + ' ' + ((dy / d) * m) + ')';
-    Array.prototype.forEach.call(pupils, function (c) { c.setAttribute('transform', t); });
-  }
-  document.addEventListener('mousemove', function (e) { look(e.clientX, e.clientY); });
-  document.addEventListener('touchmove', function (e) {
-    if (e.touches && e.touches[0]) { look(e.touches[0].clientX, e.touches[0].clientY); }
-  });
-})();
+/* TL-FLOATERS: small trident logos drifting in the background, sized to the screen */
 (function () {
   var box = document.getElementById('tlFloaters');
-  if (!box) {
-    box = document.createElement('div');
-    box.id = 'tlFloaters';
-    document.body.insertBefore(box, document.body.firstChild);
-  }
+  if (!box) { return; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function build() {
     box.innerHTML = '';
@@ -310,20 +196,46 @@ document.addEventListener('click', function (e) {
       var img = document.createElement('img');
       img.src = 'truthless-logo-white.png';
       img.alt = '';
-      var size = rnd(big * 0.45, big);
-      img.style.width = size + 'px';
-      img.style.left = rnd(0, 100) + '%';
-      img.style.top = rnd(0, 100) + '%';
-      img.style.animationDuration = rnd(14, 30) + 's, ' + rnd(18, 50) + 's';
+      img.style.width = rnd(big * 0.5, big) + 'px';
+      img.style.left = rnd(0, 95) + '%';
+      img.style.top = rnd(0, 95) + '%';
+      img.style.animationDuration = rnd(14, 30) + 's, ' + rnd(20, 50) + 's';
       img.style.animationDelay = '-' + rnd(0, 20) + 's, -' + rnd(0, 30) + 's';
       box.appendChild(img);
     }
   }
   var timer = null;
-  window.addEventListener('resize', function () {
-    clearTimeout(timer);
-    timer = setTimeout(build, 250);
-  });
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(build, 250); });
   window.addEventListener('orientationchange', function () { setTimeout(build, 300); });
   build();
+})();
+/* TL-BLINK: the hooded figure blinks 10 seconds after load, then at random times */
+(function () {
+  var svg = document.querySelector('.wallscene svg');
+  if (!svg) { return; }
+  var NS = 'http://www.w3.org/2000/svg';
+  var lids = [238, 282].map(function (x) {
+    var e = document.createElementNS(NS, 'ellipse');
+    e.setAttribute('cx', x);
+    e.setAttribute('cy', 134);
+    e.setAttribute('rx', 24);
+    e.setAttribute('ry', 20);
+    e.setAttribute('fill', '#0e0e12');
+    e.style.transformBox = 'fill-box';
+    e.style.transformOrigin = '50% 0%';
+    e.style.transform = 'scaleY(0)';
+    e.setAttribute('stroke-width', '0');
+    e.style.pointerEvents = 'none';
+    svg.appendChild(e);
+    return e;
+  });
+  function blink() {
+    lids.forEach(function (l) { l.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)', offset: 0.35 }, { transform: 'scaleY(1)', offset: 0.6 }, { transform: 'scaleY(0)' }], { duration: 320, easing: 'ease-in-out' }); });
+    /* lids reopen by themselves when the animation ends */
+  }
+  function later() {
+    blink();
+    setTimeout(later, 6000 + Math.random() * 8000);
+  }
+  setTimeout(later, 10000);
 })();
