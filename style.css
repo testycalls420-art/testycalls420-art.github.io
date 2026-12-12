@@ -218,3 +218,10 @@ img, svg { max-width: 100%; }
 #tlPic { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 #tlName { font-size: 0.85rem; }
 @media (max-width: 700px) { #tlName { display: none; } }
+
+/* TL-CLOTHING-START */
+.tl-clothing { padding: 40px 20px; text-align: center; }
+.tl-clothing .tl-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.tl-clothing .tl-card { width: 280px; max-width: 90vw; }
+.tl-clothing .tl-card img { width: 100%; height: auto; border-radius: 8px; }
+/* TL-CLOTHING-END */
