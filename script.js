@@ -90,7 +90,16 @@ categories.forEach(cat => {
   });
 });
 
-function paint(box, c) {
+function tlPaint(box, c) {
+  const pic = box.querySelector("img");
+  const src = pic ? (pic.getAttribute("src") || "") : "";
+  if (src.indexOf("images/clothing/") !== 0) return false;
+  const base = src.replace(/\.svg$/, "").split("--")[0];
+  box.style.background = "#111";
+  pic.src = base + "--" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".svg";
+  return true;
+}
+function paint(box, c) { if (tlPaint(box, c)) return;
   box.style.background = c.hex;
   const pic = box.querySelector("img"); if (!(pic.getAttribute("src") || "").startsWith("images/clothing/")) pic.src = c.logo;
 }
