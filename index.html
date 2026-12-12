@@ -801,6 +801,41 @@ document.addEventListener('click', async function (e) {
   window.addEventListener('load', draw);
   setTimeout(draw, 800);
 })();
+</script><!-- TL-PROFILE -->
+<style>
+nav{position:relative}
+#tlProfile{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#tlProfile:hover{background:rgba(255,255,255,.18)}
+#tlDrop{display:none;position:absolute;top:100%;right:12px;min-width:210px;background:#0b0b0b;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px;z-index:200;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#tlDrop.open{display:flex}
+#tlDrop > div{position:static!important;display:flex!important;flex-direction:column;gap:8px;margin:0!important;width:auto!important;transform:none!important}
+#tlDrop > a{color:#fff;text-decoration:none;padding:8px 4px;border-top:1px solid rgba(255,255,255,.12)}
+</style>
+<script>
+(function () {
+  var nav = document.querySelector('nav'); if (!nav) { return; }
+  var btn = document.createElement('button');
+  btn.id = 'tlProfile'; btn.type = 'button'; btn.setAttribute('aria-label', 'Profile');
+  btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+  var drop = document.createElement('div'); drop.id = 'tlDrop';
+  var tries = 0;
+  var t = setInterval(function () {
+    var wish = document.getElementById('tlWishBtn'), signin = document.getElementById('tlSignIn');
+    if ((wish && signin) || ++tries > 50) {
+      clearInterval(t);
+      if (wish) { drop.appendChild(wish.parentNode); }
+      if (signin) { drop.appendChild(signin.parentNode); }
+      var contact = nav.querySelector('a[href="#contact"]');
+      if (contact) { drop.appendChild(contact); }
+      nav.appendChild(btn); nav.appendChild(drop);
+    }
+  }, 100);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#tlProfile')) { drop.classList.toggle('open'); return; }
+    if (e.target.closest('#tlDrop')) { setTimeout(function () { drop.classList.remove('open'); }, 150); return; }
+    drop.classList.remove('open');
+  });
+})();
 </script></body>
 </html>
 
