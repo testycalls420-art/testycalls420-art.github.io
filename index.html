@@ -947,7 +947,7 @@ nav{position:relative}
   ].join('');
   var live = [];
   function spawn() {
-    var sc = 2.1 + Math.random() * 0.5;
+    var sc = 3 + Math.random() * 0.2;
     var w = document.createElement('div'); w.className = 'tlw';
     w.innerHTML = SVG.replace('WW', Math.round(40 * sc)).replace('HH', Math.round(90 * sc));
     w.style.bottom = '0px';
@@ -1019,7 +1019,7 @@ nav{position:relative}
     '<g class="eyes"><circle class="e" cx="16.5" cy="14.5" r="1.9"/><circle class="e" cx="23.5" cy="14.5" r="1.9"/></g></g>',
     '</g></svg>'
   ].join('');
-  var sc = 2.6, busy = false, IN = 14000, STAY = 30000, OUT = 14000;
+  var sc = 3, busy = false, IN = 14000, STAY = 30000, OUT = 14000;
   function run() {
     if (busy || document.hidden) { return; }
     busy = true;
@@ -1046,6 +1046,10 @@ nav{position:relative}
   setInterval(run, 120000);
 })();
 </script>
+<style>
+#tlWalkers .tlw.look .flip circle,#tlWalkers .tlw.look .flip rect:last-child,#tlWalkers .tlw.back .flip circle,#tlWalkers .tlw.back .flip rect:last-child{fill:#ff2a2a;animation:tlFlipGlow .5s ease-in-out infinite alternate}
+@keyframes tlFlipGlow{from{filter:drop-shadow(0 0 2px #ff1a1a) drop-shadow(0 0 6px #ff0000)}to{filter:drop-shadow(0 0 5px #ff1a1a) drop-shadow(0 0 16px #ff0000) drop-shadow(0 0 28px #ff0000)}}
+</style>
 </body>
 </html>
 
