@@ -792,7 +792,7 @@ document.addEventListener('click', async function (e) {
         d.textContent = short(s[i].name);
         var a = cache[s[i].url];
         if (a) { d.style.backgroundImage = 'url(' + a + ')'; d.className += ' art'; } else { art(s[i].url); }
-        d.addEventListener('click', function () { P.choose(i); });
+        d.addEventListener('click', function () { if (i === cur) { var m = String(s[i].url).match(/^(https:\/\/soundcloud\.com\/[^\/]+)/); if (m) { window.open(m[1], '_blank', 'noopener'); } } else { P.choose(i); } });
         box.appendChild(d);
       })(i);
     }
