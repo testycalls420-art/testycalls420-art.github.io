@@ -233,3 +233,20 @@ document.addEventListener('click', async function (e) {
   }
   setTimeout(later, 10000);
 })();
+/* TL-SPONSOR: sponsor slots open WhatsApp */
+(function () {
+  var link = 'https://wa.me/27681931776?text=' + encodeURIComponent('Hi truthless_rza, I want to put my logo or brand in a sponsor slot on TruthLess.');
+  function go() { window.open(link, '_blank'); }
+  var found = document.querySelectorAll('[class*="sponsor" i], [id*="sponsor" i]');
+  if (!found.length) {
+    found = [];
+    document.querySelectorAll('div, span, a, li').forEach(function (el) {
+      if (el.children.length === 0 && /sponsor/i.test(el.textContent)) { found.push(el); }
+    });
+  }
+  Array.prototype.forEach.call(found, function (el) {
+    el.style.cursor = 'pointer';
+    el.setAttribute('role', 'link');
+    el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(); });
+  });
+})();
