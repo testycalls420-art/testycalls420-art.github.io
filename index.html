@@ -23,8 +23,8 @@
 <span class="logo"><img class="nav-logo" src="truthless-logo-white.png" alt="">
 <span style="display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;"><span style="display:block;">TRUTHLESS</span><span style="display:block;font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive;font-style:italic;font-weight:normal;font-size:1.3rem;letter-spacing:0;margin-top:2px;">j.k.smith</span></span></span>
 <div>
-<a href="#shop">Shop</a>
-<a href="#about">About</a>
+
+
 <a href="#contact">Contact</a>
 </div>
 </nav>
@@ -835,6 +835,74 @@ nav{position:relative}
     if (e.target.closest('#tlDrop')) { setTimeout(function () { drop.classList.remove('open'); }, 150); return; }
     drop.classList.remove('open');
   });
+})();
+</script><!-- TL-ME -->
+<style>
+#tlMe{display:none;flex-direction:column;gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.15)}
+#tlMe.on{display:flex}
+#tlPicWrap{width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid #ff6a1a;cursor:pointer;align-self:center;background:#222;display:block}
+#tlPic{width:100%;height:100%;object-fit:cover;display:block}
+#tlMeName{text-align:center;font-weight:bold;cursor:pointer;color:#fff}
+#tlMeHint{text-align:center;font-size:11px;color:#aaa}
+#tlProfile img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#tlProfile{overflow:hidden}
+</style>
+<script>
+(function () {
+  var me = document.createElement('div'); me.id = 'tlMe';
+  var wrap = document.createElement('label'); wrap.id = 'tlPicWrap';
+  var img = document.createElement('img'); img.id = 'tlPic'; img.alt = '';
+  var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
+  wrap.appendChild(img); wrap.appendChild(inp);
+  var nm = document.createElement('div'); nm.id = 'tlMeName'; nm.title = 'Tap to change nickname';
+  var hint = document.createElement('div'); hint.id = 'tlMeHint'; hint.textContent = 'Tap the picture or name to change them';
+  me.appendChild(wrap); me.appendChild(nm); me.appendChild(hint);
+  var user = null, btn = null, defIcon = '';
+
+  function paint() {
+    var pic = user ? (localStorage.getItem('tlPic:' + user.uid) || user.photoURL || '') : '';
+    img.src = pic;
+    nm.textContent = user ? (localStorage.getItem('tlNick:' + user.uid) || user.displayName || 'Your name') : '';
+    if (btn) {
+      if (pic) { btn.innerHTML = '<img src="' + pic + '" alt="">'; } else { btn.innerHTML = defIcon; }
+    }
+  }
+  inp.addEventListener('change', function () {
+    var f = inp.files[0]; if (!f || !user) { return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas'); c.width = c.height = 128;
+        var s = Math.min(im.width, im.height);
+        c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 128, 128);
+        localStorage.setItem('tlPic:' + user.uid, c.toDataURL('image/jpeg', 0.8));
+        paint();
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+  nm.addEventListener('click', function () {
+    var n = prompt('Nickname', nm.textContent);
+    if (n && user) { localStorage.setItem('tlNick:' + user.uid, n.trim().slice(0, 30)); paint(); }
+  });
+
+  var tries = 0;
+  var t = setInterval(function () {
+    var drop = document.getElementById('tlDrop');
+    btn = document.getElementById('tlProfile');
+    if (drop && btn && window.firebase && firebase.apps && firebase.apps.length) {
+      clearInterval(t);
+      defIcon = btn.innerHTML;
+      drop.insertBefore(me, drop.firstChild);
+      firebase.auth().onAuthStateChanged(function (u) {
+        user = u;
+        me.className = u ? 'on' : '';
+        paint();
+      });
+    } else if (++tries > 100) { clearInterval(t); }
+  }, 150);
 })();
 </script></body>
 </html>
