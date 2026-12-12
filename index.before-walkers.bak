@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TruthLess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<filter id="meltFilter" x="-20%" y="-20%" width="140%" height="160%">
+<feTurbulence type="fractalNoise" baseFrequency="0.025 0.002" numOctaves="2" seed="4" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G">
+<animate attributeName="scale" values="60;160;60" dur="9s" repeatCount="indefinite"/>
+</feDisplacementMap>
+</filter>
+</svg>
+<div id="melt"></div>
+<div id="tlFloaters"></div>
+
+
+<nav>
+<span class="logo"><img class="nav-logo" src="truthless-logo-white.png" alt="">
+<span style="display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;"><span style="display:block;">TRUTHLESS</span><span style="display:block;font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive;font-style:italic;font-weight:normal;font-size:1.3rem;letter-spacing:0;margin-top:2px;">j.k.smith</span></span></span>
+<div>
+
+
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<img class="hero-logo" src="truthless-logo-white.png" alt="TruthLess logo">
+<p class="signature">by bastard_flows</p>
+
+<div class="wallscene" style="position:relative;width:520px;max-width:95%;height:300px;margin:10px auto 0;overflow:hidden;background:transparent;">
+<style>
+@keyframes neonPulse{0%,100%{opacity:1;filter:brightness(0) saturate(100%) invert(14%) sepia(98%) saturate(7400%) hue-rotate(358deg) brightness(105%) drop-shadow(0 0 4px #ff1a1a) drop-shadow(0 0 12px #ff0000) drop-shadow(0 0 26px #ff0000)}45%{opacity:0.92}50%{opacity:0.55}55%{opacity:1}}
+@keyframes emberUp{0%{opacity:0;transform:translateY(0)}20%{opacity:0.9}100%{opacity:0;transform:translateY(-140px)}}
+.wallscene .neonlogo{position:absolute;left:50%;top:88px;width:52px;height:49px;object-fit:cover;object-position:50% 0%;transform:translateX(-50%);animation:neonPulse 3.2s ease-in-out infinite;}
+.wallscene .ember{position:absolute;top:240px;width:4px;height:4px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 8px 3px rgba(255,0,0,0.7);animation:emberUp 4s ease-out infinite;}
+</style>
+<svg viewBox="0 0 520 300" width="520" style="position:absolute;left:0;top:0;max-width:100%;"><path d="M60 300 C70 240 150 225 210 215 L310 215 C370 225 450 240 460 300 Z" fill="#07070a" stroke="#1c1c24" stroke-width="2"/><path d="M170 235 C150 150 175 40 260 28 C345 40 370 150 350 235 C320 210 200 210 170 235 Z" fill="#050507" stroke="#1c1c24" stroke-width="2"/><path d="M200 215 C185 150 200 75 260 62 C320 75 335 150 320 215 C295 232 225 232 200 215 Z" fill="#000000"/><path d="M215 128 C215 90 235 78 260 78 C285 78 305 90 305 128 C305 170 285 198 260 198 C235 198 215 170 215 128 Z" fill="#0e0e12" stroke="#2a2a33" stroke-width="2"/><path d="M200 70 C215 45 305 45 320 70" fill="none" stroke="#23232c" stroke-width="2"/><defs><filter id="eyeGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="6"/></filter></defs><path d="M221 134 C229 125 247 125 255 134 C247 144 229 144 221 134 Z" fill="#000000" stroke="#2a2a33" stroke-width="1.5"/><path d="M265 134 C273 125 291 125 299 134 C291 144 273 144 265 134 Z" fill="#000000" stroke="#2a2a33" stroke-width="1.5"/><circle cx="238" cy="134" r="9" fill="#ffffff" opacity="0.9" filter="url(#eyeGlow)"><animate attributeName="opacity" values="0.9;0.5;0.9" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="282" cy="134" r="9" fill="#ffffff" opacity="0.9" filter="url(#eyeGlow)"><animate attributeName="opacity" values="0.9;0.5;0.9" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="238" cy="134" r="3.5" fill="#ffffff"/><circle cx="282" cy="134" r="3.5" fill="#ffffff"/></svg>
+<img class="neonlogo" src="truthless-logo-white.png" alt="">
+<span class="ember" style="left:90px;animation-delay:0s;"></span>
+<span class="ember" style="left:420px;animation-delay:1.4s;"></span>
+<span class="ember" style="left:250px;animation-delay:2.6s;"></span>
+</div>
+
+<p>Trust no one. Wear it your way.</p>
+<a class="btn" href="#shop">Shop now</a>
+</section>
+
+<section id="shop">
+<h2>Collection</h2>
+<div class="mark">
+<h3 class="mark-title">TruthLess Mark 1</h3>
+<div class="grid" id="mainGrid"></div>
+</div>
+<div id="views"></div>
+<div class="mark">
+<h3 class="mark-title">Mark 2: Ouroboros</h3>
+<div class="soon"><div class="spinner"></div><p>Coming soon</p></div>
+</div>
+<div class="mark">
+<h3 class="mark-title">Mark 3: Ramesses 3</h3>
+<div class="soon"><div class="spinner"></div><p>Coming soon</p></div>
+</div>
+</section>
+
+<section id="about">
+<h2>About</h2>
+<p>We make clothing designed to suit you better. Comfort should never come with a price, so we build every piece to feel as good as it looks, without compromise. Our work is guided by a simple belief: that when people feel at ease in what they wear, they carry themselves differently, and the world around them looks a little better for it. We strive to improve the view, one person at a time.</p>
+<p>Trust no one. Wear it your way.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Order or ask us anything. Here is what we can help with and where to reach us.</p>
+<div class="contact-info">
+<div class="contact-card">
+<h3>Questions about a piece</h3>
+<p>Sizing, colours, fabric, restocks and when each Mark drops. Message us on Instagram @truthless_rza and we will get back to you.</p>
+</div>
+<div class="contact-card">
+<h3>Custom fits</h3>
+<p>Want something made to your measurements or a custom design? Message us on Instagram @truthless_rza for custom fits and any questions about the brand.</p>
+</div>
+<div class="contact-card">
+<h3>Wrong or missing orders</h3>
+<p>If your order is wrong, damaged or has not been delivered, email us at <a href="mailto:smithjeraldo02@gmail.com">smithjeraldo02@gmail.com</a>. Please include your order number (it looks like TL-20261210-4821), your name and a photo if something is wrong with the item.</p>
+</div>
+<div class="contact-card">
+<h3>Before you contact us</h3>
+<p>Keep your order number handy, and tell us the size and colour you ordered. It helps us fix things faster.</p>
+</div>
+</div>
+<div class="contact-links">
+<a class="btn" href="https://www.instagram.com/truthless_rza" target="_blank">Instagram @truthless_rza</a>
+<a class="btn" href="mailto:smithjeraldo02@gmail.com">Email us</a>
+</div>
+</section>
+
+<div id="modal" class="modal">
+<div class="modal-box">
+<button id="mClose" class="close">&times;</button>
+<div id="mBox" class="m-img"><img id="mImg" src="truthless-logo-white.png" alt=""></div>
+<div class="m-info">
+<h2 id="mName"></h2>
+<p id="mColour"></p>
+<div id="mDots" class="swatches"></div>
+<label>Size
+<select id="mSize">
+<option>S</option>
+<option selected>M</option>
+<option>L</option>
+<option>XL</option>
+<option>XXL</option>
+</select>
+</label>
+<a id="mOrder" class="btn" href="#">Coming soon</a>
+<div id="orderBox" style="display:none;margin-top:14px;"><p id="orderNum" style="margin:0 0 8px;"></p><a id="mWhats" class="btn" href="#" target="_blank">Send order on WhatsApp</a></div>
+</div>
+</div>
+</div>
+
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+const phone = "27681931776";
+
+const PF_SITE = "https://testycalls420-art.github.io/";
+const PRICES = {
+  "Pullover Hoodie": 600, "Zip-Up Hoodie": 650, "Oversized Hoodie": 700,
+  "Joggers": 450, "Straight Fit Pants": 450, "Wide Leg Pants": 480,
+  "Relaxed Cargo": 550, "Slim Cargo": 550, "Baggy Cargo": 580,
+  "Oversized Boxy Tee": 300, "Classic Crew Neck Tee": 250, "Long Sleeve Tee": 320
+};
+
+const colours = [
+  { name: "Black", hex: "#111111", logo: "truthless-logo-white.png" },
+  { name: "Dark Blue", hex: "#12203f", logo: "truthless-logo-white.png" },
+  { name: "Dark Red", hex: "#5c0f16", logo: "truthless-logo-white.png" },
+  { name: "Grey", hex: "#6e6e6e", logo: "truthless-logo-white.png" },
+  { name: "Beige", hex: "#d8c8a8", logo: "truthless-logo-black.png" }
+];
+
+const categories = [
+  { title: "Hoodies", styles: ["Pullover Hoodie", "Zip-Up Hoodie", "Oversized Hoodie"] },
+  { title: "Pants", styles: ["Joggers", "Straight Fit Pants", "Wide Leg Pants"] },
+  { title: "Cargo Pants", styles: ["Relaxed Cargo", "Slim Cargo", "Baggy Cargo"] },
+  { title: "T-Shirts", styles: ["Oversized Boxy Tee", "Classic Crew Neck Tee", "Long Sleeve Tee"] }
+];
+
+const modal = document.getElementById("modal");
+const mBox = document.getElementById("mBox");
+const mName = document.getElementById("mName");
+const mColour = document.getElementById("mColour");
+const mDots = document.getElementById("mDots");
+const mSize = document.getElementById("mSize");
+const mOrder = document.getElementById("mOrder");
+const mainGrid = document.getElementById("mainGrid");
+const views = document.getElementById("views");
+const marks = document.querySelectorAll("#shop .mark");
+
+function hideAllViews() { document.querySelectorAll(".cat-view").forEach(v => v.style.display = "none"); }
+
+const collectionsCard = document.createElement("div");
+collectionsCard.className = "tab-card";
+collectionsCard.innerHTML = '<div class="img"><img src="truthless-logo-white.png" alt=""></div><h3>Collections</h3><p class="view">View all &rarr;</p>';
+mainGrid.appendChild(collectionsCard);
+
+const typesView = document.createElement("div");
+typesView.className = "cat-view";
+typesView.innerHTML =
+  '<button class="btn back">&larr; Back to Mark 1</button>' +
+  '<h3 class="mark-title">TruthLess Mark 1 - Collections</h3>' +
+  '<div class="grid" id="typesGrid"></div>';
+views.appendChild(typesView);
+const typesGrid = typesView.querySelector("#typesGrid");
+
+collectionsCard.addEventListener("click", () => {
+  marks.forEach(m => m.style.display = "none");
+  typesView.style.display = "block";
+  document.getElementById("shop").scrollIntoView();
+});
+typesView.querySelector(".back").addEventListener("click", () => {
+  typesView.style.display = "none";
+  marks.forEach(m => m.style.display = "");
+  document.getElementById("shop").scrollIntoView();
+});
+
+categories.forEach(cat => {
+  const tab = document.createElement("div");
+  tab.className = "tab-card";
+  tab.innerHTML = '<div class="img"><img src="truthless-logo-white.png" alt=""></div><h3>' + cat.title + '</h3><p class="view">View 3 styles &rarr;</p>';
+  typesGrid.appendChild(tab);
+
+  const view = document.createElement("div");
+  view.className = "cat-view";
+  view.innerHTML =
+    '<button class="btn back">&larr; Back to Mark 1</button>' +
+    '<h3 class="mark-title">TruthLess Mark 1 - ' + cat.title + '</h3>' +
+    '<div class="grid">' +
+    cat.styles.map(s => '<div class="card"><div class="img"><img src="truthless-logo-white.png" alt=""></div><h3>' + s + '</h3><div class="swatches"></div></div>').join("") +
+    '</div>';
+  views.appendChild(view);
+
+  tab.addEventListener("click", () => {
+    typesView.style.display = "none";
+    view.style.display = "block";
+    document.getElementById("shop").scrollIntoView();
+  });
+  view.querySelector(".back").textContent = "\u2190 Back to Collections";
+  view.querySelector(".back").addEventListener("click", () => {
+    view.style.display = "none";
+    typesView.style.display = "block";
+    document.getElementById("shop").scrollIntoView();
+  });
+});
+
+function paint(box, c) {
+  box.style.background = c.hex;
+  box.querySelector("img").src = c.logo;
+}
+
+function makeDots(container, onPick) {
+  colours.forEach(c => {
+    const dot = document.createElement("button");
+    dot.className = "dot";
+    dot.title = c.name;
+    dot.style.background = c.hex;
+    dot.onclick = e => { e.stopPropagation(); onPick(c); };
+    container.appendChild(dot);
+  });
+}
+
+function updateOrder() {
+  mOrder.removeAttribute("href");
+  mOrder.removeAttribute("target");
+  const price = PRICES[mName.textContent];
+  mOrder.textContent = price ? "Pay R" + price : "Coming soon";
+  mOrder.classList.toggle("disabled", !price);
+}
+
+function openModal(card) {
+  mName.textContent = card.querySelector("h3").textContent;
+  mDots.innerHTML = "";
+  const start = colours.find(c => c.name === card.dataset.colour) || colours[0];
+  mColour.textContent = start.name;
+  paint(mBox, start);
+  makeDots(mDots, c => {
+    paint(mBox, c);
+    paint(card.querySelector(".img"), c);
+    card.dataset.colour = c.name;
+    mColour.textContent = c.name;
+    updateOrder();
+  });
+  updateOrder();
+  modal.classList.add("open");
+}
+
+document.querySelectorAll(".card").forEach(card => {
+  const box = card.querySelector(".img");
+  const swatches = card.querySelector(".swatches");
+  card.dataset.colour = "Black";
+  makeDots(swatches, c => { paint(box, c); card.dataset.colour = c.name; });
+  paint(box, colours[0]);
+  card.addEventListener("click", () => openModal(card));
+});
+
+mSize.addEventListener("change", updateOrder);
+document.getElementById("mClose").onclick = () => modal.classList.remove("open");
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+updateOrder();
+
+function tlOrderNumber() {
+  var d = new Date();
+  var ds = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+  return 'TL-' + ds + '-' + Math.floor(1000 + Math.random() * 9000);
+}
+
+const WORKER = "https://fancy-darkness-cb50.testycalls420.workers.dev";
+document.addEventListener('click', async function (e) {
+  var btn = e.target.closest ? e.target.closest('#mOrder') : null;
+  if (!btn) { return; }
+  e.preventDefault();
+  if (!PRICES[mName.textContent]) { return; }
+  var res = await fetch(WORKER, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: mName.textContent, colour: mColour.textContent, size: mSize.value })
+  });
+  if (!res.ok) { alert('Could not start payment'); return; }
+  var fields = await res.json();
+  var f = document.createElement('form');
+  f.method = 'POST';
+  f.action = 'https://www.payfast.co.za/eng/process';
+  Object.keys(fields).forEach(function (k) {
+    var i = document.createElement('input');
+    i.type = 'hidden'; i.name = k; i.value = fields[k];
+    f.appendChild(i);
+  });
+  document.body.appendChild(f);
+  f.submit();
+}, true);
+
+/* TL-FLOATERS: small trident logos drifting in the background, sized to the screen */
+(function () {
+  var box = document.getElementById('tlFloaters');
+  if (!box) { return; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function build() {
+    box.innerHTML = '';
+    var w = window.innerWidth, h = window.innerHeight;
+    var count = Math.max(8, Math.min(30, Math.round((w * h) / 55000)));
+    var big = Math.max(34, Math.min(80, w / 14));
+    for (var i = 0; i < count; i++) {
+      var img = document.createElement('img');
+      img.src = 'truthless-logo-white.png';
+      img.alt = '';
+      img.style.width = rnd(big * 0.5, big) + 'px';
+      img.style.left = rnd(0, 95) + '%';
+      img.style.top = rnd(0, 95) + '%';
+      img.style.animationDuration = rnd(14, 30) + 's, ' + rnd(20, 50) + 's';
+      img.style.animationDelay = '-' + rnd(0, 20) + 's, -' + rnd(0, 30) + 's';
+      box.appendChild(img);
+    }
+  }
+  var timer = null;
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(build, 250); });
+  window.addEventListener('orientationchange', function () { setTimeout(build, 300); });
+  build();
+})();
+/* TL-BLINK: the hooded figure blinks 10 seconds after load, then at random times */
+(function () {
+  var svg = document.querySelector('.wallscene svg');
+  if (!svg) { return; }
+  var NS = 'http://www.w3.org/2000/svg';
+  var lids = [238, 282].map(function (x) {
+    var e = document.createElementNS(NS, 'ellipse');
+    e.setAttribute('cx', x);
+    e.setAttribute('cy', 134);
+    e.setAttribute('rx', 24);
+    e.setAttribute('ry', 20);
+    e.setAttribute('fill', '#0e0e12');
+    e.style.transformBox = 'fill-box';
+    e.style.transformOrigin = '50% 0%';
+    e.style.transform = 'scaleY(0)';
+    e.setAttribute('stroke-width', '0');
+    e.style.pointerEvents = 'none';
+    svg.appendChild(e);
+    return e;
+  });
+  function blink() {
+    lids.forEach(function (l) { l.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)', offset: 0.35 }, { transform: 'scaleY(1)', offset: 0.6 }, { transform: 'scaleY(0)' }], { duration: 320, easing: 'ease-in-out' }); });
+    /* lids reopen by themselves when the animation ends */
+  }
+  function later() {
+    blink();
+    setTimeout(later, 6000 + Math.random() * 8000);
+  }
+  setTimeout(later, 10000);
+})();
+
+/* TL-SHOP: wishlist, cart, pre-purchase */
+(function () {
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  function store(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
+  var wish = load('tlWish'), cart = load('tlCart'), mode = 'cart';
+
+  var icons = el('div'); icons.id = 'tlIcons';
+  icons.innerHTML = '<button id="tlWishBtn" type="button" title="Wishlist">&#9825; <span id="tlWishN">0</span></button><button id="tlCartBtn" type="button" title="Cart">&#128722; <span id="tlCartN">0</span></button>';
+  (document.querySelector('nav') || document.body).appendChild(icons);
+
+  var panel = el('div'); panel.id = 'tlShop';
+  panel.innerHTML = '<div id="tlShopBox"><button id="tlShopX" type="button">&times;</button><h3 id="tlShopTitle"></h3><div id="tlShopList"></div><div id="tlShopFoot"></div></div>';
+  document.body.appendChild(panel);
+  var list = panel.querySelector('#tlShopList'), title = panel.querySelector('#tlShopTitle'), foot = panel.querySelector('#tlShopFoot');
+
+  function counts() {
+    document.getElementById('tlWishN').textContent = wish.length;
+    document.getElementById('tlCartN').textContent = cart.length;
+    document.querySelectorAll('.tlHeart').forEach(function (h) {
+      var on = wish.indexOf(h.dataset.name) > -1;
+      h.classList.toggle('on', on);
+      h.innerHTML = on ? '&#9829;' : '&#9825;';
+    });
+  }
+  function toggleWish(name) {
+    var i = wish.indexOf(name);
+    if (i > -1) { wish.splice(i, 1); } else { wish.push(name); }
+    store('tlWish', wish); counts();
+    if (panel.classList.contains('open') && mode === 'wish') { render(); }
+  }
+  function openByName(name) {
+    var cards = document.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector('h3').textContent === name) { cards[i].click(); return; }
+    }
+  }
+  async function pay(it) {
+    var res = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: it.name, colour: it.colour, size: it.size }) });
+    if (!res.ok) { alert('Could not start payment'); return; }
+    var fields = await res.json();
+    var f = document.createElement('form'); f.method = 'POST'; f.action = 'https://www.payfast.co.za/eng/process';
+    Object.keys(fields).forEach(function (k) {
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = fields[k]; f.appendChild(i);
+    });
+    document.body.appendChild(f); f.submit();
+  }
+  function render() {
+    list.innerHTML = ''; foot.innerHTML = '';
+    if (mode === 'wish') {
+      title.textContent = 'Wishlist';
+      if (!wish.length) { list.appendChild(el('p', '', 'Nothing here yet. Tap a heart on any item.')); }
+      wish.forEach(function (name) {
+        var row = el('div', 'tlRow'); row.appendChild(el('span', '', name));
+        var v = el('button', 'btn', 'View'); v.type = 'button';
+        v.onclick = function () { panel.classList.remove('open'); openByName(name); };
+        var r = el('button', 'btn', 'Remove'); r.type = 'button';
+        r.onclick = function () { toggleWish(name); };
+        row.appendChild(v); row.appendChild(r); list.appendChild(row);
+      });
+    } else {
+      title.textContent = 'Pre-purchase';
+      var total = 0;
+      if (!cart.length) { list.appendChild(el('p', '', 'Your cart is empty.')); }
+      cart.forEach(function (it, i) {
+        total += it.price;
+        var row = el('div', 'tlRow'); row.appendChild(el('span', '', it.name + ' - ' + it.colour + ' - ' + it.size + ' - R' + it.price));
+        var p = el('button', 'btn', 'Pay'); p.type = 'button';
+        p.onclick = function () { pay(it); };
+        var r = el('button', 'btn', 'Remove'); r.type = 'button';
+        r.onclick = function () { cart.splice(i, 1); store('tlCart', cart); counts(); render(); };
+        row.appendChild(p); row.appendChild(r); list.appendChild(row);
+      });
+      if (cart.length) { foot.textContent = 'Total: R' + total; }
+    }
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    var h = el('span', 'tlHeart'); h.dataset.name = c.querySelector('h3').textContent;
+    h.onclick = function (e) { e.stopPropagation(); toggleWish(h.dataset.name); };
+    c.querySelector('.img').appendChild(h);
+  });
+
+  var add = el('button', 'btn', 'Add to cart'); add.type = 'button';
+  var wb = el('button', 'btn', 'Wishlist'); wb.type = 'button';
+  mOrder.insertAdjacentElement('afterend', wb);
+  mOrder.insertAdjacentElement('afterend', add);
+  add.onclick = function () {
+    var name = mName.textContent, price = PRICES[name];
+    if (!price) { return; }
+    cart.push({ name: name, colour: mColour.textContent, size: mSize.value, price: price });
+    store('tlCart', cart); counts();
+    add.textContent = 'Added!'; setTimeout(function () { add.textContent = 'Add to cart'; }, 1200);
+  };
+  wb.onclick = function () { toggleWish(mName.textContent); };
+
+  document.getElementById('tlWishBtn').onclick = function () { mode = 'wish'; render(); panel.classList.add('open'); };
+  document.getElementById('tlCartBtn').onclick = function () { mode = 'cart'; render(); panel.classList.add('open'); };
+  panel.querySelector('#tlShopX').onclick = function () { panel.classList.remove('open'); };
+  panel.addEventListener('click', function (e) { if (e.target === panel) { panel.classList.remove('open'); } });
+  counts();
+})();
+
+/* TL-AUTH: Google sign-in */
+(function () {
+  var cfg = { apiKey: "AIzaSyAQnlk77D_xzGLa66voOpy_Mn78Ok8f1vw", authDomain: "truthless-8cce3.firebaseapp.com", projectId: "truthless-8cce3", appId: "1:87935425779:web:88eb027cb721922590eb86" };
+  function loadJs(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb; document.head.appendChild(s); }
+  var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var box = document.createElement('div'); box.id = 'tlAuth';
+  box.innerHTML = '<button id="tlSignIn" type="button">Sign in with Google</button><div id="tlUser" style="display:none"><img id="tlPic" alt=""><span id="tlName"></span><button id="tlOut" type="button">Sign out</button></div>';
+  (document.querySelector('nav') || document.body).appendChild(box);
+  loadJs(base + 'firebase-app-compat.js', function () {
+    loadJs(base + 'firebase-auth-compat.js', function () {
+      firebase.initializeApp(cfg);
+      var auth = firebase.auth();
+      document.getElementById('tlSignIn').onclick = function () {
+        auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { alert('Sign-in failed: ' + e.message); });
+      };
+      document.getElementById('tlOut').onclick = function () { auth.signOut(); };
+      auth.onAuthStateChanged(function (u) {
+        document.getElementById('tlSignIn').style.display = u ? 'none' : '';
+        document.getElementById('tlUser').style.display = u ? 'flex' : 'none';
+        if (u) {
+          document.getElementById('tlName').textContent = u.displayName || u.email;
+          document.getElementById('tlPic').src = u.photoURL || '';
+        }
+        window.tlUser = u; if (u && u.email && !localStorage.getItem('tlSent:' + u.email)) { fetch(WORKER + '/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: u.email, name: u.displayName || '' }) }).then(function (r) { if (r.ok) { localStorage.setItem('tlSent:' + u.email, '1'); } }).catch(function () {}); }
+      });
+    });
+  });
+})();
+
+</script>
+<script>
+/* TL-EYES: figure's eyes follow the cursor */
+(function () {
+  var svg = document.querySelector('.wallscene svg');
+  if (!svg) { return; }
+  var eyes = [];
+  svg.querySelectorAll('circle').forEach(function (c) {
+    var cx = parseFloat(c.getAttribute('cx')), cy = parseFloat(c.getAttribute('cy'));
+    if (cy === 134 && (cx === 238 || cx === 282)) { eyes.push(c); }
+  });
+  var max = 6;
+  document.addEventListener('mousemove', function (e) {
+    var r = svg.getBoundingClientRect();
+    var s = r.width / 520;
+    var mx = (e.clientX - r.left) / s;
+    var my = (e.clientY - r.top) / s;
+    eyes.forEach(function (c) {
+      var cx = parseFloat(c.getAttribute('cx')), cy = parseFloat(c.getAttribute('cy'));
+      var dx = mx - cx, dy = my - cy;
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var m = Math.min(max, d / 12);
+      c.style.transform = 'translate(' + (dx / d * m) + 'px,' + (dy / d * m) + 'px)';
+    });
+  });
+})();
+</script>
+<script>
+/* TL-HOMELINK: clicking the logo goes to the home page */
+(function () {
+  var logo = document.querySelector('nav .logo');
+  if (!logo) { return; }
+  logo.style.cursor = 'pointer';
+  logo.setAttribute('role', 'link');
+  logo.setAttribute('title', 'Home');
+  logo.addEventListener('click', function () {
+    if (location.pathname.split('/').pop() === '' || location.pathname.split('/').pop() === 'index.html') {
+      location.hash = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (typeof hideAllViews === 'function') { hideAllViews(); }
+      document.querySelectorAll('#shop .mark').forEach(function (m) { m.style.display = ''; });
+    } else {
+      location.href = 'index.html';
+    }
+  });
+})();
+</script>
+<!-- TL-PLAYLIST --><!-- TL-BAR -->
+<div id="plPanel">
+  <div id="plHead">&#9835; Playlist</div>
+  <div id="plNow">Pick a song</div>
+  <div id="plCtrl">
+    <button type="button" id="plBack" aria-label="Back">&#9664;&#9664;</button>
+    <button type="button" id="plPlay" aria-label="Play or pause">&#9654;</button>
+    <button type="button" id="plNext" aria-label="Skip">&#9654;&#9654;</button>
+  </div>
+  <ul id="plList"></ul>
+</div>
+<iframe id="plFrame" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Ftoxic-spiter%2Facid-tripping-ft-at0m-x&auto_play=false&hide_related=true&show_comments=false&show_user=false&visual=false" width="100" height="100" allow="autoplay" style="position:fixed;left:-9999px;bottom:0;border:0;" title="playlist"></iframe>
+<script>
+/* TL-PLAYLIST: songs only play when clicked, grouped by artist */
+(function () {
+  var songs = [
+    { artist: 'toxic-spiter', name: 'Acid Tripping', url: 'https://soundcloud.com/toxic-spiter/acid-tripping-ft-at0m-x' },
+    { artist: 'hella-yeezy', name: 'G Kid - I Dont Wanna Rock With', url: 'https://soundcloud.com/hella-yeezy/g-kid-i-dont-wanna-rock-with' },
+    { artist: 'leejonescory', name: 'Beurzerk w/ Park', url: 'https://soundcloud.com/leejonescory/beurzerk-w-park-asianwokstar', vol: 20 },
+    { artist: 'leejonescory', name: 'Re-pect (Bain)', url: 'https://soundcloud.com/leejonescory/re-pect-bain' },
+    { artist: 'leejonescory', name: 'Truth (Bain)', url: 'https://soundcloud.com/leejonescory/truth-bain' },
+    { artist: 'user-259838696', name: 'Still Fly w/ Key ft', url: 'https://soundcloud.com/user-259838696/still-fly-w-key-ft' },
+    { artist: 'ofentse-mohlala', name: 'Senpai Stamps', url: 'https://soundcloud.com/ofentse-mohlala-261707852/senpai-stamps-1' },
+    { artist: 'ofentse-mohlala', name: 'Vilified', url: 'https://soundcloud.com/ofentse-mohlala-261707852/vilified' },
+    { artist: 'rxcsslummy', name: 'Athena ft Lee V.M', url: 'https://soundcloud.com/rxcsslummy/5-athena-ft-lee-v-m' },
+    { artist: 'rxcsslummy', name: 'RVS', url: 'https://soundcloud.com/rxcsslummy/rvs' },
+    { artist: 'jaekivil', name: 'Like I Want To ft Just Santana', url: 'https://soundcloud.com/jaekivil/like-i-want-to-ft-just-santana' },
+    { artist: 'jaekivil', name: 'Turning ft Vikki L Hyness', url: 'https://soundcloud.com/jaekivil/turning-ft-vikki-l-hyness' },
+    { artist: 'hea2xvlien', name: 'Code 188 Suu ft Sonic Brthrs', url: 'https://soundcloud.com/hea2xvlien/code-188-suu-ft-sonic-brthrs' },
+    { artist: 'r-rayshiitheserpent', name: 'Druqz.wav w/ Lee V.M', url: 'https://soundcloud.com/r-rayshiitheserpent/druqz-wav-w-lee-v-m-prod' },
+    { artist: 'user-808944260', name: 'G33ked (prod. Gkeyz)', url: 'https://soundcloud.com/user-808944260/g33ked-prod-gkeyz' },
+    { artist: 'user-808944260', name: 'Nova Scotia', url: 'https://soundcloud.com/user-808944260/nova-scotia-1' },
+    { artist: 'user-808944260', name: 'Wholelottaxen', url: 'https://soundcloud.com/user-808944260/lee-v-m-wholelottaxen-1' },
+    { artist: 'user-808944260', name: 'Fleks', url: 'https://soundcloud.com/user-808944260/fleks' },
+    { artist: 'user-808944260', name: 'Super Geek w/ Sinister', url: 'https://soundcloud.com/user-808944260/super-geek-w-sinister' },
+    { artist: 'martin-steez', name: 'Euphoria', url: 'https://soundcloud.com/martin-steez-320281006/euphoria-mp3' },
+    { artist: 'user-516497385', name: 'Memories Die', url: 'https://soundcloud.com/user-516497385/06-memories-die' },
+    { artist: 'user-516497385', name: 'Conversations with my', url: 'https://soundcloud.com/user-516497385/conversations-with-my' },
+    { artist: 'user-516497385', name: 'Operation See No Evil', url: 'https://soundcloud.com/user-516497385/operation-see-no-evil-with' },
+    { artist: 'user-516497385', name: 'Cant Lie', url: 'https://soundcloud.com/user-516497385/cant-lie' },
+    { artist: 'user-516497385', name: 'France ft Key', url: 'https://soundcloud.com/user-516497385/france-ft-key' },
+    { artist: 'user-516497385', name: 'No Soul', url: 'https://soundcloud.com/user-516497385/no-soul' },
+    { artist: 'user-189468466', name: 'Brain Dead w/ Bryan Ace Suglle', url: 'https://soundcloud.com/user-189468466/brain-dead-w-bryan-ace-suglle' },
+    { artist: 'jimmy-molefe', name: 'Atom x Morris Melodies', url: 'https://soundcloud.com/jimmy-molefe/5-atom-x-morris-melodies' },
+    { artist: 'user-167109984', name: 'Cold Tart', url: 'https://soundcloud.com/user-167109984/cold-tart' },
+    { artist: 'user-271406929', name: 'They Not Ready Hamba', url: 'https://soundcloud.com/user-271406929-778837755/they-not-ready-hamba' },
+    { artist: 'slimok_promethazine444', name: 'Aint Gonna Stop', url: 'https://soundcloud.com/slimok_promethazine444/aint-gonna-stop-prod-aquaries' },
+    { artist: 'slimok_promethazine444', name: 'Azalea Bonus Track', url: 'https://soundcloud.com/slimok_promethazine444/azalea-bonus-track-prod' }
+  ];
+
+  var artists = [];
+  songs.forEach(function (s) { if (artists.indexOf(s.artist) < 0) { artists.push(s.artist); } });
+  songs = artists.reduce(function (all, a) {
+    return all.concat(songs.filter(function (s) { return s.artist === a; }));
+  }, []);
+
+  var frame = document.getElementById('plFrame');
+  var list = document.getElementById('plList');
+  var now = document.getElementById('plNow');
+  var playBtn = document.getElementById('plPlay');
+  if (!frame || !window.SC) { return; }
+  var widget = SC.Widget(frame);
+  var index = -1, playing = false, ready = false;
+
+  var last = null; var order = songs.map(function (s, i) { return i; }); for (var k = order.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)); var tmp = order[k]; order[k] = order[r]; order[r] = tmp; } var pos = -1; window.TLPL = { songs: order.map(function (i) { return songs[i]; }), choose: function (j) { choose(order[j]); } };
+  songs.forEach(function (s, i) {
+    if (s.artist !== last) {
+      last = s.artist;
+      var h = document.createElement('li');
+      h.textContent = s.artist;
+      h.style.cssText = 'cursor:default;font-weight:bold;opacity:.6;text-transform:uppercase;font-size:.75em;letter-spacing:.08em;padding-top:10px;';
+      list.appendChild(h);
+    }
+    var li = document.createElement('li');
+    li.textContent = s.name;
+    li.setAttribute('data-i', i);
+    li.addEventListener('click', function () { choose(i); });
+    list.appendChild(li);
+  });
+
+  function mark() {
+    Array.prototype.forEach.call(list.children, function (li) {
+      var n = li.getAttribute('data-i');
+      li.className = (n !== null && Number(n) === index) ? 'on' : '';
+    });
+    now.textContent = index >= 0 ? songs[index].name : 'Pick a song'; document.dispatchEvent(new CustomEvent('tlsong', { detail: pos }));
+  }
+
+  function choose(i) {
+    if (i < 0) { i = songs.length - 1; }
+    if (i >= songs.length) { i = 0; }
+    index = i; pos = order.indexOf(i);
+    mark();
+    widget.load(songs[i].url, { auto_play: true, hide_related: true, show_comments: false, show_user: false, visual: false });
+    widget.setVolume(songs[i].vol || 18);
+  }
+
+  widget.bind(SC.Widget.Events.READY, function () { ready = true; widget.setVolume(index >= 0 ? (songs[index].vol || 18) : 40); });
+  widget.bind(SC.Widget.Events.PLAY, function () { widget.setVolume(index >= 0 ? (songs[index].vol || 18) : 40); });
+  widget.bind(SC.Widget.Events.PLAY, function () { playing = true; playBtn.innerHTML = '&#10074;&#10074;'; });
+  widget.bind(SC.Widget.Events.PAUSE, function () { playing = false; playBtn.innerHTML = '&#9654;'; });
+  widget.bind(SC.Widget.Events.FINISH, function () { choose(order[(pos + 1) % order.length]); });
+
+  document.getElementById('plNext').addEventListener('click', function () { choose(order[(pos + 1) % order.length]); });
+  document.getElementById('plBack').addEventListener('click', function () { choose(order[(pos - 1 + order.length) % order.length]); });
+  playBtn.addEventListener('click', function () {
+    if (index < 0) { choose(order[0]); return; }
+    if (playing) { widget.pause(); } else { widget.play(); }
+  });
+})();
+</script>
+<script>
+/* TL-REACT: figure pulses and eyes change colour with the music */
+(function () {
+  var BPM = 140;
+  var frame = document.getElementById('plFrame');
+  var svg = document.querySelector('.wallscene svg');
+  var logo = document.querySelector('.wallscene .neonlogo');
+  if (!frame || !svg || !window.SC) { return; }
+  var widget = SC.Widget(frame);
+  var eyes = [];
+  svg.querySelectorAll('circle').forEach(function (c) {
+    var cx = parseFloat(c.getAttribute('cx')), cy = parseFloat(c.getAttribute('cy'));
+    if (cy === 134 && (cx === 238 || cx === 282)) { eyes.push(c); }
+  });
+  var colours = ['#ff0000', '#ff7a00', '#ffee00', '#00ff66', '#00e5ff', '#3a5bff', '#c400ff', '#ff00aa', '#ffffff'];
+  var ci = 0, timer = null, playing = false;
+
+  function beat() {
+    ci = (ci + 1) % colours.length;
+    var col = colours[ci];
+    eyes.forEach(function (c) {
+      c.style.fill = col;
+      c.style.transition = 'fill 0.08s';
+    });
+    if (logo) {
+      logo.classList.remove('tlKick');
+      void logo.offsetWidth;
+      logo.classList.add('tlKick');
+    }
+  }
+
+  function start() {
+    if (timer) { return; }
+    beat();
+    timer = setInterval(beat, 60000 / BPM);
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    eyes.forEach(function (c) { c.style.fill = ''; });
+    if (logo) { logo.classList.remove('tlKick'); }
+  }
+
+  widget.bind(SC.Widget.Events.PLAY, start);
+  widget.bind(SC.Widget.Events.PAUSE, stop);
+  widget.bind(SC.Widget.Events.FINISH, stop);
+})();
+</script>
+<script>
+/* TL-DISC: round button toggles the playlist card */
+(function () {
+  var panel = document.getElementById('plPanel');
+  var frame = document.getElementById('plFrame');
+  if (!panel) { return; }
+  var b = document.createElement('button');
+  b.id = 'plDisc';
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Music');
+  b.innerHTML = '&#9835;';
+  document.body.appendChild(b);
+  b.addEventListener('click', function () { panel.classList.toggle('open'); });
+  if (frame && window.SC) {
+    var w = SC.Widget(frame);
+    w.bind(SC.Widget.Events.PLAY, function () { b.classList.add('spin'); });
+    w.bind(SC.Widget.Events.PAUSE, function () { b.classList.remove('spin'); });
+  }
+})();
+</script>
+<script>
+/* TL-AUTOPLAY: soft fade-in on the visitor's first tap, click or key */
+(function () {
+  var frame = document.getElementById('plFrame');
+  var playBtn = document.getElementById('plPlay');
+  if (!frame || !playBtn || !window.SC) { return; }
+  var w = SC.Widget(frame);
+  var TARGET = 18, started = false, faded = false;
+  w.bind(SC.Widget.Events.PLAY, function () {
+    if (faded) { return; }
+    faded = true;
+    var v = 0;
+    w.setVolume(0);
+    var t = setInterval(function () {
+      v += 1; w.setVolume(v);
+      if (v >= TARGET) { clearInterval(t); }
+    }, 200);
+  });
+  function go(e) {
+    if (started) { return; }
+    started = true;
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.removeEventListener(ev, go, true); });
+    if (e && e.target && e.target.closest && e.target.closest('#plPanel')) { return; }
+    playBtn.click();
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, go, true); });
+})();
+</script>
+<!-- TL-QUEUE -->
+<style>
+.sponsor-rail,.sponsor-slot{display:none!important}
+#tlQueue{position:fixed;top:68px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:50;pointer-events:none}
+#tlQueue .q{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#1a1a1a center/cover no-repeat;color:#fff;font-size:11px;line-height:1.1;text-align:center;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;overflow:hidden;cursor:pointer;opacity:.9;transition:transform .15s}
+#tlQueue .q.art{color:transparent;font-size:0}
+#tlQueue .q.past{opacity:.45;filter:grayscale(1)}
+#tlQueue .q.now{border:3px solid #ff6a1a;opacity:1;transform:scale(1.15);box-shadow:0 0 14px rgba(255,106,26,.7)}
+#tlQueue .q:hover{opacity:1;transform:scale(1.08)}
+@media(max-width:700px){#tlQueue{gap:6px}#tlQueue .q{width:44px;height:44px;font-size:9px}}
+</style>
+<div id="tlQueue"></div>
+<script>
+(function () {
+  var box = document.getElementById('tlQueue'), cur = -1, pending = {};
+  var cache = {};
+  try { cache = JSON.parse(localStorage.getItem('tlArt') || '{}'); } catch (e) {}
+  function short(n) { return n.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).join(' '); }
+  function art(url) {
+    if (cache[url] || pending[url]) { return; }
+    pending[url] = true;
+    fetch('https://soundcloud.com/oembed?format=json&url=' + encodeURIComponent(url))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.thumbnail_url) {
+          cache[url] = j.thumbnail_url.replace('-t500x500', '-t200x200');
+          try { localStorage.setItem('tlArt', JSON.stringify(cache)); } catch (e) {}
+          draw();
+        }
+      }).catch(function () {});
+  }
+  function draw() {
+    var P = window.TLPL; if (!P) { return; }
+    var s = P.songs, start = cur < 0 ? 0 : Math.max(0, Math.min(cur - 2, s.length - 6));
+    box.innerHTML = '';
+    for (var i = start; i < start + 6 && i < s.length; i++) {
+      (function (i) {
+        var d = document.createElement('div');
+        d.className = 'q' + (i === cur ? ' now' : (i < cur ? ' past' : ''));
+        d.title = s[i].artist + ' - ' + s[i].name;
+        d.textContent = short(s[i].name);
+        var a = cache[s[i].url];
+        if (a) { d.style.backgroundImage = 'url(' + a + ')'; d.className += ' art'; } else { art(s[i].url); }
+        d.addEventListener('click', function () { if (i === cur) { var m = String(s[i].url).match(/^(https:\/\/soundcloud\.com\/[^\/]+)/); if (m) { window.open(m[1], '_blank', 'noopener'); } } else { P.choose(i); } });
+        box.appendChild(d);
+      })(i);
+    }
+  }
+  document.addEventListener('tlsong', function (e) { cur = e.detail; draw(); });
+  window.addEventListener('load', draw);
+  setTimeout(draw, 800);
+})();
+</script><!-- TL-PROFILE -->
+<style>
+nav{position:relative}
+#tlProfile{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#tlProfile:hover{background:rgba(255,255,255,.18)}
+#tlDrop{display:none;position:absolute;top:100%;right:12px;min-width:210px;background:#0b0b0b;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px;z-index:200;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#tlDrop.open{display:flex}
+#tlDrop > div{position:static!important;display:flex!important;flex-direction:column;gap:8px;margin:0!important;width:auto!important;transform:none!important}
+#tlDrop > a{color:#fff;text-decoration:none;padding:8px 4px;border-top:1px solid rgba(255,255,255,.12)}
+</style>
+<script>
+(function () {
+  var nav = document.querySelector('nav'); if (!nav) { return; }
+  var btn = document.createElement('button');
+  btn.id = 'tlProfile'; btn.type = 'button'; btn.setAttribute('aria-label', 'Profile');
+  btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+  var drop = document.createElement('div'); drop.id = 'tlDrop';
+  var tries = 0;
+  var t = setInterval(function () {
+    var wish = document.getElementById('tlWishBtn'), signin = document.getElementById('tlSignIn');
+    if ((wish && signin) || ++tries > 50) {
+      clearInterval(t);
+      if (wish) { drop.appendChild(wish.parentNode); }
+      if (signin) { drop.appendChild(signin.parentNode); }
+      var contact = nav.querySelector('a[href="#contact"]');
+      if (contact) { drop.appendChild(contact); }
+      nav.appendChild(btn); nav.appendChild(drop);
+    }
+  }, 100);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#tlProfile')) { drop.classList.toggle('open'); return; }
+    if (e.target.closest('#tlDrop')) { setTimeout(function () { drop.classList.remove('open'); }, 150); return; }
+    drop.classList.remove('open');
+  });
+})();
+</script><!-- TL-ME -->
+<style>
+#tlMe{display:none;flex-direction:column;gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.15)}
+#tlMe.on{display:flex}
+#tlPicWrap{width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid #ff6a1a;cursor:pointer;align-self:center;background:#222;display:block}
+#tlPic{width:100%;height:100%;object-fit:cover;display:block}
+#tlMeName{text-align:center;font-weight:bold;cursor:pointer;color:#fff}
+#tlMeHint{text-align:center;font-size:11px;color:#aaa}
+#tlProfile img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#tlProfile{overflow:hidden}
+</style>
+<script>
+(function () {
+  var me = document.createElement('div'); me.id = 'tlMe';
+  var wrap = document.createElement('label'); wrap.id = 'tlPicWrap';
+  var img = document.createElement('img'); img.id = 'tlPic'; img.alt = '';
+  var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
+  wrap.appendChild(img); wrap.appendChild(inp);
+  var nm = document.createElement('div'); nm.id = 'tlMeName'; nm.title = 'Tap to change nickname';
+  var hint = document.createElement('div'); hint.id = 'tlMeHint'; hint.textContent = 'Tap the picture or name to change them';
+  me.appendChild(wrap); me.appendChild(nm); me.appendChild(hint);
+  var user = null, btn = null, defIcon = '';
+
+  function paint() {
+    var pic = user ? (localStorage.getItem('tlPic:' + user.uid) || user.photoURL || '') : '';
+    img.src = pic;
+    nm.textContent = user ? (localStorage.getItem('tlNick:' + user.uid) || user.displayName || 'Your name') : '';
+    if (btn) {
+      if (pic) { btn.innerHTML = '<img src="' + pic + '" alt="">'; } else { btn.innerHTML = defIcon; }
+    }
+  }
+  inp.addEventListener('change', function () {
+    var f = inp.files[0]; if (!f || !user) { return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas'); c.width = c.height = 128;
+        var s = Math.min(im.width, im.height);
+        c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 128, 128);
+        localStorage.setItem('tlPic:' + user.uid, c.toDataURL('image/jpeg', 0.8));
+        paint();
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+  nm.addEventListener('click', function () {
+    var n = prompt('Nickname', nm.textContent);
+    if (n && user) { localStorage.setItem('tlNick:' + user.uid, n.trim().slice(0, 30)); paint(); }
+  });
+
+  var tries = 0;
+  var t = setInterval(function () {
+    var drop = document.getElementById('tlDrop');
+    btn = document.getElementById('tlProfile');
+    if (drop && btn && window.firebase && firebase.apps && firebase.apps.length) {
+      clearInterval(t);
+      defIcon = btn.innerHTML;
+      drop.insertBefore(me, drop.firstChild);
+      firebase.auth().onAuthStateChanged(function (u) {
+        user = u;
+        me.className = u ? 'on' : '';
+        paint();
+      });
+    } else if (++tries > 100) { clearInterval(t); }
+  }, 150);
+})();
+</script><!-- TL-WALK -->
+<style>
+#tlWalkers .tlw{position:absolute;left:0;bottom:2px;will-change:transform}
+#tlWalkers .tlw svg *{fill:#15151b;stroke:#3a3a46;stroke-width:1}
+#tlWalkers .tlw svg .e{fill:#e8e8e8;stroke:none}
+#tlWalkers .tlw .eyes{transition:transform .35s ease;transform:translateX(7px)}
+#tlWalkers .tlw.look .eyes{transform:translateX(0)}
+#tlWalkers .tlw.back .eyes{transform:translateX(-7px)}
+#tlWalkers .tlw .head{transition:transform .35s ease;transform-box:fill-box;transform-origin:50% 100%}
+#tlWalkers .tlw.look .head{transform:rotate(-7deg)}
+#tlWalkers .tlw.back .head{transform:rotate(6deg)}
+#tlWalkers .tlw .leg,#tlWalkers .tlw .arm{transform-box:fill-box;transform-origin:50% 0%}
+#tlWalkers .tlw .l1,#tlWalkers .tlw .a2{animation:tlSwingA .9s ease-in-out infinite}
+#tlWalkers .tlw .l2,#tlWalkers .tlw .a1{animation:tlSwingB .9s ease-in-out infinite}
+#tlWalkers .tlw .bob{animation:tlBob .45s ease-in-out infinite}
+@keyframes tlSwingA{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes tlSwingB{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes tlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+</style>
+<script>
+(function () {
+  var scene = document.querySelector('.wallscene'); if (!scene) { return; }
+  var layer = document.createElement('div'); layer.id = 'tlWalkers';
+  layer.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden';
+  scene.insertBefore(layer, scene.firstChild);
+  var SVG = [
+    '<svg viewBox="0 0 40 90" width="WW" height="HH"><g class="bob">',
+    '<g class="arm a1"><rect x="13" y="30" width="5" height="24" rx="2.5"/></g>',
+    '<g class="leg l1"><rect x="14" y="52" width="6" height="36" rx="3"/></g>',
+    '<path d="M11 30 Q20 24 29 30 L31 56 L9 56 Z"/>',
+    '<g class="leg l2"><rect x="20" y="52" width="6" height="36" rx="3"/></g>',
+    '<g class="arm a2"><rect x="22" y="30" width="5" height="24" rx="2.5"/></g>',
+    '<g class="head"><circle cx="20" cy="16" r="10"/><path d="M9 20 Q20 -6 31 20 Z"/>',
+    '<g class="eyes"><circle class="e" cx="17" cy="17" r="1.6"/><circle class="e" cx="23" cy="17" r="1.6"/></g></g>',
+    '</g></svg>'
+  ].join('');
+  var live = [];
+  function spawn() {
+    var sc = 0.7 + Math.random() * 0.25;
+    var w = document.createElement('div'); w.className = 'tlw';
+    w.innerHTML = SVG.replace('WW', Math.round(40 * sc)).replace('HH', Math.round(90 * sc));
+    w.style.bottom = (Math.random() * 6) + 'px';
+    w.style.opacity = (0.75 + Math.random() * 0.25).toFixed(2);
+    layer.appendChild(w);
+    live.push({ el: w, sc: sc, t0: performance.now(), dur: 13000 + Math.random() * 3000 });
+  }
+  function frame(now) {
+    var W = scene.clientWidth, c = W / 2;
+    for (var i = live.length - 1; i >= 0; i--) {
+      var o = live[i], p = (now - o.t0) / o.dur;
+      if (p >= 1) { layer.removeChild(o.el); live.splice(i, 1); continue; }
+      var x = -50 + (W + 100) * p;
+      o.el.style.transform = 'translateX(' + x + 'px)';
+      var d = x + 20 * o.sc - c, st = '';
+      if (d > -150 && d < -60) { st = 'look'; } else if (d > 60 && d < 170) { st = 'back'; }
+      o.el.className = 'tlw' + (st ? ' ' + st : '');
+    }
+    requestAnimationFrame(frame);
+  }
+  function wave() {
+    if (document.hidden) { return; }
+    var n = Math.random() < 0.5 ? 2 : 3;
+    for (var k = 0; k < n; k++) { setTimeout(spawn, k * 2200 + Math.random() * 600); }
+  }
+  requestAnimationFrame(frame);
+  setTimeout(wave, 2000);
+  setInterval(wave, 30000);
+})();
+</script></body>
+</html>
+
+
+
+
