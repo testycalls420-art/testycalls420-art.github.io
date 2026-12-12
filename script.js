@@ -1,7 +1,5 @@
 const phone = "27681931776";
 
-const PF_ID = "20595377";
-const PF_KEY = "ddd3aec0dac8d695572773ead6897d6a";
 const PF_SITE = "https://testycalls420-art.github.io/";
 const PRICES = {
   "Pullover Hoodie": 600, "Zip-Up Hoodie": 650, "Oversized Hoodie": 700,
@@ -153,26 +151,22 @@ function tlOrderNumber() {
   return 'TL-' + ds + '-' + Math.floor(1000 + Math.random() * 9000);
 }
 
-document.addEventListener('click', function (e) {
+const WORKER = "https://fancy-darkness-cb50.testycalls420.workers.dev";
+document.addEventListener('click', async function (e) {
   var btn = e.target.closest ? e.target.closest('#mOrder') : null;
   if (!btn) { return; }
   e.preventDefault();
-  var name = mName.textContent;
-  var price = PRICES[name];
-  if (!price) { return; }
-  var item = name + ' - ' + mColour.textContent + ' - size ' + mSize.value;
+  if (!PRICES[mName.textContent]) { return; }
+  var res = await fetch(WORKER, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: mName.textContent, colour: mColour.textContent, size: mSize.value })
+  });
+  if (!res.ok) { alert('Could not start payment'); return; }
+  var fields = await res.json();
   var f = document.createElement('form');
   f.method = 'POST';
   f.action = 'https://www.payfast.co.za/eng/process';
-  var fields = {
-    merchant_id: PF_ID,
-    merchant_key: PF_KEY,
-    return_url: PF_SITE,
-    cancel_url: PF_SITE,
-    m_payment_id: tlOrderNumber(),
-    amount: price.toFixed(2),
-    item_name: item
-  };
   Object.keys(fields).forEach(function (k) {
     var i = document.createElement('input');
     i.type = 'hidden'; i.name = k; i.value = fields[k];
