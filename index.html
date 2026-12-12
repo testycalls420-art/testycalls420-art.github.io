@@ -563,15 +563,49 @@ document.addEventListener('click', async function (e) {
 </div>
 <iframe id="plFrame" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Ftoxic-spiter%2Facid-tripping-ft-at0m-x&auto_play=false&hide_related=true&show_comments=false&show_user=false&visual=false" width="100" height="100" allow="autoplay" style="position:fixed;left:-9999px;bottom:0;border:0;" title="playlist"></iframe>
 <script>
-/* TL-PLAYLIST: songs only play when clicked */
+/* TL-PLAYLIST: songs only play when clicked, grouped by artist */
 (function () {
   var songs = [
-    { name: 'Acid Tripping', url: 'https://soundcloud.com/toxic-spiter/acid-tripping-ft-at0m-x' },
-    { name: 'G33ked (prod. Gkeyz)', url: 'https://soundcloud.com/user-808944260/g33ked-prod-gkeyz' },
-    { name: 'Beurzerk w/ Park', url: 'https://soundcloud.com/leejonescory/beurzerk-w-park-asianwokstar', vol: 20 },
-    { name: 'Memories Die', url: 'https://soundcloud.com/user-516497385/06-memories-die' },
-    { name: 'G Kid - I Dont Wanna Rock With', url: 'https://soundcloud.com/hella-yeezy/g-kid-i-dont-wanna-rock-with' }
+    { artist: 'toxic-spiter', name: 'Acid Tripping', url: 'https://soundcloud.com/toxic-spiter/acid-tripping-ft-at0m-x' },
+    { artist: 'hella-yeezy', name: 'G Kid - I Dont Wanna Rock With', url: 'https://soundcloud.com/hella-yeezy/g-kid-i-dont-wanna-rock-with' },
+    { artist: 'leejonescory', name: 'Beurzerk w/ Park', url: 'https://soundcloud.com/leejonescory/beurzerk-w-park-asianwokstar', vol: 20 },
+    { artist: 'leejonescory', name: 'Re-pect (Bain)', url: 'https://soundcloud.com/leejonescory/re-pect-bain' },
+    { artist: 'leejonescory', name: 'Truth (Bain)', url: 'https://soundcloud.com/leejonescory/truth-bain' },
+    { artist: 'user-259838696', name: 'Still Fly w/ Key ft', url: 'https://soundcloud.com/user-259838696/still-fly-w-key-ft' },
+    { artist: 'ofentse-mohlala', name: 'Senpai Stamps', url: 'https://soundcloud.com/ofentse-mohlala-261707852/senpai-stamps-1' },
+    { artist: 'ofentse-mohlala', name: 'Vilified', url: 'https://soundcloud.com/ofentse-mohlala-261707852/vilified' },
+    { artist: 'rxcsslummy', name: 'Athena ft Lee V.M', url: 'https://soundcloud.com/rxcsslummy/5-athena-ft-lee-v-m' },
+    { artist: 'rxcsslummy', name: 'RVS', url: 'https://soundcloud.com/rxcsslummy/rvs' },
+    { artist: 'jaekivil', name: 'Like I Want To ft Just Santana', url: 'https://soundcloud.com/jaekivil/like-i-want-to-ft-just-santana' },
+    { artist: 'jaekivil', name: 'Turning ft Vikki L Hyness', url: 'https://soundcloud.com/jaekivil/turning-ft-vikki-l-hyness' },
+    { artist: 'hea2xvlien', name: 'Code 188 Suu ft Sonic Brthrs', url: 'https://soundcloud.com/hea2xvlien/code-188-suu-ft-sonic-brthrs' },
+    { artist: 'r-rayshiitheserpent', name: 'Druqz.wav w/ Lee V.M', url: 'https://soundcloud.com/r-rayshiitheserpent/druqz-wav-w-lee-v-m-prod' },
+    { artist: 'user-808944260', name: 'G33ked (prod. Gkeyz)', url: 'https://soundcloud.com/user-808944260/g33ked-prod-gkeyz' },
+    { artist: 'user-808944260', name: 'Nova Scotia', url: 'https://soundcloud.com/user-808944260/nova-scotia-1' },
+    { artist: 'user-808944260', name: 'Wholelottaxen', url: 'https://soundcloud.com/user-808944260/lee-v-m-wholelottaxen-1' },
+    { artist: 'user-808944260', name: 'Fleks', url: 'https://soundcloud.com/user-808944260/fleks' },
+    { artist: 'user-808944260', name: 'Super Geek w/ Sinister', url: 'https://soundcloud.com/user-808944260/super-geek-w-sinister' },
+    { artist: 'martin-steez', name: 'Euphoria', url: 'https://soundcloud.com/martin-steez-320281006/euphoria-mp3' },
+    { artist: 'user-516497385', name: 'Memories Die', url: 'https://soundcloud.com/user-516497385/06-memories-die' },
+    { artist: 'user-516497385', name: 'Conversations with my', url: 'https://soundcloud.com/user-516497385/conversations-with-my' },
+    { artist: 'user-516497385', name: 'Operation See No Evil', url: 'https://soundcloud.com/user-516497385/operation-see-no-evil-with' },
+    { artist: 'user-516497385', name: 'Cant Lie', url: 'https://soundcloud.com/user-516497385/cant-lie' },
+    { artist: 'user-516497385', name: 'France ft Key', url: 'https://soundcloud.com/user-516497385/france-ft-key' },
+    { artist: 'user-516497385', name: 'No Soul', url: 'https://soundcloud.com/user-516497385/no-soul' },
+    { artist: 'user-189468466', name: 'Brain Dead w/ Bryan Ace Suglle', url: 'https://soundcloud.com/user-189468466/brain-dead-w-bryan-ace-suglle' },
+    { artist: 'jimmy-molefe', name: 'Atom x Morris Melodies', url: 'https://soundcloud.com/jimmy-molefe/5-atom-x-morris-melodies' },
+    { artist: 'user-167109984', name: 'Cold Tart', url: 'https://soundcloud.com/user-167109984/cold-tart' },
+    { artist: 'user-271406929', name: 'They Not Ready Hamba', url: 'https://soundcloud.com/user-271406929-778837755/they-not-ready-hamba' },
+    { artist: 'slimok_promethazine444', name: 'Aint Gonna Stop', url: 'https://soundcloud.com/slimok_promethazine444/aint-gonna-stop-prod-aquaries' },
+    { artist: 'slimok_promethazine444', name: 'Azalea Bonus Track', url: 'https://soundcloud.com/slimok_promethazine444/azalea-bonus-track-prod' }
   ];
+
+  var artists = [];
+  songs.forEach(function (s) { if (artists.indexOf(s.artist) < 0) { artists.push(s.artist); } });
+  songs = artists.reduce(function (all, a) {
+    return all.concat(songs.filter(function (s) { return s.artist === a; }));
+  }, []);
+
   var frame = document.getElementById('plFrame');
   var list = document.getElementById('plList');
   var now = document.getElementById('plNow');
@@ -580,21 +614,29 @@ document.addEventListener('click', async function (e) {
   var widget = SC.Widget(frame);
   var index = -1, playing = false, ready = false;
 
+  var last = null;
   songs.forEach(function (s, i) {
+    if (s.artist !== last) {
+      last = s.artist;
+      var h = document.createElement('li');
+      h.textContent = s.artist;
+      h.style.cssText = 'cursor:default;font-weight:bold;opacity:.6;text-transform:uppercase;font-size:.75em;letter-spacing:.08em;padding-top:10px;';
+      list.appendChild(h);
+    }
     var li = document.createElement('li');
     li.textContent = s.name;
+    li.setAttribute('data-i', i);
     li.addEventListener('click', function () { choose(i); });
     list.appendChild(li);
   });
 
   function mark() {
-    Array.prototype.forEach.call(list.children, function (li, i) {
-      li.className = i === index ? 'on' : '';
+    Array.prototype.forEach.call(list.children, function (li) {
+      var n = li.getAttribute('data-i');
+      li.className = (n !== null && Number(n) === index) ? 'on' : '';
     });
     now.textContent = index >= 0 ? songs[index].name : 'Pick a song';
   }
-
-  function pickRandom() { if (songs.length < 2) { return 0; } var n; do { n = Math.floor(Math.random() * songs.length); } while (n === index); return n; }
 
   function choose(i) {
     if (i < 0) { i = songs.length - 1; }
@@ -609,12 +651,12 @@ document.addEventListener('click', async function (e) {
   widget.bind(SC.Widget.Events.PLAY, function () { widget.setVolume(index >= 0 ? (songs[index].vol || 18) : 40); });
   widget.bind(SC.Widget.Events.PLAY, function () { playing = true; playBtn.innerHTML = '&#10074;&#10074;'; });
   widget.bind(SC.Widget.Events.PAUSE, function () { playing = false; playBtn.innerHTML = '&#9654;'; });
-  widget.bind(SC.Widget.Events.FINISH, function () { choose(pickRandom()); });
+  widget.bind(SC.Widget.Events.FINISH, function () { choose(index + 1); });
 
-  document.getElementById('plNext').addEventListener('click', function () { choose(pickRandom()); });
-  document.getElementById('plBack').addEventListener('click', function () { choose(pickRandom()); });
+  document.getElementById('plNext').addEventListener('click', function () { choose(index < 0 ? 0 : index + 1); });
+  document.getElementById('plBack').addEventListener('click', function () { choose(index < 0 ? 0 : index - 1); });
   playBtn.addEventListener('click', function () {
-    if (index < 0) { choose(pickRandom()); return; }
+    if (index < 0) { choose(0); return; }
     if (playing) { widget.pause(); } else { widget.play(); }
   });
 })();
