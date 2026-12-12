@@ -17,16 +17,8 @@
 </svg>
 <div id="melt"></div>
 <div id="tlFloaters"></div>
-<aside class="sponsor-rail left">
-<a class="sponsor-slot sponsor-sc" href="https://soundcloud.com/toxic-spiter" target="_blank">SoundCloud<br>bastard_flows</a>
-<a class="sponsor-slot sponsor-wa" href="https://wa.me/27681931776?text=Hi%20truthless_rza%2C%20I%20want%20to%20put%20my%20logo%20or%20brand%20in%20a%20sponsor%20slot%20on%20TruthLess." target="_blank" rel="noopener">Sponsor<br>Your logo here</a>
-<a class="sponsor-slot sponsor-wa" href="https://wa.me/27681931776?text=Hi%20truthless_rza%2C%20I%20want%20to%20put%20my%20logo%20or%20brand%20in%20a%20sponsor%20slot%20on%20TruthLess." target="_blank" rel="noopener">Sponsor<br>Your logo here</a>
-</aside>
-<aside class="sponsor-rail right">
-<a class="sponsor-slot sponsor-wa" href="https://wa.me/27681931776?text=Hi%20truthless_rza%2C%20I%20want%20to%20put%20my%20logo%20or%20brand%20in%20a%20sponsor%20slot%20on%20TruthLess." target="_blank" rel="noopener">Sponsor<br>Your logo here</a>
-<a class="sponsor-slot sponsor-wa" href="https://wa.me/27681931776?text=Hi%20truthless_rza%2C%20I%20want%20to%20put%20my%20logo%20or%20brand%20in%20a%20sponsor%20slot%20on%20TruthLess." target="_blank" rel="noopener">Sponsor<br>Your logo here</a>
-<a class="sponsor-slot sponsor-wa" href="https://wa.me/27681931776?text=Hi%20truthless_rza%2C%20I%20want%20to%20put%20my%20logo%20or%20brand%20in%20a%20sponsor%20slot%20on%20TruthLess." target="_blank" rel="noopener">Sponsor<br>Your logo here</a>
-</aside>
+
+
 <nav>
 <span class="logo"><img class="nav-logo" src="truthless-logo-white.png" alt="">
 <span style="display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;"><span style="display:block;">TRUTHLESS</span><span style="display:block;font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive;font-style:italic;font-weight:normal;font-size:1.3rem;letter-spacing:0;margin-top:2px;">j.k.smith</span></span></span>
@@ -614,7 +606,7 @@ document.addEventListener('click', async function (e) {
   var widget = SC.Widget(frame);
   var index = -1, playing = false, ready = false;
 
-  var last = null;
+  var last = null; window.TLPL = { songs: songs, choose: function (i) { choose(i); } };
   songs.forEach(function (s, i) {
     if (s.artist !== last) {
       last = s.artist;
@@ -635,7 +627,7 @@ document.addEventListener('click', async function (e) {
       var n = li.getAttribute('data-i');
       li.className = (n !== null && Number(n) === index) ? 'on' : '';
     });
-    now.textContent = index >= 0 ? songs[index].name : 'Pick a song';
+    now.textContent = index >= 0 ? songs[index].name : 'Pick a song'; document.dispatchEvent(new CustomEvent('tlsong', { detail: index }));
   }
 
   function choose(i) {
@@ -757,7 +749,41 @@ document.addEventListener('click', async function (e) {
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, go, true); });
 })();
 </script>
-</body>
+<!-- TL-QUEUE -->
+<style>
+.sponsor-rail,.sponsor-slot{display:none!important}
+#tlQueue{position:fixed;top:68px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:50;pointer-events:none}
+#tlQueue .q{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:1px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:11px;line-height:1.1;text-align:center;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;overflow:hidden;cursor:pointer;opacity:.9}
+#tlQueue .q.past{opacity:.4;filter:grayscale(1)}
+#tlQueue .q.now{border:3px solid #ff6a1a;background:rgba(255,106,26,.18);opacity:1;box-shadow:0 0 14px rgba(255,106,26,.6)}
+#tlQueue .q:hover{opacity:1}
+@media(max-width:700px){#tlQueue{gap:6px}#tlQueue .q{width:44px;height:44px;font-size:9px}}
+</style>
+<div id="tlQueue"></div>
+<script>
+(function () {
+  var box = document.getElementById('tlQueue'), cur = -1;
+  function short(n) { return n.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).join(' '); }
+  function draw() {
+    var P = window.TLPL; if (!P) { return; }
+    var s = P.songs, start = cur < 0 ? 0 : Math.max(0, Math.min(cur - 2, s.length - 6));
+    box.innerHTML = '';
+    for (var i = start; i < start + 6 && i < s.length; i++) {
+      (function (i) {
+        var d = document.createElement('div');
+        d.className = 'q' + (i === cur ? ' now' : (i < cur ? ' past' : ''));
+        d.title = s[i].artist + ' - ' + s[i].name;
+        d.textContent = short(s[i].name);
+        d.addEventListener('click', function () { P.choose(i); });
+        box.appendChild(d);
+      })(i);
+    }
+  }
+  document.addEventListener('tlsong', function (e) { cur = e.detail; draw(); });
+  window.addEventListener('load', draw);
+  setTimeout(draw, 800);
+})();
+</script></body>
 </html>
 
 
