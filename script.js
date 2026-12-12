@@ -233,20 +233,135 @@ document.addEventListener('click', async function (e) {
   }
   setTimeout(later, 10000);
 })();
-/* TL-SPONSOR: sponsor slots open WhatsApp */
+
+/* TL-SHOP: wishlist, cart, pre-purchase */
 (function () {
-  var link = 'https://wa.me/27681931776?text=' + encodeURIComponent('Hi truthless_rza, I want to put my logo or brand in a sponsor slot on TruthLess.');
-  function go() { window.open(link, '_blank'); }
-  var found = document.querySelectorAll('[class*="sponsor" i], [id*="sponsor" i]');
-  if (!found.length) {
-    found = [];
-    document.querySelectorAll('div, span, a, li').forEach(function (el) {
-      if (el.children.length === 0 && /sponsor/i.test(el.textContent)) { found.push(el); }
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  function store(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
+  var wish = load('tlWish'), cart = load('tlCart'), mode = 'cart';
+
+  var icons = el('div'); icons.id = 'tlIcons';
+  icons.innerHTML = '<button id="tlWishBtn" type="button" title="Wishlist">&#9825; <span id="tlWishN">0</span></button><button id="tlCartBtn" type="button" title="Cart">&#128722; <span id="tlCartN">0</span></button>';
+  (document.querySelector('nav') || document.body).appendChild(icons);
+
+  var panel = el('div'); panel.id = 'tlShop';
+  panel.innerHTML = '<div id="tlShopBox"><button id="tlShopX" type="button">&times;</button><h3 id="tlShopTitle"></h3><div id="tlShopList"></div><div id="tlShopFoot"></div></div>';
+  document.body.appendChild(panel);
+  var list = panel.querySelector('#tlShopList'), title = panel.querySelector('#tlShopTitle'), foot = panel.querySelector('#tlShopFoot');
+
+  function counts() {
+    document.getElementById('tlWishN').textContent = wish.length;
+    document.getElementById('tlCartN').textContent = cart.length;
+    document.querySelectorAll('.tlHeart').forEach(function (h) {
+      var on = wish.indexOf(h.dataset.name) > -1;
+      h.classList.toggle('on', on);
+      h.innerHTML = on ? '&#9829;' : '&#9825;';
     });
   }
-  Array.prototype.forEach.call(found, function (el) {
-    el.style.cursor = 'pointer';
-    el.setAttribute('role', 'link');
-    el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(); });
+  function toggleWish(name) {
+    var i = wish.indexOf(name);
+    if (i > -1) { wish.splice(i, 1); } else { wish.push(name); }
+    store('tlWish', wish); counts();
+    if (panel.classList.contains('open') && mode === 'wish') { render(); }
+  }
+  function openByName(name) {
+    var cards = document.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector('h3').textContent === name) { cards[i].click(); return; }
+    }
+  }
+  async function pay(it) {
+    var res = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: it.name, colour: it.colour, size: it.size }) });
+    if (!res.ok) { alert('Could not start payment'); return; }
+    var fields = await res.json();
+    var f = document.createElement('form'); f.method = 'POST'; f.action = 'https://www.payfast.co.za/eng/process';
+    Object.keys(fields).forEach(function (k) {
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = fields[k]; f.appendChild(i);
+    });
+    document.body.appendChild(f); f.submit();
+  }
+  function render() {
+    list.innerHTML = ''; foot.innerHTML = '';
+    if (mode === 'wish') {
+      title.textContent = 'Wishlist';
+      if (!wish.length) { list.appendChild(el('p', '', 'Nothing here yet. Tap a heart on any item.')); }
+      wish.forEach(function (name) {
+        var row = el('div', 'tlRow'); row.appendChild(el('span', '', name));
+        var v = el('button', 'btn', 'View'); v.type = 'button';
+        v.onclick = function () { panel.classList.remove('open'); openByName(name); };
+        var r = el('button', 'btn', 'Remove'); r.type = 'button';
+        r.onclick = function () { toggleWish(name); };
+        row.appendChild(v); row.appendChild(r); list.appendChild(row);
+      });
+    } else {
+      title.textContent = 'Pre-purchase';
+      var total = 0;
+      if (!cart.length) { list.appendChild(el('p', '', 'Your cart is empty.')); }
+      cart.forEach(function (it, i) {
+        total += it.price;
+        var row = el('div', 'tlRow'); row.appendChild(el('span', '', it.name + ' - ' + it.colour + ' - ' + it.size + ' - R' + it.price));
+        var p = el('button', 'btn', 'Pay'); p.type = 'button';
+        p.onclick = function () { pay(it); };
+        var r = el('button', 'btn', 'Remove'); r.type = 'button';
+        r.onclick = function () { cart.splice(i, 1); store('tlCart', cart); counts(); render(); };
+        row.appendChild(p); row.appendChild(r); list.appendChild(row);
+      });
+      if (cart.length) { foot.textContent = 'Total: R' + total; }
+    }
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    var h = el('span', 'tlHeart'); h.dataset.name = c.querySelector('h3').textContent;
+    h.onclick = function (e) { e.stopPropagation(); toggleWish(h.dataset.name); };
+    c.querySelector('.img').appendChild(h);
+  });
+
+  var add = el('button', 'btn', 'Add to cart'); add.type = 'button';
+  var wb = el('button', 'btn', 'Wishlist'); wb.type = 'button';
+  mOrder.insertAdjacentElement('afterend', wb);
+  mOrder.insertAdjacentElement('afterend', add);
+  add.onclick = function () {
+    var name = mName.textContent, price = PRICES[name];
+    if (!price) { return; }
+    cart.push({ name: name, colour: mColour.textContent, size: mSize.value, price: price });
+    store('tlCart', cart); counts();
+    add.textContent = 'Added!'; setTimeout(function () { add.textContent = 'Add to cart'; }, 1200);
+  };
+  wb.onclick = function () { toggleWish(mName.textContent); };
+
+  document.getElementById('tlWishBtn').onclick = function () { mode = 'wish'; render(); panel.classList.add('open'); };
+  document.getElementById('tlCartBtn').onclick = function () { mode = 'cart'; render(); panel.classList.add('open'); };
+  panel.querySelector('#tlShopX').onclick = function () { panel.classList.remove('open'); };
+  panel.addEventListener('click', function (e) { if (e.target === panel) { panel.classList.remove('open'); } });
+  counts();
+})();
+
+/* TL-AUTH: Google sign-in */
+(function () {
+  var cfg = { apiKey: "AIzaSyAQnlk77D_xzGLa66voOpy_Mn78Ok8f1vw", authDomain: "truthless-8cce3.firebaseapp.com", projectId: "truthless-8cce3", appId: "1:87935425779:web:88eb027cb721922590eb86" };
+  function loadJs(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb; document.head.appendChild(s); }
+  var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var box = document.createElement('div'); box.id = 'tlAuth';
+  box.innerHTML = '<button id="tlSignIn" type="button">Sign in with Google</button><div id="tlUser" style="display:none"><img id="tlPic" alt=""><span id="tlName"></span><button id="tlOut" type="button">Sign out</button></div>';
+  (document.querySelector('nav') || document.body).appendChild(box);
+  loadJs(base + 'firebase-app-compat.js', function () {
+    loadJs(base + 'firebase-auth-compat.js', function () {
+      firebase.initializeApp(cfg);
+      var auth = firebase.auth();
+      document.getElementById('tlSignIn').onclick = function () {
+        auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { alert('Sign-in failed: ' + e.message); });
+      };
+      document.getElementById('tlOut').onclick = function () { auth.signOut(); };
+      auth.onAuthStateChanged(function (u) {
+        document.getElementById('tlSignIn').style.display = u ? 'none' : '';
+        document.getElementById('tlUser').style.display = u ? 'flex' : 'none';
+        if (u) {
+          document.getElementById('tlName').textContent = u.displayName || u.email;
+          document.getElementById('tlPic').src = u.photoURL || '';
+        }
+        window.tlUser = u;
+      });
+    });
   });
 })();

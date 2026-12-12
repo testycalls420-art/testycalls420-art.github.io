@@ -175,3 +175,46 @@ img, svg { max-width: 100%; }
   body { padding-bottom: 110px; }
 }
 .card .img::after, .m-img::after { display: none !important; }
+/* TL-SPONSOR-WA */
+.sponsor-wa { text-decoration: none; cursor: pointer; }
+.sponsor-wa:hover { border-color: #fff; color: #fff; background: rgba(40,40,40,0.9); }
+
+/* TL-DISC: round music button bottom left, playlist pops up above it */
+#plPanel { left: 18px; right: auto; bottom: 86px; width: 250px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; border: 1px solid #555; background: rgba(0,0,0,0.94); }
+#plPanel.open { display: block; }
+#plHead, #plNow { display: block; }
+#plHead { margin: 0 0 8px; }
+#plNow { margin: 0 0 10px; min-width: 0; max-width: none; white-space: normal; }
+#plCtrl { display: flex; margin: 0 0 10px; }
+#plCtrl button { flex: 1; padding: 8px 0; }
+#plList { display: block; max-height: 170px; overflow-x: hidden; overflow-y: auto; }
+#plList li { border: none; border-top: 1px solid #222; white-space: normal; padding: 7px 6px; }
+#plList li.on { border: none; border-left: 2px solid #fff; }
+@media (max-width: 700px) { #plHead, #plNow { display: block; } body { padding-bottom: 0; } }
+#plDisc { position: fixed; bottom: 18px; left: 18px; z-index: 21; width: 56px; height: 56px; padding: 0; border-radius: 50%; background: #000; color: #fff; border: 1px solid #555; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#plDisc:hover { border-color: #fff; }
+#plDisc.spin { border-color: #fff; animation: tlDisc 6s linear infinite; }
+@keyframes tlDisc { to { transform: rotate(360deg); } }
+/* TL-SHOP */
+#tlIcons { display: flex; gap: 10px; margin-left: 16px; }
+#tlIcons button { background: none; border: 1px solid #555; color: #fff; padding: 6px 10px; cursor: pointer; }
+#tlIcons button:hover { border-color: #fff; }
+.tlHeart { position: absolute; top: 8px; right: 10px; z-index: 6; font-size: 1.5rem; cursor: pointer; color: #fff; text-shadow: 0 1px 6px #000; }
+.tlHeart.on { color: #ff2a2a; }
+#tlShop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 60; align-items: center; justify-content: center; padding: 20px; }
+#tlShop.open { display: flex; }
+#tlShopBox { position: relative; background: #1a1a1a; padding: 30px; max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto; text-align: left; }
+#tlShopX { position: absolute; top: 8px; right: 14px; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; }
+.tlRow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid #333; flex-wrap: wrap; }
+.tlRow .btn { margin: 0; padding: 6px 12px; }
+#tlShopFoot { margin-top: 16px; font-weight: bold; }
+.m-info .btn { margin-right: 8px; }
+
+/* TL-AUTH */
+#tlAuth { display: flex; align-items: center; margin-left: 16px; }
+#tlAuth button { background: none; border: 1px solid #555; color: #fff; padding: 6px 10px; cursor: pointer; font-size: 0.8rem; }
+#tlAuth button:hover { border-color: #fff; }
+#tlUser { align-items: center; gap: 8px; }
+#tlPic { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+#tlName { font-size: 0.85rem; }
+@media (max-width: 700px) { #tlName { display: none; } }

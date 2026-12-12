@@ -1,4 +1,4 @@
-﻿* { box-sizing: border-box; }
+* { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; background: #0b0b0b; color: #fff; }
 nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 40px; background: #000; }
 nav a { color: #fff; margin-left: 20px; text-decoration: none; }
@@ -138,60 +138,60 @@ section.hero { padding-top: 120px; }
 .mark, .cat-view { max-width: 760px; margin-left: auto; margin-right: auto; }
 #shop { padding-left: 20px; padding-right: 20px; }
 
-/* TL-FLOATERS: drifting background trident logos, lettering cropped off */
-#tlFloaters { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-#tlFloaters img { position: absolute; height: auto; object-fit: cover; object-position: 50% 0%; aspect-ratio: 1 / 1.1; clip-path: inset(0 0 38% 0); animation-name: tlDrift, tlSpin; animation-timing-function: ease-in-out, linear; animation-iteration-count: infinite, infinite; animation-direction: alternate, normal; }
+/* TL-FULLSCREEN: background fills any screen */
+html { min-height: 100%; overflow-x: hidden; }
+body { min-height: 100vh; min-height: 100dvh; overflow-x: hidden; }
+#melt { width: 100vw; height: 100vh; height: 100dvh; }
+
+/* TL-FLOATERS: small drifting trident logos, lettering cropped off */
+#tlFloaters { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: -1; overflow: hidden; pointer-events: none; }
+#tlFloaters img { position: absolute; display: block; max-width: none; height: auto; aspect-ratio: 1 / 1.1; object-fit: cover; object-position: 50% 0%; clip-path: inset(0 0 38% 0); opacity: 0.35; animation-name: tlDrift, tlSpin; animation-timing-function: ease-in-out, linear; animation-iteration-count: infinite, infinite; animation-direction: alternate, normal; }
 @keyframes tlDrift { 0% { transform: translate(0, 0); } 33% { transform: translate(60px, -90px); } 66% { transform: translate(-70px, 50px); } 100% { transform: translate(40px, 110px); } }
 @keyframes tlSpin { from { rotate: 0deg; } to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { #tlFloaters img { animation: none !important; } }
 
-/* TL-SONGLINKS: small link arrow beside each song */
-#plList li .plLink { margin-left: 8px; color: #ff5500; text-decoration: none; font-size: 0.85rem; }
-#plList li .plLink:hover { color: #fff; }
-
-/* TL-PHONE: phone friendly layout, only on small screens */
-html, body { overflow-x: hidden; }
+/* TL-PHONE: fits any screen */
 img, svg { max-width: 100%; }
-
 @media (max-width: 700px) {
   nav { padding: 10px 14px; flex-wrap: wrap; gap: 6px; }
   nav a { margin-left: 12px; font-size: 0.9rem; }
   .nav-logo { height: 30px; }
   .logo { letter-spacing: 2px; font-size: 0.85rem; gap: 8px; }
-
   section { padding: 40px 16px; }
   section.hero { padding: 100px 12px 60px; }
   .hero-logo { width: 180px; max-width: 55%; }
-  .hero h1 { font-size: 2.2rem; letter-spacing: 4px; }
-  .btn { padding: 12px 24px; }
-
-  .wallscene { width: 100% !important; height: 260px !important; transform-origin: top center; }
+  .wallscene { width: 100% !important; height: 260px !important; }
   .wallscene svg { width: 100% !important; height: auto !important; }
-
   .mark, .cat-view { max-width: 100%; }
   .grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
   .card .img, .tab-card .img { height: 190px; }
-  .soon { height: 170px; }
-
-  .contact-info { grid-template-columns: 1fr; gap: 14px; margin: 20px auto; }
-  .contact-links { flex-direction: column; align-items: center; }
-  .contact-links .btn { width: 100%; max-width: 320px; text-align: center; }
-
+  .contact-info { grid-template-columns: 1fr; }
   .modal { padding: 10px; align-items: flex-start; overflow-y: auto; }
   .modal-box { padding: 18px; gap: 16px; }
   .m-img { flex-basis: 100%; height: 260px; }
   .m-info { flex-basis: 100%; }
-
   #plPanel { gap: 8px; padding: 6px 8px; flex-wrap: wrap; }
-  #plCtrl button { padding: 8px 12px; }
-  #plList { flex: 1 1 100%; order: 3; padding-bottom: 2px; }
-  #plList li { font-size: 0.72rem; padding: 6px 10px; }
+  #plList { flex: 1 1 100%; order: 3; }
   body { padding-bottom: 110px; }
-
-  #tlFloaters img { max-width: 40px; }
 }
+.card .img::after, .m-img::after { display: none !important; }
+/* TL-SPONSOR-WA */
+.sponsor-wa { text-decoration: none; cursor: pointer; }
+.sponsor-wa:hover { border-color: #fff; color: #fff; background: rgba(40,40,40,0.9); }
 
-@media (max-width: 400px) {
-  nav a { margin-left: 8px; font-size: 0.8rem; }
-  .hero h1 { font-size: 1.8rem; }
-  .grid { grid-template-columns: 1fr 1fr; }
-}
+/* TL-DISC: round music button bottom left, playlist pops up above it */
+#plPanel { left: 18px; right: auto; bottom: 86px; width: 250px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; border: 1px solid #555; background: rgba(0,0,0,0.94); }
+#plPanel.open { display: block; }
+#plHead, #plNow { display: block; }
+#plHead { margin: 0 0 8px; }
+#plNow { margin: 0 0 10px; min-width: 0; max-width: none; white-space: normal; }
+#plCtrl { display: flex; margin: 0 0 10px; }
+#plCtrl button { flex: 1; padding: 8px 0; }
+#plList { display: block; max-height: 170px; overflow-x: hidden; overflow-y: auto; }
+#plList li { border: none; border-top: 1px solid #222; white-space: normal; padding: 7px 6px; }
+#plList li.on { border: none; border-left: 2px solid #fff; }
+@media (max-width: 700px) { #plHead, #plNow { display: block; } body { padding-bottom: 0; } }
+#plDisc { position: fixed; bottom: 18px; left: 18px; z-index: 21; width: 56px; height: 56px; padding: 0; border-radius: 50%; background: #000; color: #fff; border: 1px solid #555; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#plDisc:hover { border-color: #fff; }
+#plDisc.spin { border-color: #fff; animation: tlDisc 6s linear infinite; }
+@keyframes tlDisc { to { transform: rotate(360deg); } }
