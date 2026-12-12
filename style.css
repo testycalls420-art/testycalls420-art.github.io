@@ -218,3 +218,7 @@ img, svg { max-width: 100%; }
 #tlPic { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 #tlName { font-size: 0.85rem; }
 @media (max-width: 700px) { #tlName { display: none; } }
+
+/* TL-IMAGES: show clothing pictures */
+.card .img img[src^="images/clothing/"], .tab-card .img img[src^="images/clothing/"] { display: block !important; }
+.tab-card .img:has(img[src^="images/clothing/"])::after { display: none !important; }

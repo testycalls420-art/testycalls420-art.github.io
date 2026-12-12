@@ -221,7 +221,7 @@ categories.forEach(cat => {
 
 function paint(box, c) {
   box.style.background = c.hex;
-  box.querySelector("img").src = c.logo;
+  const pic = box.querySelector("img"); if (!(pic.getAttribute("src") || "").startsWith("images/clothing/")) pic.src = c.logo;
 }
 
 function makeDots(container, onPick) {
