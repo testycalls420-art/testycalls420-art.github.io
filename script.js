@@ -64,7 +64,7 @@ typesView.querySelector(".back").addEventListener("click", () => {
 categories.forEach(cat => {
   const tab = document.createElement("div");
   tab.className = "tab-card";
-  tab.innerHTML = '<div class="img"><img src="truthless-logo-white.png" alt=""></div><h3>' + cat.title + '</h3><p class="view">View 3 styles &rarr;</p>';
+  tab.innerHTML = '<div class="img"><img src="' + ({"Hoodies":"images/clothing/hoodie.svg","Cargo Pants":"images/clothing/cargo.svg","T-Shirts":"images/clothing/tee.svg"}[cat.title] || "truthless-logo-white.png") + '" alt=""></div><h3>' + cat.title + '</h3><p class="view">View 3 styles &rarr;</p>';
   typesGrid.appendChild(tab);
 
   const view = document.createElement("div");
