@@ -222,3 +222,6 @@ img, svg { max-width: 100%; }
 /* TL-IMAGES: show clothing pictures */
 .card .img img[src^="images/clothing/"], .tab-card .img img[src^="images/clothing/"] { display: block !important; }
 .tab-card .img:has(img[src^="images/clothing/"])::after { display: none !important; }
+/* TL-IMAGES-TOP: clothing pictures sit above everything in the card */
+.card .img img[src^="images/clothing/"], .tab-card .img img[src^="images/clothing/"] { display: block !important; position: relative !important; z-index: 10 !important; opacity: 1 !important; visibility: visible !important; }
+.card .img .tlHeart { position: absolute; z-index: 12 !important; }
