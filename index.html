@@ -606,7 +606,7 @@ document.addEventListener('click', async function (e) {
   var widget = SC.Widget(frame);
   var index = -1, playing = false, ready = false;
 
-  var last = null; window.TLPL = { songs: songs, choose: function (i) { choose(i); } };
+  var last = null; var order = songs.map(function (s, i) { return i; }); for (var k = order.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)); var tmp = order[k]; order[k] = order[r]; order[r] = tmp; } var pos = -1; window.TLPL = { songs: order.map(function (i) { return songs[i]; }), choose: function (j) { choose(order[j]); } };
   songs.forEach(function (s, i) {
     if (s.artist !== last) {
       last = s.artist;
@@ -627,13 +627,13 @@ document.addEventListener('click', async function (e) {
       var n = li.getAttribute('data-i');
       li.className = (n !== null && Number(n) === index) ? 'on' : '';
     });
-    now.textContent = index >= 0 ? songs[index].name : 'Pick a song'; document.dispatchEvent(new CustomEvent('tlsong', { detail: index }));
+    now.textContent = index >= 0 ? songs[index].name : 'Pick a song'; document.dispatchEvent(new CustomEvent('tlsong', { detail: pos }));
   }
 
   function choose(i) {
     if (i < 0) { i = songs.length - 1; }
     if (i >= songs.length) { i = 0; }
-    index = i;
+    index = i; pos = order.indexOf(i);
     mark();
     widget.load(songs[i].url, { auto_play: true, hide_related: true, show_comments: false, show_user: false, visual: false });
     widget.setVolume(songs[i].vol || 18);
@@ -643,12 +643,12 @@ document.addEventListener('click', async function (e) {
   widget.bind(SC.Widget.Events.PLAY, function () { widget.setVolume(index >= 0 ? (songs[index].vol || 18) : 40); });
   widget.bind(SC.Widget.Events.PLAY, function () { playing = true; playBtn.innerHTML = '&#10074;&#10074;'; });
   widget.bind(SC.Widget.Events.PAUSE, function () { playing = false; playBtn.innerHTML = '&#9654;'; });
-  widget.bind(SC.Widget.Events.FINISH, function () { choose(index + 1); });
+  widget.bind(SC.Widget.Events.FINISH, function () { choose(order[(pos + 1) % order.length]); });
 
-  document.getElementById('plNext').addEventListener('click', function () { choose(index < 0 ? 0 : index + 1); });
-  document.getElementById('plBack').addEventListener('click', function () { choose(index < 0 ? 0 : index - 1); });
+  document.getElementById('plNext').addEventListener('click', function () { choose(order[(pos + 1) % order.length]); });
+  document.getElementById('plBack').addEventListener('click', function () { choose(order[(pos - 1 + order.length) % order.length]); });
   playBtn.addEventListener('click', function () {
-    if (index < 0) { choose(0); return; }
+    if (index < 0) { choose(order[0]); return; }
     if (playing) { widget.pause(); } else { widget.play(); }
   });
 })();
