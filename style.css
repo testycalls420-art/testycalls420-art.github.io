@@ -224,4 +224,5 @@ img, svg { max-width: 100%; }
 .tab-card .img:has(img[src^="images/clothing/"])::after { display: none !important; }
 /* TL-IMAGES-TOP: clothing pictures sit above everything in the card */
 .card .img img[src^="images/clothing/"], .tab-card .img img[src^="images/clothing/"] { display: block !important; position: relative !important; z-index: 10 !important; opacity: 1 !important; visibility: visible !important; }
-.card .img .tlHeart { position: absolute; z-index: 12 !important; }
+.card .img .tlHeart { position: absolute; z-index: 12 !important; }@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@800&display=swap');
+.tl-title{font-family:'Orbitron',sans-serif;font-weight:800;font-style:italic;font-size:clamp(2.4rem,7vw,4.5rem);color:#fff;letter-spacing:3px;margin:0;text-align:center;transform:skewX(-8deg)}
