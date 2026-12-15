@@ -930,6 +930,21 @@ document.addEventListener('error', function (e) {
   }
 }, true);
 </script>
+<script>
+(function () {
+  function fix() {
+    document.querySelectorAll('.card').forEach(function (c) {
+      var s = c.querySelector('.tl-stock'), im = c.querySelector('.img');
+      if (s && im && s.parentNode !== im) {
+        im.appendChild(s);
+        s.style.cssText += ';position:absolute !important;top:8px;left:8px;z-index:10000;margin:0';
+      }
+    });
+  }
+  new MutationObserver(fix).observe(document.body, { childList: true, subtree: true });
+  fix();
+})();
+</script>
 </body>
 </html>
 
