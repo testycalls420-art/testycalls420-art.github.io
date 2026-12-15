@@ -8,8 +8,5 @@
 [class*="card"]{transition:transform .3s,box-shadow .3s}
 [class*="card"]:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 0 25px rgba(255,255,255,.3)}
 #tl-dot{position:fixed;width:14px;height:14px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s,height .15s}
-<<<<<<< HEAD
 #tl-secret{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:100000;color:#fff;font-size:1.6em;text-align:center;padding:30px}
-=======
-#tl-secret{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:100000;color:#fff;font-size:1.6em;text-align:center;padding:30px}
->>>>>>> ded3d7e (clean up backups and scripts)
+.tl-title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-style:italic;font-size:clamp(2.4rem,7vw,4.5rem);color:#fff;letter-spacing:2px;margin:0;text-align:center;transform:skewX(-6deg)}
