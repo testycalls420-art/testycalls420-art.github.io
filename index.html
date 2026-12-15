@@ -252,7 +252,7 @@ function updateOrder() {
   mOrder.removeAttribute("href");
   mOrder.removeAttribute("target");
   const price = PRICES[mName.textContent];
-  mOrder.textContent = price ? "Pay R" + price : "Coming soon";
+  mOrder.textContent = price ? "Order R" + price : "Coming soon";
   mOrder.classList.toggle("disabled", !price);
 }
 
@@ -294,28 +294,17 @@ function tlOrderNumber() {
 }
 
 const WORKER = "https://fancy-darkness-cb50.testycalls420.workers.dev";
-document.addEventListener('click', async function (e) {
+function waOrder(name, colour, size, price) {
+  var custom = prompt('Any custom message or design you want on it? Leave empty for none.') || 'None';
+  var msg = 'Hi, I want to order:\n' + name + '\nColour: ' + colour + '\nSize: ' + size + '\nPrice: R' + price + '\nCustom message: ' + custom + '\n\nDelivery takes 7 to 12 days. Please confirm my order and tell me how to pay.\nMy delivery address is: ';
+  window.open('https://wa.me/27681931776?text=' + encodeURIComponent(msg), '_blank');
+}
+document.addEventListener('click', function (e) {
   var btn = e.target.closest ? e.target.closest('#mOrder') : null;
   if (!btn) { return; }
-  e.preventDefault();
+  e.preventDefault(); e.stopImmediatePropagation();
   if (!PRICES[mName.textContent]) { return; }
-  var res = await fetch(WORKER, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: mName.textContent, colour: mColour.textContent, size: mSize.value })
-  });
-  if (!res.ok) { alert('Could not start payment'); return; }
-  var fields = await res.json();
-  var f = document.createElement('form');
-  f.method = 'POST';
-  f.action = 'https://www.payfast.co.za/eng/process';
-  Object.keys(fields).forEach(function (k) {
-    var i = document.createElement('input');
-    i.type = 'hidden'; i.name = k; i.value = fields[k];
-    f.appendChild(i);
-  });
-  document.body.appendChild(f);
-  f.submit();
+  waOrder(mName.textContent, mColour.textContent, mSize.value, PRICES[mName.textContent]);
 }, true);
 
 /* TL-FLOATERS: small trident logos drifting in the background, sized to the screen */
@@ -413,16 +402,7 @@ document.addEventListener('click', async function (e) {
       if (cards[i].querySelector('h3').textContent === name) { cards[i].click(); return; }
     }
   }
-  async function pay(it) {
-    var res = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: it.name, colour: it.colour, size: it.size }) });
-    if (!res.ok) { alert('Could not start payment'); return; }
-    var fields = await res.json();
-    var f = document.createElement('form'); f.method = 'POST'; f.action = 'https://www.payfast.co.za/eng/process';
-    Object.keys(fields).forEach(function (k) {
-      var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = fields[k]; f.appendChild(i);
-    });
-    document.body.appendChild(f); f.submit();
-  }
+  function pay(it) { waOrder(it.name, it.colour, it.size, it.price); }
   function render() {
     list.innerHTML = ''; foot.innerHTML = '';
     if (mode === 'wish') {
@@ -443,7 +423,7 @@ document.addEventListener('click', async function (e) {
       cart.forEach(function (it, i) {
         total += it.price;
         var row = el('div', 'tlRow'); row.appendChild(el('span', '', it.name + ' - ' + it.colour + ' - ' + it.size + ' - R' + it.price));
-        var p = el('button', 'btn', 'Pay'); p.type = 'button';
+        var p = el('button', 'btn', 'Order'); p.type = 'button';
         p.onclick = function () { pay(it); };
         var r = el('button', 'btn', 'Remove'); r.type = 'button';
         r.onclick = function () { cart.splice(i, 1); store('tlCart', cart); counts(); render(); };
@@ -934,28 +914,6 @@ nav{position:relative}
 
 <script src="tl-wear.js"></script>
 <script src="tl-ctl.js"></script>
-<script>
-document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('button, a, .btn');
-  if (!b) return;
-  var t = (b.textContent || '').trim();
-  if (!/^pay\b/i.test(t)) return;
-  e.preventDefault(); e.stopImmediatePropagation();
-  var msg = 'Hi, I want to order (' + t + '). Please tell me what you need: my size and my delivery address.';
-  window.open('https://wa.me/27681931776?text=' + encodeURIComponent(msg), '_blank');
-}, true);
-</script>
-<script>
-document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('button, a, .btn');
-  if (!b) return;
-  var t = (b.textContent || '').trim();
-  if (!/^pay\b/i.test(t)) return;
-  e.preventDefault(); e.stopImmediatePropagation();
-  var msg = 'Hi, I want to order (' + t + '). Please tell me what you need: my size and my delivery address.';
-  window.open('https://wa.me/27681931776?text=' + encodeURIComponent(msg), '_blank');
-}, true);
-</script>
 </body>
 </html>
 
