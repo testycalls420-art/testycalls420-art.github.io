@@ -1,11 +1,11 @@
-const phone = "27681931776";
+﻿const phone = "27681931776";
 
 const PF_SITE = "https://testycalls420-art.github.io/";
 const PRICES = {
-  "Pullover Hoodie": 600, "Zip-Up Hoodie": 650, "Oversized Hoodie": 700,
-  "Joggers": 450, "Straight Fit Pants": 450, "Wide Leg Pants": 480,
-  "Relaxed Cargo": 550, "Slim Cargo": 550, "Baggy Cargo": 580,
-  "Oversized Boxy Tee": 300, "Classic Crew Neck Tee": 250, "Long Sleeve Tee": 320
+  "Pullover Hoodie": 405, "Zip-Up Hoodie": 440, "Oversized Hoodie": 475,
+  "Joggers": 305, "Straight Fit Pants": 305, "Wide Leg Pants": 325,
+  "Relaxed Cargo": 370, "Slim Cargo": 370, "Baggy Cargo": 390,
+  "Oversized Boxy Tee": 200, "Classic Crew Neck Tee": 170, "Long Sleeve Tee": 215
 };
 
 const colours = [
@@ -374,3 +374,4 @@ document.addEventListener('click', async function (e) {
     });
   });
 })();
+
