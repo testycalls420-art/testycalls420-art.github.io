@@ -945,6 +945,29 @@ document.addEventListener('error', function (e) {
   fix();
 })();
 </script>
+<script>
+(function () {
+  function bar() {
+    var l = document.querySelector('.nav-logo'), e = l;
+    while (e && e !== document.body) {
+      var p = getComputedStyle(e).position;
+      if (p === 'fixed' || p === 'sticky') return e;
+      e = e.parentElement;
+    }
+    return l && (l.closest('header,nav') || l.parentElement.parentElement);
+  }
+  function place() {
+    var q = document.getElementById('tlQueue'), b = bar();
+    if (!q || !b) return;
+    q.style.setProperty('top', (b.getBoundingClientRect().bottom + 6) + 'px', 'important');
+    q.style.setProperty('z-index', '5', 'important');
+  }
+  window.addEventListener('load', place);
+  window.addEventListener('resize', place);
+  window.addEventListener('scroll', place);
+  setInterval(place, 500);
+})();
+</script>
 </body>
 </html>
 
