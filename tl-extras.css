@@ -20,3 +20,4 @@
 .tlHeart,.tl-stock{position:relative !important;z-index:0 !important}.card{position:relative;z-index:0}
 #tl-quote{text-align:center;padding:12px 20px;color:#e8e8e8}#tl-quote p{font-family:'Permanent Marker',cursive;font-size:clamp(1.1rem,3.5vw,1.6rem);margin:8px 0}
 
+body.tl-nomusic #plDisc,body.tl-nomusic #plPanel,body.tl-nomusic .tl-qbox{display:none !important}
