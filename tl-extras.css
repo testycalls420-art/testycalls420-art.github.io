@@ -13,3 +13,4 @@
 .tl-title{font-size:clamp(3rem,10vw,6.5rem) !important;font-weight:700 !important;letter-spacing:4px !important;color:#fff !important;text-shadow:0 0 6px #fff,0 0 20px rgba(255,255,255,.75),0 0 45px rgba(255,255,255,.45),3px 3px 0 #ff1a1a !important}
 .card{position:relative}
 .tl-stock{position:absolute;top:8px;left:8px;z-index:15;background:#fff;color:#000;font:700 11px/1 'Chakra Petch',sans-serif;letter-spacing:1px;padding:5px 9px;border-radius:20px;text-transform:uppercase;pointer-events:none}
+.tl-title{font-family:'Permanent Marker',cursive !important;font-style:normal !important;font-weight:400 !important;font-size:clamp(3rem,9vw,5.5rem) !important;letter-spacing:2px !important;color:#e8e8e8 !important;transform:rotate(-4deg) !important;text-shadow:2px 3px 0 #000,0 0 3px rgba(255,255,255,.25) !important}
