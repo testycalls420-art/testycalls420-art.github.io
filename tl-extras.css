@@ -39,3 +39,6 @@ body .tl-qbox{position:absolute !important;top:70px !important;left:50% !importa
 #tl-dot{display:none !important}
 
 .tlGone,#tlWishBtn,#tlCartBtn,.tlHeart{display:none !important}
+
+.card .img{position:relative !important;overflow:hidden !important}
+.card .img img{position:absolute !important;inset:0 !important;z-index:9999 !important;opacity:1 !important;visibility:visible !important;display:block !important;width:100% !important;height:100% !important;object-fit:contain !important}
