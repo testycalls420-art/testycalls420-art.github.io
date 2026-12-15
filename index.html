@@ -945,6 +945,17 @@ document.addEventListener('click', function (e) {
   window.open('https://wa.me/27681931776?text=' + encodeURIComponent(msg), '_blank');
 }, true);
 </script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('button, a, .btn');
+  if (!b) return;
+  var t = (b.textContent || '').trim();
+  if (!/^pay\b/i.test(t)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  var msg = 'Hi, I want to order (' + t + '). Please tell me what you need: my size and my delivery address.';
+  window.open('https://wa.me/27681931776?text=' + encodeURIComponent(msg), '_blank');
+}, true);
+</script>
 </body>
 </html>
 
