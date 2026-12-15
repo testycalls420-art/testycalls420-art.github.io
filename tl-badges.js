@@ -1,5 +1,5 @@
 ﻿(function(){
-const TOTAL=50;
+const TOTAL=9;
 function add(){
  document.querySelectorAll('.card').forEach(function(c){
   if(c.querySelector('.tl-stock')) return;
@@ -13,3 +13,4 @@ function add(){
 add();
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
 })();
+

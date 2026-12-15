@@ -1,7 +1,7 @@
 ﻿(function(){try{
 const CFG={
  launch:'2027-06-01T00:00:00',
- dropTotal:50, dropLeft:50,
+ dropTotal:9, dropLeft:9,
  signupUrl:'',
  secret:'The truth costs nothing. Lies cost everything.'
 };
@@ -44,4 +44,5 @@ let n=0;document.querySelectorAll('img[src*="logo"]').forEach(img=>{
  img.addEventListener('click',()=>{n++;if(n>=5){n=0;sec.style.display='flex'}});
 });
 }catch(err){console.warn('tl-extras skipped',err)}})();
+
 
