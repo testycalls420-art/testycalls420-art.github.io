@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TruthLess</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="tl-extras.css">
+<link rel="stylesheet" href="tl-extras.css?v=19">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -31,7 +33,8 @@
 </nav>
 
 <section class="hero">
-<img class="hero-logo" src="truthless-logo-white.png" alt="TruthLess logo">
+<img class="hero-logo" src="hero-trident-white.png" alt="TruthLess logo">
+<h1 class="tl-title">TruthLess</h1>
 <p class="signature">by bastard_flows</p>
 
 <div class="wallscene" style="position:relative;width:520px;max-width:95%;height:300px;margin:10px auto 0;overflow:hidden;background:transparent;">
@@ -132,10 +135,10 @@ const phone = "27681931776";
 
 const PF_SITE = "https://testycalls420-art.github.io/";
 const PRICES = {
-  "Pullover Hoodie": 600, "Zip-Up Hoodie": 650, "Oversized Hoodie": 700,
-  "Joggers": 450, "Straight Fit Pants": 450, "Wide Leg Pants": 480,
-  "Relaxed Cargo": 550, "Slim Cargo": 550, "Baggy Cargo": 580,
-  "Oversized Boxy Tee": 300, "Classic Crew Neck Tee": 250, "Long Sleeve Tee": 320
+  "Pullover Hoodie": 405, "Zip-Up Hoodie": 440, "Oversized Hoodie": 475,
+  "Joggers": 305, "Straight Fit Pants": 305, "Wide Leg Pants": 325,
+  "Relaxed Cargo": 370, "Slim Cargo": 370, "Baggy Cargo": 390,
+  "Oversized Boxy Tee": 200, "Classic Crew Neck Tee": 170, "Long Sleeve Tee": 215
 };
 
 const colours = [
@@ -915,9 +918,58 @@ nav{position:relative}
   }, 150);
 })();
 </script><style>#tlScenery .moon{animation:tlMoon 14s ease-in-out infinite alternate}@keyframes tlMoon{from{transform:translate(-4px,5px)}to{transform:translate(6px,-6px)}}#tlScenery use{transform-box:fill-box;transform-origin:50% 100%;animation:tlSway 4s ease-in-out infinite alternate}#tlScenery use:nth-of-type(2n){animation-duration:5.2s;animation-delay:-1.3s}#tlScenery use:nth-of-type(3n){animation-duration:3.6s;animation-delay:-2.4s}@keyframes tlSway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}#tlScenery .star{animation:tlTwinkle 3s ease-in-out infinite alternate}#tlScenery .star:nth-child(2n){animation-delay:-1s;animation-duration:2.2s}#tlScenery .star:nth-child(3n){animation-delay:-2s}@keyframes tlTwinkle{from{opacity:.15}to{opacity:1}}#tlScenery .cloud{animation:tlCloud 45s linear infinite}#tlScenery .cloud.c2{animation-duration:70s;animation-delay:-30s}@keyframes tlCloud{from{transform:translateX(-260px)}to{transform:translateX(620px)}}#tlScenery .mist{animation:tlMist 18s ease-in-out infinite alternate}@keyframes tlMist{from{transform:translateX(-30px)}to{transform:translateX(30px)}}</style>
-<script src="tl-extras.js"></script>
+<script src="tl-extras.js?v=3"></script>
+<script src="tl-badges.js"></script>
+<script src="tl-sync.js"></script>
+<script src="tl-eft.js"></script>
+<script src="tl-order.js"></script>
+<script src="tl-volume.js"></script>
+<script src="tl-quote.js"></script>
+
+
+<script src="tl-pay.js"></script>
+<script src="tl-clean.js"></script>
+<script src="tl-graf2.js"></script>
+
+
+<script src="tl-wear.js"></script>
+<script src="tl-ctl.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
