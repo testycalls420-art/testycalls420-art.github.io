@@ -914,6 +914,14 @@ nav{position:relative}
 
 <script src="tl-wear.js"></script>
 <script src="tl-ctl.js"></script>
+<script>
+document.addEventListener('error', function (e) {
+  var i = e.target;
+  if (i && i.tagName === 'IMG' && /hoodie\.svg/i.test(i.src) && !/clothing\/hoodie\.svg/i.test(i.src)) {
+    i.src = 'images/clothing/hoodie.svg';
+  }
+}, true);
+</script>
 </body>
 </html>
 
