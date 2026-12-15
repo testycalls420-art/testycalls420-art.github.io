@@ -1217,11 +1217,19 @@ document.addEventListener('error', function (e) {
       var tm = document.createElement('span'); tm.style.marginLeft = 'auto'; tm.textContent = x.d.time ? ago(x.d.time.seconds) : 'now'; top.appendChild(tm);
       c.appendChild(top);
       var tx = document.createElement('div'); tx.style.cssText = 'word-wrap:break-word;white-space:pre-wrap'; tx.textContent = x.d.text; c.appendChild(tx);
-      if (x.kind === 'post' && user && x.d.uid === user.uid) {
-        var del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete';
-        del.style.cssText = 'margin-top:8px;background:none;border:1px solid #444;color:#aaa;padding:3px 10px;border-radius:6px;cursor:pointer;font-size:.7rem';
+      if (x.kind === 'post' && user && (x.d.uid === user.uid || user.email === 'testycalls420@gmail.com')) {
+        c.style.position = 'relative';
+        var dots = document.createElement('button'); dots.type = 'button'; dots.textContent = '\u22EE'; dots.title = 'More';
+        dots.style.cssText = 'position:absolute;top:8px;right:8px;background:none;border:0;color:#aaa;font-size:20px;line-height:1;cursor:pointer;padding:2px 8px';
+        var menu = document.createElement('div');
+        menu.style.cssText = 'display:none;position:absolute;top:34px;right:8px;background:#000;border:1px solid #444;border-radius:8px;z-index:5;overflow:hidden';
+        var del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete post';
+        del.style.cssText = 'display:block;background:none;border:0;color:#ff5a5a;padding:8px 16px;cursor:pointer;font-size:.8rem;white-space:nowrap';
         del.onclick = function () { if (confirm('Delete this post?')) db.collection('posts').doc(x.id).delete(); };
-        c.appendChild(del);
+        menu.appendChild(del);
+        dots.onclick = function (ev) { ev.stopPropagation(); var open = menu.style.display === 'block'; document.querySelectorAll('#tlFeedList .tlMenu').forEach(function (m) { m.style.display = 'none'; }); menu.style.display = open ? 'none' : 'block'; };
+        menu.className = 'tlMenu';
+        c.appendChild(dots); c.appendChild(menu);
       }
       list.appendChild(c);
     });
@@ -1256,6 +1264,9 @@ document.addEventListener('error', function (e) {
     firebase.auth().onAuthStateChanged(function (u) { user = u; gate(); draw(); });
   });
 })();
+</script>
+<script>
+document.addEventListener('click', function () { document.querySelectorAll('#tlFeedList .tlMenu').forEach(function (m) { m.style.display = 'none'; }); });
 </script>
 </body>
 </html>
