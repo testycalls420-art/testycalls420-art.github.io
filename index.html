@@ -922,6 +922,14 @@ document.addEventListener('error', function (e) {
   }
 }, true);
 </script>
+<script>
+document.addEventListener('error', function (e) {
+  var i = e.target;
+  if (i && i.tagName === 'IMG' && /hoodie\.svg/.test(i.src) && !/clothing\/hoodie\.svg/.test(i.src)) {
+    i.src = 'images/clothing/hoodie.svg';
+  }
+}, true);
+</script>
 </body>
 </html>
 
