@@ -12,7 +12,7 @@ w.innerHTML=`
 <p><b id="tl-left">${CFG.dropLeft}</b> of ${CFG.dropTotal} pieces left</p>
 <form id="tl-form"><input type="email" required placeholder="Email for drop alerts"><button>Notify me</button></form>
 <p id="tl-msg"></p>`;
-document.body.insertBefore(w, document.body.firstChild);
+const ws=document.querySelector('.wallscene'); if(ws){ws.insertAdjacentElement('afterend',w)}else{document.body.insertBefore(w, document.body.firstChild)}
 
 const cd=document.getElementById('tl-count');
 function tick(){const d=new Date(CFG.launch)-new Date();
@@ -44,3 +44,4 @@ let n=0;document.querySelectorAll('img[src*="logo"]').forEach(img=>{
  img.addEventListener('click',()=>{n++;if(n>=5){n=0;sec.style.display='flex'}});
 });
 }catch(err){console.warn('tl-extras skipped',err)}})();
+
