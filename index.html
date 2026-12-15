@@ -968,6 +968,59 @@ document.addEventListener('error', function (e) {
   setInterval(place, 500);
 })();
 </script>
+<script>
+(function () {
+  var db, unsub, cur = '';
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  var box = document.createElement('div'); box.id = 'tlComments';
+  box.style.cssText = 'margin-top:16px;padding-top:12px;border-top:1px solid #333;text-align:left;max-height:220px;overflow:auto';
+  box.innerHTML = '<h4 style="margin:0 0 8px;letter-spacing:2px;text-transform:uppercase;font-size:.8rem">Comments</h4><div id="tlCList"></div><div style="display:flex;gap:6px;margin-top:8px"><input id="tlCIn" maxlength="300" placeholder="Write a comment" style="flex:1;padding:8px;background:#111;color:#fff;border:1px solid #444"><button id="tlCBtn" type="button" class="btn" style="margin:0;padding:8px 14px">Post</button></div><p id="tlCMsg" style="font-size:.75rem;opacity:.7;margin:6px 0 0"></p>';
+  function mount() {
+    var o = document.getElementById('mOrder');
+    if (o && !document.getElementById('tlComments')) o.parentNode.appendChild(box);
+  }
+  function listen(name) {
+    if (unsub) unsub();
+    var list = document.getElementById('tlCList'); list.innerHTML = '';
+    unsub = db.collection('comments').where('item', '==', name).onSnapshot(function (s) {
+      var a = []; s.forEach(function (d) { a.push(d.data()); });
+      a.sort(function (x, y) { return (x.time ? x.time.seconds : 9e9) - (y.time ? y.time.seconds : 9e9); });
+      list.innerHTML = '';
+      if (!a.length) { var e = document.createElement('p'); e.style.opacity = '.6'; e.textContent = 'No comments yet.'; list.appendChild(e); }
+      a.forEach(function (c) {
+        var p = document.createElement('p'); p.style.margin = '0 0 6px';
+        var b = document.createElement('b'); b.textContent = (c.name || 'Someone') + ': ';
+        p.appendChild(b); p.appendChild(document.createTextNode(c.text)); list.appendChild(p);
+      });
+    });
+  }
+  ready(function () {
+    db = firebase.firestore(); mount();
+    var mName = document.getElementById('mName');
+    function check() { mount(); if (mName.textContent !== cur) { cur = mName.textContent; listen(cur); } }
+    new MutationObserver(check).observe(mName, { childList: true, characterData: true, subtree: true });
+    check();
+    document.addEventListener('click', function (e) {
+      if (!e.target || e.target.id !== 'tlCBtn') return;
+      var inp = document.getElementById('tlCIn'), msg = document.getElementById('tlCMsg');
+      var u = firebase.auth().currentUser, t = inp.value.trim();
+      if (!u) { msg.textContent = 'Sign in to comment.'; return; }
+      if (!t) return;
+      db.collection('comments').add({ item: cur, text: t.slice(0, 300), name: u.displayName || 'Someone', uid: u.uid, time: firebase.firestore.FieldValue.serverTimestamp() })
+        .then(function () { inp.value = ''; msg.textContent = ''; })
+        .catch(function () { msg.textContent = 'Could not post, try again.'; });
+    });
+  });
+})();
+</script>
 </body>
 </html>
 
