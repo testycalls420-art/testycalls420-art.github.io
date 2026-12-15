@@ -1167,6 +1167,96 @@ document.addEventListener('error', function (e) {
   });
 })();
 </script>
+<script>
+(function () {
+  var db, user = null, posts = [], comments = [];
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  var feed = document.createElement('section'); feed.id = 'tlFeed';
+  feed.style.cssText = 'max-width:640px;margin:30px auto;padding:0 16px;text-align:left;color:#fff';
+  feed.innerHTML = '<h2 style="letter-spacing:3px;text-transform:uppercase;font-size:1rem;margin:0 0 12px">Posts</h2>'
+    + '<div id="tlPostBox" style="display:flex;gap:6px;margin-bottom:14px"><input id="tlPostIn" maxlength="500" placeholder="Write a post" style="flex:1;padding:10px;background:#111;color:#fff;border:1px solid #444"><button id="tlPostBtn" type="button" class="btn" style="margin:0;padding:10px 16px">Post</button></div>'
+    + '<p id="tlPostMsg" style="font-size:.75rem;opacity:.7;margin:-8px 0 12px"></p><div id="tlFeedList"></div>';
+  function place() {
+    if (document.getElementById('tlFeed')) return true;
+    var t = document.querySelector('#collections, .collections, #categories, .categories, #shop, .shop, #grid, .cat-view');
+    if (t && t.parentNode) { t.parentNode.insertBefore(feed, t); return true; }
+    var m = document.querySelector('main') || document.body;
+    m.insertBefore(feed, m.firstChild);
+    console.warn('tlFeed: collections spot not found, placed at top');
+    return true;
+  }
+  function ago(sec) {
+    var d = Math.max(0, Date.now() / 1000 - sec);
+    if (d < 60) return 'just now';
+    if (d < 3600) return Math.floor(d / 60) + 'm ago';
+    if (d < 86400) return Math.floor(d / 3600) + 'h ago';
+    return Math.floor(d / 86400) + 'd ago';
+  }
+  function draw() {
+    var list = document.getElementById('tlFeedList'); if (!list) return;
+    var all = [];
+    posts.forEach(function (p) { all.push({ kind: 'post', id: p.id, d: p.d }); });
+    comments.forEach(function (c) { all.push({ kind: 'comment', d: c }); });
+    all.sort(function (a, b) { return (b.d.time ? b.d.time.seconds : 9e9) - (a.d.time ? a.d.time.seconds : 9e9); });
+    list.innerHTML = '';
+    if (!all.length) { var e = document.createElement('p'); e.style.opacity = '.6'; e.textContent = 'Nothing here yet.'; list.appendChild(e); return; }
+    all.slice(0, 40).forEach(function (x) {
+      var c = document.createElement('div');
+      c.style.cssText = 'padding:12px;margin-bottom:10px;background:#111;border:1px solid #2a2a2a;border-radius:10px';
+      var top = document.createElement('div'); top.style.cssText = 'display:flex;gap:8px;align-items:center;font-size:.8rem;opacity:.8;margin-bottom:6px';
+      var nm = document.createElement('b'); nm.textContent = x.d.name || 'Someone'; top.appendChild(nm);
+      if (x.kind === 'comment') { var tag = document.createElement('span'); tag.textContent = 'commented on ' + (x.d.item || 'an item'); tag.style.cssText = 'background:#222;padding:1px 8px;border-radius:10px'; top.appendChild(tag); }
+      var tm = document.createElement('span'); tm.style.marginLeft = 'auto'; tm.textContent = x.d.time ? ago(x.d.time.seconds) : 'now'; top.appendChild(tm);
+      c.appendChild(top);
+      var tx = document.createElement('div'); tx.style.cssText = 'word-wrap:break-word;white-space:pre-wrap'; tx.textContent = x.d.text; c.appendChild(tx);
+      if (x.kind === 'post' && user && x.d.uid === user.uid) {
+        var del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete';
+        del.style.cssText = 'margin-top:8px;background:none;border:1px solid #444;color:#aaa;padding:3px 10px;border-radius:6px;cursor:pointer;font-size:.7rem';
+        del.onclick = function () { if (confirm('Delete this post?')) db.collection('posts').doc(x.id).delete(); };
+        c.appendChild(del);
+      }
+      list.appendChild(c);
+    });
+  }
+  function gate() {
+    var box = document.getElementById('tlPostBox'), msg = document.getElementById('tlPostMsg');
+    if (!box) return;
+    box.style.display = user ? 'flex' : 'none';
+    msg.textContent = user ? '' : 'Sign in to post.';
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target || e.target.id !== 'tlPostBtn') return;
+    var inp = document.getElementById('tlPostIn'), msg = document.getElementById('tlPostMsg');
+    var t = inp.value.trim(); if (!user || !t) return;
+    db.collection('posts').add({ text: t.slice(0, 500), name: user.displayName || 'Someone', uid: user.uid, time: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(function () { inp.value = ''; msg.textContent = ''; })
+      .catch(function () { msg.textContent = 'Could not post, try again.'; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'tlPostIn' && e.key === 'Enter') document.getElementById('tlPostBtn').click();
+  });
+  ready(function () {
+    db = firebase.firestore();
+    place(); gate(); draw();
+    setInterval(place, 1000);
+    db.collection('posts').onSnapshot(function (s) {
+      posts = []; s.forEach(function (d) { posts.push({ id: d.id, d: d.data() }); }); draw();
+    });
+    db.collection('comments').onSnapshot(function (s) {
+      comments = []; s.forEach(function (d) { comments.push(d.data()); }); draw();
+    });
+    firebase.auth().onAuthStateChanged(function (u) { user = u; gate(); draw(); });
+  });
+})();
+</script>
 </body>
 </html>
 
