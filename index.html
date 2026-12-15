@@ -295,8 +295,8 @@ function tlOrderNumber() {
 
 const WORKER = "https://fancy-darkness-cb50.testycalls420.workers.dev";
 function waOrder(name, colour, size, price) {
-  var custom = prompt('Any custom message or design you want on it? Leave empty for none.') || 'None';
-  var msg = 'Hi, I want to order:\n' + name + '\nColour: ' + colour + '\nSize: ' + size + '\nPrice: R' + price + '\nCustom message: ' + custom + '\n\nDelivery takes 7 to 12 days. Please confirm my order and tell me how to pay.\nMy delivery address is: ';
+  var custom = '';
+  var msg = 'Hi, I want to order:\n' + name + '\nColour: ' + colour + '\nSize: ' + size + '\nPrice: R' + price + '\n\nDelivery takes 7 to 12 days. Please confirm my order and tell me how to pay.\nMy delivery address is: ';
   window.open('https://wa.me/27681931776?text=' + encodeURIComponent(msg), '_blank');
 }
 document.addEventListener('click', function (e) {
