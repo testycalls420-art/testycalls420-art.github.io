@@ -43,4 +43,8 @@ sec.onclick=()=>sec.style.display='none';document.body.appendChild(sec);
 let n=0;document.querySelectorAll('img[src*="logo"]').forEach(img=>{
  img.addEventListener('click',()=>{n++;if(n>=5){n=0;sec.style.display='flex'}});
 });
+<<<<<<< HEAD
 }catch(err){console.warn('tl-extras skipped',err)}})();
+=======
+}catch(err){console.warn('tl-extras skipped',err)}})();
+>>>>>>> ded3d7e (clean up backups and scripts)
