@@ -206,7 +206,7 @@ categories.forEach(cat => {
     '<button class="btn back">&larr; Back to Mark 1</button>' +
     '<h3 class="mark-title">TruthLess Mark 1 - ' + cat.title + '</h3>' +
     '<div class="grid">' +
-    cat.styles.map(s => '<div class="card"><div class="img"><img src="images/clothing/' + s.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.svg" alt=""></div><h3>' + s + '</h3><div class="swatches"></div></div>').join("") +
+    cat.styles.map(s => '<div class="card"><div class="img"><img src="images/clothing/' + s.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.svg?v=2" alt=""></div><h3>' + s + '</h3><div class="swatches"></div></div>').join("") +
     '</div>';
   views.appendChild(view);
 
@@ -227,9 +227,9 @@ function tlPaint(box, c) {
   const pic = box.querySelector("img");
   const src = pic ? (pic.getAttribute("src") || "") : "";
   if (src.indexOf("images/clothing/") !== 0) return false;
-  const base = src.replace(/\.svg$/, "").split("--")[0];
+  const base = src.replace(/\.svg(\?.*)?$/, "").split("--")[0];
   box.style.background = "#111";
-  pic.src = base + "--" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".svg";
+  pic.src = base + "--" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".svg?v=2";
   return true;
 }
 function paint(box, c) { if (tlPaint(box, c)) return;
