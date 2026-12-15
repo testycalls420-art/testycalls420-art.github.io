@@ -37,3 +37,5 @@ body .tl-qbox{position:absolute !important;top:70px !important;left:50% !importa
 .mark .soon.ouro{background-color:#0b0b0b !important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='120'><text x='10' y='50' transform='rotate(-8 130 60)' font-family='Permanent Marker,Marker Felt,cursive' font-size='34' fill='%23ffffff' fill-opacity='0.13'>OUROBOROS</text><text x='-60' y='105' transform='rotate(-8 130 60)' font-family='Permanent Marker,Marker Felt,cursive' font-size='34' fill='%23ff2a2a' fill-opacity='0.12'>OUROBOROS</text><g transform='translate(262 98)'><circle r='16' fill='none' stroke='%23f5f5f5' stroke-width='3'/><polygon points='0,-9 8,5 -8,5' fill='%23f5f5f5'/><polygon points='0,9 8,-5 -8,-5' fill='%23f5f5f5'/></g></svg>") !important;background-repeat:repeat !important;background-position:0 0 !important;background-size:114px 76px !important}
 
 #tl-dot{display:none !important}
+
+.tlGone,#tlWishBtn,#tlCartBtn,.tlHeart{display:none !important}

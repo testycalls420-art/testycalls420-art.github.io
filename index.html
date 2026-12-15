@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TruthLess</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="tl-extras.css?v=11">
+<link rel="stylesheet" href="tl-extras.css?v=12">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
 </head>
@@ -439,8 +439,8 @@ document.addEventListener('click', function (e) {
     c.querySelector('.img').appendChild(h);
   });
 
-  var add = el('button', 'btn', 'Add to cart'); add.type = 'button';
-  var wb = el('button', 'btn', 'Wishlist'); wb.type = 'button';
+  var add = el('button', 'btn tlGone', 'Add to cart'); add.type = 'button';
+  var wb = el('button', 'btn tlGone', 'Wishlist'); wb.type = 'button';
   mOrder.insertAdjacentElement('afterend', wb);
   mOrder.insertAdjacentElement('afterend', add);
   add.onclick = function () {
