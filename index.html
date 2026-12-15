@@ -1014,9 +1014,73 @@ document.addEventListener('error', function (e) {
       var u = firebase.auth().currentUser, t = inp.value.trim();
       if (!u) { msg.textContent = 'Sign in to comment.'; return; }
       if (!t) return;
-      db.collection('comments').add({ item: cur, text: t.slice(0, 300), name: u.displayName || 'Someone', uid: u.uid, time: firebase.firestore.FieldValue.serverTimestamp() })
+      db.collection('comments').add({ item: cur, text: t.slice(0, 300), name: u.displayName || 'Someone', uid: u.uid, mentions: (t.match(/@\w+/g) || []).map(function (m) { return m.slice(1).toLowerCase(); }), time: firebase.firestore.FieldValue.serverTimestamp() })
         .then(function () { inp.value = ''; msg.textContent = ''; })
         .catch(function () { msg.textContent = 'Could not post, try again.'; });
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var db, unsub, items = [], user = null;
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  var btn = document.createElement('button'); btn.id = 'tlBell'; btn.type = 'button'; btn.title = 'Notifications';
+  btn.style.cssText = 'position:relative;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:16px;margin-right:8px';
+  btn.innerHTML = '&#128276;<span id="tlBellN" style="display:none;position:absolute;top:-4px;right:-4px;background:#ff1f1f;color:#fff;border-radius:10px;font-size:11px;padding:1px 5px"></span>';
+  var panel = document.createElement('div'); panel.id = 'tlBellPanel';
+  panel.style.cssText = 'display:none;position:fixed;top:70px;right:14px;width:290px;max-height:60vh;overflow:auto;background:#111;border:1px solid #444;border-radius:10px;padding:12px;z-index:100000;color:#fff;text-align:left;font-size:.85rem';
+  document.body.appendChild(panel);
+  function handle(u) { return (u.displayName || (u.email || '').split('@')[0] || '').toLowerCase().replace(/[^a-z0-9_]/g, ''); }
+  function seenKey() { return 'tlSeen:' + user.uid; }
+  function draw() {
+    if (!user) return;
+    var seen = +localStorage.getItem(seenKey()) || 0;
+    var n = items.filter(function (c) { return c.time && c.time.seconds * 1000 > seen; }).length;
+    var b = document.getElementById('tlBellN');
+    if (b) { b.textContent = n; b.style.display = n ? 'block' : 'none'; }
+    panel.innerHTML = '';
+    var hd = document.createElement('p'); hd.style.cssText = 'margin:0 0 8px;opacity:.7';
+    hd.textContent = 'People tag you with @' + handle(user); panel.appendChild(hd);
+    if (!items.length) { var e = document.createElement('p'); e.textContent = 'Nothing yet.'; panel.appendChild(e); }
+    items.forEach(function (c) {
+      var p = document.createElement('p'); p.style.margin = '0 0 8px';
+      var bo = document.createElement('b'); bo.textContent = (c.name || 'Someone') + ' ';
+      p.appendChild(bo);
+      p.appendChild(document.createTextNode('mentioned you on ' + c.item + ': ' + c.text));
+      panel.appendChild(p);
+    });
+  }
+  function mount() {
+    var p = document.getElementById('tlProfile');
+    if (p && !document.getElementById('tlBell')) p.parentNode.insertBefore(btn, p);
+  }
+  btn.addEventListener('click', function () {
+    var open = panel.style.display === 'block';
+    panel.style.display = open ? 'none' : 'block';
+    if (!open && user) { draw(); localStorage.setItem(seenKey(), String(Date.now())); setTimeout(draw, 300); }
+  });
+  ready(function () {
+    db = firebase.firestore();
+    setInterval(mount, 1000);
+    firebase.auth().onAuthStateChanged(function (u) {
+      if (unsub) { unsub(); unsub = null; }
+      user = u; items = [];
+      btn.style.display = u ? '' : 'none';
+      if (!u) return;
+      unsub = db.collection('comments').where('mentions', 'array-contains', handle(u)).onSnapshot(function (s) {
+        var a = []; s.forEach(function (d) { var c = d.data(); if (c.uid !== u.uid) a.push(c); });
+        a.sort(function (x, y) { return (y.time ? y.time.seconds : 9e9) - (x.time ? x.time.seconds : 9e9); });
+        items = a; draw();
+      });
     });
   });
 })();
