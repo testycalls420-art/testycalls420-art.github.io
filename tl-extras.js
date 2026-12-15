@@ -7,19 +7,12 @@ const CFG={
 };
 const w=document.createElement('div');w.id='tl-extras';
 w.innerHTML=`
-<section id="tl-story"><h2>What is TruthLess?</h2>
-<p>Write your story here: what the name means, what the trident stands for, why you started.</p></section>
-<section id="tl-drop"><h2>Mark 1 - Limited Drop</h2>
+<h2>Mark 1 - Limited Drop</h2>
 <div id="tl-count"></div>
 <p><b id="tl-left">${CFG.dropLeft}</b> of ${CFG.dropTotal} pieces left</p>
 <form id="tl-form"><input type="email" required placeholder="Email for drop alerts"><button>Notify me</button></form>
-<p id="tl-msg"></p></section>
-<section id="tl-process"><h2>Behind The Seams</h2>
-<div class="tl-grid">
-<div class="tl-card">Sketch<br><small>Add a sketch photo</small></div>
-<div class="tl-card">Fabric<br><small>Add fabric swatches</small></div>
-<div class="tl-card">Sewing<br><small>Add progress photos</small></div></div></section>`;
-document.body.appendChild(w);
+<p id="tl-msg"></p>`;
+document.body.insertBefore(w, document.body.firstChild);
 
 const cd=document.getElementById('tl-count');
 function tick(){const d=new Date(CFG.launch)-new Date();
@@ -51,4 +44,3 @@ let n=0;document.querySelectorAll('img[src*="logo"]').forEach(img=>{
  img.addEventListener('click',()=>{n++;if(n>=5){n=0;sec.style.display='flex'}});
 });
 }catch(err){console.warn('tl-extras skipped',err)}})();
-
