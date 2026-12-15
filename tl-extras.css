@@ -45,3 +45,6 @@ body .tl-qbox{position:absolute !important;top:70px !important;left:50% !importa
 
 .mark .soon.ouro>p:last-child{display:block !important;position:relative;z-index:5;color:#fff !important;opacity:1 !important;font-size:1.6rem;letter-spacing:4px;text-transform:uppercase;text-shadow:2px 2px 0 #000,0 0 12px #000}
 .card .img .tl-stock{position:absolute !important;top:8px !important;left:8px !important;z-index:2147483000 !important;margin:0 !important}
+
+.mark .soon.ouro>p:last-child{display:block !important;position:relative !important;z-index:5 !important;color:#fff !important;opacity:1 !important;font-size:1.4rem !important;text-shadow:2px 2px 0 #000,-2px -2px 0 #000 !important}
+.card .img .tl-stock{position:absolute !important;top:8px !important;left:8px !important;z-index:2147483647 !important}
