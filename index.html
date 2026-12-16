@@ -1286,6 +1286,71 @@ document.addEventListener('error', function (e) {
 <script>
 document.addEventListener('click', function () { document.querySelectorAll('#tlFeedList .tlMenu').forEach(function (m) { m.style.display = 'none'; }); });
 </script>
+<script>
+(function () {
+  var db, unsub = null, cur = '';
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  var box = document.createElement('div'); box.id = 'tlSongC';
+  box.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #333;border-radius:8px;text-align:left;font-size:.8rem;color:#fff';
+  box.innerHTML = '<div style="letter-spacing:2px;text-transform:uppercase;font-size:.7rem;opacity:.7;margin-bottom:6px">Comment on song</div><div id="tlSCList" style="max-height:110px;overflow:auto"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="tlSCIn" maxlength="300" placeholder="Write a comment" style="flex:1;min-width:0;padding:6px;background:#111;color:#fff;border:1px solid #444"><button id="tlSCBtn" type="button" class="btn" style="margin:0;padding:6px 12px">Post</button></div><p id="tlSCMsg" style="font-size:.7rem;opacity:.7;margin:4px 0 0"></p>';
+  function mount() {
+    var f = document.getElementById('plFrame');
+    if (f && f.parentNode && !document.getElementById('tlSongC')) f.parentNode.insertBefore(box, f);
+  }
+  function listen(name) {
+    if (unsub) { unsub(); unsub = null; }
+    var list = document.getElementById('tlSCList'); if (!list) return;
+    list.innerHTML = '';
+    if (!name || name === 'Pick a song') { var e0 = document.createElement('p'); e0.style.opacity = '.6'; e0.textContent = 'Pick a song to comment.'; list.appendChild(e0); return; }
+    unsub = db.collection('comments').where('item', '==', name).onSnapshot(function (s) {
+      var a = []; s.forEach(function (d) { var o = d.data(); o.id = d.id; a.push(o); });
+      a.sort(function (x, y) { return (x.time ? x.time.seconds : 9e9) - (y.time ? y.time.seconds : 9e9); });
+      list.innerHTML = '';
+      if (!a.length) { var e = document.createElement('p'); e.style.opacity = '.6'; e.textContent = 'No comments yet.'; list.appendChild(e); }
+      var me = firebase.auth().currentUser;
+      a.forEach(function (c) {
+        var p = document.createElement('p'); p.style.margin = '0 0 4px';
+        var b = document.createElement('b'); b.textContent = (c.name || 'Someone') + ': ';
+        p.appendChild(b); p.appendChild(document.createTextNode(c.text));
+        if (me && c.id && (c.uid === me.uid || me.email === 'testycalls420@gmail.com')) {
+          var xb = document.createElement('button'); xb.type = 'button'; xb.textContent = ' \u22EE'; xb.title = 'Delete comment';
+          xb.style.cssText = 'background:none;border:0;color:#aaa;cursor:pointer;font-size:14px';
+          xb.onclick = function () { if (confirm('Delete this comment?')) db.collection('comments').doc(c.id).delete(); };
+          p.appendChild(xb);
+        }
+        list.appendChild(p);
+      });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target || e.target.id !== 'tlSCBtn') return;
+    var inp = document.getElementById('tlSCIn'), msg = document.getElementById('tlSCMsg');
+    var u = firebase.auth().currentUser, t = inp.value.trim();
+    if (!u) { msg.textContent = 'Sign in to comment.'; return; }
+    if (!t || !cur || cur === 'Pick a song') return;
+    db.collection('comments').add({ item: cur, text: t.slice(0, 300), name: u.displayName || 'Someone', uid: u.uid, mentions: (t.match(/@\w+/g) || []).map(function (m) { return m.slice(1).toLowerCase(); }), time: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(function () { inp.value = ''; msg.textContent = ''; })
+      .catch(function () { msg.textContent = 'Could not post, try again.'; });
+  });
+  ready(function () {
+    db = firebase.firestore();
+    setInterval(function () {
+      mount();
+      var n = document.getElementById('plNow');
+      var name = n ? n.textContent.trim() : '';
+      if (name !== cur) { cur = name; listen(cur); }
+    }, 700);
+  });
+})();
+</script>
 </body>
 </html>
 
