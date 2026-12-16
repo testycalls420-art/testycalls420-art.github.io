@@ -26,8 +26,15 @@
   }
   function bodyOf(src) { var m = src.match(/--([a-z-]+)\.svg/); return m && BODY[m[1]] ? BODY[m[1]] : PAL[0]; }
   function pick(src) {
-    if (mode !== 'random') return mode;
-    var b = bodyOf(src), o = PAL.filter(function (c) { return c !== b; });
+    var b = bodyOf(src);
+    var strict = /(pants|cargo)/.test(src) && !/joggers/.test(src);
+    function ok(c) {
+      if (c === b) return false;
+      if (strict && ((b === PAL[2] && c === PAL[4]) || (b === PAL[4] && c === PAL[2]))) return false;
+      return true;
+    }
+    if (mode !== 'random' && ok(mode)) return mode;
+    var o = PAL.filter(ok);
     return o[Math.floor(Math.random() * o.length)];
   }
   function apply(img) {

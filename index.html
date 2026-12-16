@@ -207,7 +207,7 @@ categories.forEach(cat => {
     '<button class="btn back">&larr; Back to Mark 1</button>' +
     '<h3 class="mark-title">TruthLess Mark 1 - ' + cat.title + '</h3>' +
     '<div class="grid">' +
-    cat.styles.map(s => '<div class="card"><div class="img"><img src="images/clothing/' + s.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.svg?v=41" alt=""></div><h3>' + s + '</h3><div class="swatches"></div></div>').join("") +
+    cat.styles.map(s => '<div class="card"><div class="img"><img src="images/clothing/' + s.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.svg?v=42" alt=""></div><h3>' + s + '</h3><div class="swatches"></div></div>').join("") +
     '</div>';
   views.appendChild(view);
 
@@ -230,7 +230,7 @@ function tlPaint(box, c) {
   if (src.indexOf("images/clothing/") !== 0) return false;
   const base = src.replace(/\.svg(\?.*)?$/, "").split("--")[0];
   box.style.background = "#111";
-  pic.src = base + "--" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".svg?v=41";
+  pic.src = base + "--" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".svg?v=42";
   return true;
 }
 function paint(box, c) { if (tlPaint(box, c)) return;
@@ -911,7 +911,7 @@ nav{position:relative}
 
 
 <script src="tl-wear.js"></script>
-<script src="tl-trim.js?v=1"></script>
+<script src="tl-trim.js?v=2"></script>
 <script src="tl-ctl.js"></script>
 <script>
 document.addEventListener('error', function (e) {
@@ -2277,7 +2277,7 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
     document.querySelectorAll('.tab-card').forEach(function (c) {
       var t = c.querySelector('h3'), i = c.querySelector('img');
       if (t && i && t.textContent.trim() === 'Pants' && (i.getAttribute('src') || '').indexOf('images/clothing/pants.svg') !== 0) {
-        i.src = 'images/clothing/pants.svg?v=41';
+        i.src = 'images/clothing/pants.svg?v=42';
       }
     });
   }
