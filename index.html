@@ -1996,7 +1996,7 @@ $js = @'
 </script>
 <script>
 (function () {
-  var db, user = null, media = [], cmts = {}, cards = {}, err = '', jumped = false;
+  var db, user = null, media = [], cards = {}, err = '', jumped = false;
   var ADMIN = 'testycalls420@gmail.com';
   function ready(cb) {
     if (window.firebase && firebase.apps && firebase.apps.length) {
@@ -2057,45 +2057,28 @@ $js = @'
     top.appendChild(dots); c.appendChild(top); c.appendChild(menu);
     c.appendChild(mediaNode(it));
     if (it.caption) c.appendChild(el('div', 'margin-top:8px;word-wrap:break-word', it.caption));
-    var cl = el('div', 'margin-top:10px;padding-top:8px;border-top:1px solid #2a2a2a;font-size:.8rem'); c._cl = cl; c.appendChild(cl);
-    var row = el('div', 'display:flex;gap:6px;margin-top:8px');
-    var inp = el('input', 'flex:1;min-width:0;padding:8px;background:#000;color:#fff;border:1px solid #444'); inp.maxLength = 300; inp.placeholder = 'Write a comment';
-    var go = el('button', 'margin:0;padding:8px 14px;background:#fff;color:#000;border:0;border-radius:6px;cursor:pointer', 'Post'); go.type = 'button';
+    var row = el('div', 'display:flex;gap:6px;margin-top:10px');
+    var inp = el('input', 'flex:1;min-width:0;padding:8px;background:#000;color:#fff;border:1px solid #444'); inp.maxLength = 300; inp.placeholder = 'Comment (only the poster sees it)';
+    var go = el('button', 'margin:0;padding:8px 14px;background:#fff;color:#000;border:0;border-radius:6px;cursor:pointer', 'Send'); go.type = 'button';
     var msg = el('p', 'font-size:.7rem;opacity:.7;margin:4px 0 0');
     function send() {
       var t = inp.value.trim(); if (!t) return;
       if (!user) { msg.textContent = 'Sign in to comment.'; return; }
-      db.collection('comments').add({ item: 'post:' + it.id, text: t.slice(0, 300), name: user.displayName || 'Someone', uid: user.uid, mentions: (t.match(/@\w+/g) || []).map(function (m) { return m.slice(1).toLowerCase(); }), time: firebase.firestore.FieldValue.serverTimestamp() })
-        .then(function () { inp.value = ''; msg.textContent = ''; })
-        .catch(function () { msg.textContent = 'Could not post, try again.'; });
+      if (it.uid === user.uid) { msg.textContent = 'That is your own post.'; return; }
+      db.collection('notifs').add({ to: it.uid, from: user.uid, fromName: user.displayName || 'Someone', postId: it.id, text: t.slice(0, 300), type: 'comment', time: firebase.firestore.FieldValue.serverTimestamp() })
+        .then(function () { inp.value = ''; msg.textContent = 'Sent to the poster.'; setTimeout(function () { msg.textContent = ''; }, 2000); })
+        .catch(function (e) { msg.textContent = 'Could not send: ' + (e.code || 'try again'); });
     }
     go.onclick = send; inp.onkeydown = function (e) { if (e.key === 'Enter') send(); };
     row.appendChild(inp); row.appendChild(go); c.appendChild(row); c.appendChild(msg);
     return c;
-  }
-  function renderComments(id) {
-    var c = cards[id]; if (!c) return;
-    var a = (cmts['post:' + id] || []).slice();
-    a.sort(function (x, y) { return (x.time ? x.time.seconds : 9e9) - (y.time ? y.time.seconds : 9e9); });
-    c._cl.innerHTML = '';
-    if (!a.length) { c._cl.appendChild(el('p', 'opacity:.6;margin:0', 'No comments yet.')); return; }
-    a.forEach(function (o) {
-      var p = el('p', 'margin:0 0 6px;word-wrap:break-word');
-      p.appendChild(el('b', '', (o.name || 'Someone') + ': ')); p.appendChild(document.createTextNode(o.text));
-      if (canDel(o) && o.id) {
-        var x = el('button', 'background:none;border:0;color:#aaa;cursor:pointer;font-size:14px;margin-left:6px', '\u22EE'); x.type = 'button'; x.title = 'Delete comment';
-        x.onclick = function () { if (confirm('Delete this comment?')) db.collection('comments').doc(o.id).delete(); };
-        p.appendChild(x);
-      }
-      c._cl.appendChild(p);
-    });
   }
   function sync() {
     em.textContent = err;
     var ids = {};
     media.forEach(function (it) {
       ids[it.id] = 1;
-      if (!cards[it.id]) { cards[it.id] = build(it); renderComments(it.id); }
+      if (!cards[it.id]) { cards[it.id] = build(it); }
       list.appendChild(cards[it.id]);
     });
     Object.keys(cards).forEach(function (k) {
@@ -2109,16 +2092,103 @@ $js = @'
   }
   ready(function () {
     db = firebase.firestore();
-    firebase.auth().onAuthStateChanged(function (u) { user = u; sync(); Object.keys(cards).forEach(renderComments); });
+    firebase.auth().onAuthStateChanged(function (u) { user = u; sync(); });
     setInterval(mount, 800);
     db.collection('media').onSnapshot(function (s) {
       media = []; s.forEach(function (d) { var o = d.data(); o.id = d.id; media.push(o); });
       media.sort(function (a, b) { return (b.time ? b.time.seconds : 9e9) - (a.time ? a.time.seconds : 9e9); });
       err = ''; sync();
     }, function (e) { err = 'Posts could not load: ' + e.code; sync(); });
-    db.collection('comments').onSnapshot(function (s) {
-      cmts = {}; s.forEach(function (d) { var o = d.data(); o.id = d.id; (cmts[o.item] = cmts[o.item] || []).push(o); });
-      Object.keys(cards).forEach(renderComments);
+  });
+})();
+</script>
+<script>
+(function () {
+  var db, user = null, A = [], B = [], items = [], unsubs = [], Z = 2147483650;
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  function el(t, css, txt) { var e = document.createElement(t); if (css) e.style.cssText = css; if (txt) e.textContent = txt; return e; }
+  function handle(u) { return (u.displayName || (u.email || '').split('@')[0] || '').toLowerCase().replace(/[^a-z0-9_]/g, ''); }
+  function btn(txt) { var b = el('button', 'padding:4px 10px;background:none;color:#fff;border:1px solid #555;border-radius:6px;cursor:pointer;font-size:.75rem', txt); b.type = 'button'; return b; }
+  var sty = document.createElement('style'); sty.textContent = '#tlBell .n{display:none !important}'; document.head.appendChild(sty);
+  var badge = el('span', 'display:none;position:absolute;top:-4px;right:-4px;background:#ff1f1f;color:#fff;border-radius:10px;font-size:11px;padding:1px 5px');
+  var panel = el('div', 'display:none;position:fixed;top:70px;right:8px;width:min(320px,calc(100vw - 16px));max-height:65vh;overflow:auto;background:#111;color:#fff;border:1px solid #444;border-radius:10px;padding:12px;z-index:' + Z + ';text-align:left;font-size:.85rem'); panel.id = 'tlNotif';
+  document.body.appendChild(panel);
+  function seenKey() { return 'tlNSeen:' + user.uid; }
+  function merge() { items = A.concat(B); items.sort(function (x, y) { return (y.time ? y.time.seconds : 9e9) - (x.time ? x.time.seconds : 9e9); }); }
+  function unread() { var s = +localStorage.getItem(seenKey()) || 0; return items.filter(function (c) { return c.time && c.time.seconds * 1000 > s; }).length; }
+  function drawBadge() {
+    var bell = document.getElementById('tlBell'); if (!bell) return;
+    if (!badge.parentNode) bell.appendChild(badge);
+    var n = user ? unread() : 0; badge.textContent = n; badge.style.display = n ? 'block' : 'none';
+  }
+  function go(postId) {
+    panel.style.display = 'none'; location.hash = '#post-' + postId;
+    var t = document.getElementById('post-' + postId);
+    if (t) { t.scrollIntoView({ block: 'center' }); t.style.outline = '2px solid #ff1f1f'; setTimeout(function () { t.style.outline = ''; }, 2500); }
+    else alert('That post is no longer there.');
+  }
+  function replyBox(d, pid, toUid) {
+    if (d.querySelector('.tlRB')) return;
+    var r = el('div', 'display:flex;gap:6px;margin-top:6px'); r.className = 'tlRB';
+    var inp = el('input', 'flex:1;min-width:0;padding:6px;background:#000;color:#fff;border:1px solid #444'); inp.maxLength = 300; inp.placeholder = 'Write a reply';
+    var s = btn('Send');
+    s.onclick = function () {
+      var t = inp.value.trim(); if (!t) return;
+      db.collection('notifs').add({ to: toUid, from: user.uid, fromName: user.displayName || 'Someone', postId: pid || '', text: t.slice(0, 300), type: 'reply', time: firebase.firestore.FieldValue.serverTimestamp() })
+        .then(function () { r.remove(); }).catch(function () { inp.placeholder = 'Could not send'; });
+    };
+    r.appendChild(inp); r.appendChild(s); d.appendChild(r); inp.focus();
+  }
+  function drawPanel() {
+    panel.innerHTML = '';
+    panel.appendChild(el('div', 'letter-spacing:2px;text-transform:uppercase;font-size:.7rem;opacity:.7;margin-bottom:8px', 'Notifications'));
+    if (!items.length) { panel.appendChild(el('p', 'opacity:.6', 'Nothing yet.')); return; }
+    items.forEach(function (c) {
+      var d = el('div', 'padding:8px 0;border-top:1px solid #222');
+      var what = c.kind === 'mention' ? 'mentioned you' : (c.type === 'reply' ? 'replied to you' : 'commented on your post');
+      var p = el('p', 'margin:0 0 6px;word-wrap:break-word');
+      p.appendChild(el('b', '', (c.fromName || c.name || 'Someone') + ' ')); p.appendChild(document.createTextNode(what + ': ' + c.text)); d.appendChild(p);
+      var row = el('div', 'display:flex;gap:6px;flex-wrap:wrap');
+      var pid = c.postId || '';
+      if (pid) { var v = btn('View post'); v.onclick = function () { go(pid); }; row.appendChild(v); }
+      var toUid = c.from || c.uid;
+      if (toUid && toUid !== user.uid) { var r = btn('Reply'); r.onclick = function () { replyBox(d, pid, toUid); }; row.appendChild(r); }
+      if (c.kind !== 'mention') { var x = btn('Dismiss'); x.onclick = function () { db.collection('notifs').doc(c.id).delete(); }; row.appendChild(x); }
+      d.appendChild(row); panel.appendChild(d);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#tlBell') : null;
+    if (b) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      ['tlBellPanel', 'tlMailPanel'].forEach(function (id) { var o = document.getElementById(id); if (o) o.style.display = 'none'; });
+      var open = panel.style.display === 'block';
+      panel.style.display = open ? 'none' : 'block';
+      if (!open && user) { drawPanel(); localStorage.setItem(seenKey(), String(Date.now())); setTimeout(drawBadge, 50); }
+      return;
+    }
+    if (panel.style.display === 'block' && !panel.contains(e.target)) panel.style.display = 'none';
+  }, true);
+  ready(function () {
+    db = firebase.firestore();
+    setInterval(drawBadge, 1000);
+    firebase.auth().onAuthStateChanged(function (u) {
+      unsubs.forEach(function (f) { f(); }); unsubs = []; user = u; A = []; B = []; items = [];
+      if (!u) { panel.style.display = 'none'; drawBadge(); return; }
+      unsubs.push(db.collection('notifs').where('to', '==', u.uid).onSnapshot(function (s) {
+        A = []; s.forEach(function (d) { var o = d.data(); o.id = d.id; A.push(o); }); merge(); drawBadge(); if (panel.style.display === 'block') drawPanel();
+      }));
+      unsubs.push(db.collection('comments').where('mentions', 'array-contains', handle(u)).onSnapshot(function (s) {
+        B = []; s.forEach(function (d) { var o = d.data(); o.id = d.id; if (o.uid !== u.uid) { o.kind = 'mention'; B.push(o); } }); merge(); drawBadge(); if (panel.style.display === 'block') drawPanel();
+      }));
     });
   });
 })();
