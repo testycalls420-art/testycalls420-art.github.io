@@ -2400,6 +2400,20 @@ $js = @'
   window.addEventListener('resize', stack);
 })();
 </script>
+<script>
+(function () {
+  function fix() {
+    document.querySelectorAll('.tab-card').forEach(function (c) {
+      var t = c.querySelector('h3'), i = c.querySelector('img');
+      if (t && i && t.textContent.trim() === 'Pants' && (i.getAttribute('src') || '').indexOf('images/clothing/pants.svg') !== 0) {
+        i.src = 'images/clothing/pants.svg?v=25';
+      }
+    });
+  }
+  setInterval(fix, 700);
+  fix();
+})();
+</script>
 </body>
 </html>
 
