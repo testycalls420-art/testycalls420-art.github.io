@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TruthLess</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="tl-extras.css?v=23">
+<link rel="stylesheet" href="tl-extras.css?v=36">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
 </head>
@@ -1817,7 +1817,7 @@ Copy-Item tl-extras.css _backup\tl-extras.css.pre-editprofile.bak
 $css = [IO.File]::ReadAllText("$PWD\tl-extras.css")
 [IO.File]::WriteAllText("$PWD\tl-extras.css", $css + "`n#tlBio textarea{display:none !important}`n#tlBio>div>button:first-child{display:none !important}`n", (New-Object Text.UTF8Encoding $false))
 $h = [IO.File]::ReadAllText("$PWD\index.html")
-$h = [regex]::Replace($h, 'tl-extras\.css\?v=\d+', 'tl-extras.css?v=23')
+$h = [regex]::Replace($h, 'tl-extras\.css\?v=\d+', 'tl-extras.css?v=36')
 $js = @'
 <script>
 (function () {
@@ -2413,6 +2413,23 @@ $js = @'
   setInterval(fix, 700);
   fix();
 })();
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var d = e.target.closest ? e.target.closest('.dot') : null;
+  if (!d) return;
+  var name = (d.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  setTimeout(function () {
+    var root = d.closest('.card') || d.closest('#modal') || document;
+    var img = root.querySelector('.img img, #mImg');
+    if (!img) return;
+    var src = img.getAttribute('src') || '';
+    if (src.indexOf('images/clothing/') !== 0) return;
+    var base = src.replace(/\.svg(\?.*)?$/, '').split('--')[0];
+    img.src = base + '--' + name + '.svg?t=' + Date.now();
+    if (img.parentElement) img.parentElement.style.background = '#111';
+  }, 50);
+}, true);
 </script>
 </body>
 </html>

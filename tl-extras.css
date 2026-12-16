@@ -73,3 +73,9 @@ img,svg,video{max-width:100%}
 #tlBio>div>button:first-child{display:none !important}
 
 button[title="Reels"]{left:14px !important;right:auto !important;bottom:186px !important}
+
+/* TL-NOOVERLAY */
+.card::before,.card::after,.card .img::before,.card .img::after,.m-img::before,.m-img::after,#mBox::before,#mBox::after{content:none !important;display:none !important;background:none !important}
+.card .img,#mBox{filter:none !important;mix-blend-mode:normal !important;opacity:1 !important}
+.card .img img,#mBox img{filter:none !important;mix-blend-mode:normal !important;opacity:1 !important;visibility:visible !important}
+.card .img>*:not(img):not(.tl-stock),#mBox>*:not(img):not(.tl-stock){display:none !important}
