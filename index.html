@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TruthLess</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="tl-extras.css?v=21">
+<link rel="stylesheet" href="tl-extras.css?v=22">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
 </head>
@@ -1828,7 +1828,7 @@ Copy-Item tl-extras.css _backup\tl-extras.css.pre-editprofile.bak
 $css = [IO.File]::ReadAllText("$PWD\tl-extras.css")
 [IO.File]::WriteAllText("$PWD\tl-extras.css", $css + "`n#tlBio textarea{display:none !important}`n#tlBio>div>button:first-child{display:none !important}`n", (New-Object Text.UTF8Encoding $false))
 $h = [IO.File]::ReadAllText("$PWD\index.html")
-$h = [regex]::Replace($h, 'tl-extras\.css\?v=\d+', 'tl-extras.css?v=21')
+$h = [regex]::Replace($h, 'tl-extras\.css\?v=\d+', 'tl-extras.css?v=22')
 $js = @'
 <script>
 (function () {
