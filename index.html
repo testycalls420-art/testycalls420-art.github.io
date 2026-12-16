@@ -1385,11 +1385,10 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
 </script>
 <script>
 (function () {
-  function card() { var x = document.getElementById('plHead'); return x ? x.parentElement : null; }
+  function S(e, o) { if (!e) return; for (var k in o) e.style.setProperty(k, o[k], 'important'); }
   function stack() {
-    var d = document.getElementById('tlDisc'), c = card();
-    if (d) { d.style.setProperty('position', 'fixed', 'important'); d.style.setProperty('left', '14px', 'important'); d.style.setProperty('bottom', '128px', 'important'); d.style.setProperty('top', 'auto', 'important'); d.style.setProperty('transform', 'none', 'important'); d.style.setProperty('z-index', '2147482000', 'important'); }
-    if (c) { c.style.setProperty('position', 'fixed', 'important'); c.style.setProperty('left', '14px', 'important'); c.style.setProperty('bottom', '186px', 'important'); c.style.setProperty('top', 'auto', 'important'); c.style.setProperty('max-height', 'calc(100vh - 210px)', 'important'); c.style.setProperty('overflow', 'auto', 'important'); c.style.setProperty('max-width', 'calc(100vw - 28px)', 'important'); c.style.setProperty('z-index', '2147482000', 'important'); }
+    S(document.getElementById('plDisc'), { position: 'fixed', left: '14px', bottom: '128px', top: 'auto', transform: 'none', 'z-index': '2147482000' });
+    S(document.getElementById('plPanel'), { position: 'fixed', left: '14px', bottom: '186px', top: 'auto', 'max-height': 'calc(100vh - 210px)', 'overflow-y': 'auto', 'max-width': 'calc(100vw - 28px)', 'z-index': '2147482000' });
   }
   setInterval(stack, 500);
   window.addEventListener('resize', stack);
