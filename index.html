@@ -2193,6 +2193,54 @@ $js = @'
   });
 })();
 </script>
+<script>
+(function () {
+  var db, user = null, sent = [], unsub = null;
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  function el(t, css, txt) { var e = document.createElement(t); if (css) e.style.cssText = css; if (txt) e.textContent = txt; return e; }
+  function draw() {
+    var p = document.getElementById('tlNotif');
+    if (!p || !user) return;
+    var old = p.querySelector('.tlSent'); if (old) old.remove();
+    var w = el('div', 'margin-top:14px;padding-top:10px;border-top:1px solid #444'); w.className = 'tlSent';
+    w.appendChild(el('div', 'letter-spacing:2px;text-transform:uppercase;font-size:.7rem;opacity:.7;margin-bottom:8px', 'Sent by you'));
+    if (!sent.length) w.appendChild(el('p', 'opacity:.6;margin:0', 'Nothing sent.'));
+    sent.forEach(function (c) {
+      var d = el('div', 'padding:6px 0;border-top:1px solid #222');
+      d.appendChild(el('p', 'margin:0 0 4px;word-wrap:break-word', c.text));
+      var x = el('button', 'padding:3px 10px;background:none;color:#ff5a5a;border:1px solid #555;border-radius:6px;cursor:pointer;font-size:.7rem', 'Delete'); x.type = 'button';
+      x.onclick = function () { if (confirm('Delete this comment?')) db.collection('notifs').doc(c.id).delete(); };
+      d.appendChild(x); w.appendChild(d);
+    });
+    p.appendChild(w);
+  }
+  ready(function () {
+    db = firebase.firestore();
+    firebase.auth().onAuthStateChanged(function (u) {
+      if (unsub) { unsub(); unsub = null; }
+      user = u; sent = [];
+      if (!u) return;
+      unsub = db.collection('notifs').where('from', '==', u.uid).onSnapshot(function (s) {
+        sent = []; s.forEach(function (d) { var o = d.data(); o.id = d.id; sent.push(o); });
+        sent.sort(function (a, b) { return (b.time ? b.time.seconds : 9e9) - (a.time ? a.time.seconds : 9e9); });
+        draw();
+      });
+    });
+    setInterval(function () {
+      var p = document.getElementById('tlNotif');
+      if (p && p.style.display === 'block' && !p.querySelector('.tlSent')) draw();
+    }, 600);
+  });
+})();
+</script>
 </body>
 </html>
 
