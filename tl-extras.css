@@ -68,3 +68,6 @@ img,svg,video{max-width:100%}
   .modal-box,#modal>div{max-width:94vw !important;max-height:92vh !important;overflow:auto !important}
 }
 #tl-ctl{bottom:10px !important;left:14px !important}
+
+#tlBio textarea{display:none !important}
+#tlBio>div>button:first-child{display:none !important}

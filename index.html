@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TruthLess</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="tl-extras.css?v=18">
+<link rel="stylesheet" href="tl-extras.css?v=19">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
 </head>
@@ -1802,6 +1802,180 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
   ready(function () {
     db = firebase.firestore();
     firebase.auth().onAuthStateChanged(function (u) { user = u; });
+    setInterval(inject, 600);
+  });
+})();
+</script>
+<script>
+(function () {
+  var db, user = null, bio = '', pic = '', Z = 2147483700;
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  function el(t, css, txt) { var e = document.createElement(t); if (css) e.style.cssText = css; if (txt) e.textContent = txt; return e; }
+  function applyPic() {
+    if (!pic) return;
+    var a = document.querySelector('#tlAcct img'); if (a) a.src = pic;
+    var p = document.getElementById('tlPic'); if (p) p.src = pic;
+  }
+  function applyBio() {
+    var b = document.getElementById('tlBioShow'); if (b) b.textContent = bio || 'No bio yet.';
+  }
+  var ov = el('div', 'display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:' + Z + ';align-items:center;justify-content:center;padding:16px;box-sizing:border-box');
+  var card = el('div', 'background:#111;color:#fff;border:1px solid #444;border-radius:12px;padding:16px;width:min(380px,100%);text-align:center');
+  card.appendChild(el('h3', 'margin:0 0 12px;letter-spacing:2px;text-transform:uppercase;font-size:.9rem', 'Edit profile'));
+  var prev = el('img', 'width:96px;height:96px;border-radius:50%;object-fit:cover;background:#333;display:block;margin:0 auto 8px');
+  var file = el('input', 'display:none'); file.type = 'file'; file.accept = 'image/*';
+  var pickB = el('button', 'padding:6px 14px;background:none;color:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer;margin-bottom:12px', 'Add profile picture'); pickB.type = 'button';
+  var ta = el('textarea', 'width:100%;box-sizing:border-box;min-height:80px;padding:8px;background:#000;color:#fff;border:1px solid #444;resize:vertical;text-align:left'); ta.maxLength = 160; ta.placeholder = 'Edit your bio';
+  var msg = el('p', 'font-size:.75rem;margin:6px 0;opacity:.8');
+  var row = el('div', 'display:flex;gap:8px;justify-content:flex-end');
+  var cancel = el('button', 'padding:8px 14px;background:none;color:#fff;border:1px solid #444;border-radius:6px;cursor:pointer', 'Cancel'); cancel.type = 'button';
+  var save = el('button', 'padding:8px 18px;background:#fff;color:#000;border:0;border-radius:6px;cursor:pointer', 'Save'); save.type = 'button';
+  row.appendChild(cancel); row.appendChild(save);
+  [prev, pickB, file, ta, msg, row].forEach(function (x) { card.appendChild(x); });
+  ov.appendChild(card); document.body.appendChild(ov);
+  var newPic = '';
+  pickB.onclick = function () { file.click(); };
+  file.onchange = function () {
+    var f = file.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas'), S = 200; c.width = S; c.height = S;
+        var m = Math.min(im.width, im.height), sx = (im.width - m) / 2, sy = (im.height - m) / 2;
+        c.getContext('2d').drawImage(im, sx, sy, m, m, 0, 0, S, S);
+        newPic = c.toDataURL('image/jpeg', 0.8); prev.src = newPic;
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  cancel.onclick = function () { ov.style.display = 'none'; };
+  save.onclick = function () {
+    if (!user) return;
+    var data = { bio: ta.value.trim().slice(0, 160) };
+    if (newPic) data.customPhoto = newPic;
+    db.collection('users').doc(user.uid).set(data, { merge: true }).then(function () {
+      bio = data.bio; if (newPic) pic = newPic; newPic = '';
+      applyBio(); applyPic(); ov.style.display = 'none';
+    }).catch(function () { msg.textContent = 'Could not save, try again.'; });
+  };
+  function openEdit() { ta.value = bio; prev.src = pic || (user && user.photoURL) || ''; newPic = ''; msg.textContent = ''; ov.style.display = 'flex'; }
+  function inject() {
+    var a = document.getElementById('tlAcct'), b = document.getElementById('tlBio');
+    if (!a || a.style.display !== 'block' || !b || document.getElementById('tlEditBtn')) return;
+    var show = el('p', 'margin:6px 0 10px;opacity:.85;word-wrap:break-word', bio || 'No bio yet.'); show.id = 'tlBioShow';
+    b.parentNode.insertBefore(show, b);
+    var eb = el('button', 'padding:8px 16px;background:#fff;color:#000;border:0;border-radius:6px;cursor:pointer', 'Edit profile'); eb.type = 'button'; eb.id = 'tlEditBtn';
+    eb.onclick = openEdit;
+    var r = b.querySelector('div'); if (r) r.insertBefore(eb, r.firstChild);
+    applyPic();
+  }
+  ready(function () {
+    db = firebase.firestore();
+    firebase.auth().onAuthStateChanged(function (u) {
+      user = u; bio = ''; pic = '';
+      if (!u) return;
+      db.collection('users').doc(u.uid).get().then(function (s) {
+cd D:\truthless\testycalls420-art.github.io
+Copy-Item index.html _backup\index_html_pre-editprofile.bak
+Copy-Item tl-extras.css _backup\tl-extras.css.pre-editprofile.bak
+$css = [IO.File]::ReadAllText("$PWD\tl-extras.css")
+[IO.File]::WriteAllText("$PWD\tl-extras.css", $css + "`n#tlBio textarea{display:none !important}`n#tlBio>div>button:first-child{display:none !important}`n", (New-Object Text.UTF8Encoding $false))
+$h = [IO.File]::ReadAllText("$PWD\index.html")
+$h = [regex]::Replace($h, 'tl-extras\.css\?v=\d+', 'tl-extras.css?v=19')
+$js = @'
+<script>
+(function () {
+  var db, user = null, bio = '', pic = '', Z = 2147483700;
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  function el(t, css, txt) { var e = document.createElement(t); if (css) e.style.cssText = css; if (txt) e.textContent = txt; return e; }
+  function applyPic() {
+    if (!pic) return;
+    var a = document.querySelector('#tlAcct img'); if (a) a.src = pic;
+    var p = document.getElementById('tlPic'); if (p) p.src = pic;
+  }
+  function applyBio() {
+    var b = document.getElementById('tlBioShow'); if (b) b.textContent = bio || 'No bio yet.';
+  }
+  var ov = el('div', 'display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:' + Z + ';align-items:center;justify-content:center;padding:16px;box-sizing:border-box');
+  var card = el('div', 'background:#111;color:#fff;border:1px solid #444;border-radius:12px;padding:16px;width:min(380px,100%);text-align:center');
+  card.appendChild(el('h3', 'margin:0 0 12px;letter-spacing:2px;text-transform:uppercase;font-size:.9rem', 'Edit profile'));
+  var prev = el('img', 'width:96px;height:96px;border-radius:50%;object-fit:cover;background:#333;display:block;margin:0 auto 8px');
+  var file = el('input', 'display:none'); file.type = 'file'; file.accept = 'image/*';
+  var pickB = el('button', 'padding:6px 14px;background:none;color:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer;margin-bottom:12px', 'Add profile picture'); pickB.type = 'button';
+  var ta = el('textarea', 'width:100%;box-sizing:border-box;min-height:80px;padding:8px;background:#000;color:#fff;border:1px solid #444;resize:vertical;text-align:left'); ta.maxLength = 160; ta.placeholder = 'Edit your bio';
+  var msg = el('p', 'font-size:.75rem;margin:6px 0;opacity:.8');
+  var row = el('div', 'display:flex;gap:8px;justify-content:flex-end');
+  var cancel = el('button', 'padding:8px 14px;background:none;color:#fff;border:1px solid #444;border-radius:6px;cursor:pointer', 'Cancel'); cancel.type = 'button';
+  var save = el('button', 'padding:8px 18px;background:#fff;color:#000;border:0;border-radius:6px;cursor:pointer', 'Save'); save.type = 'button';
+  row.appendChild(cancel); row.appendChild(save);
+  [prev, pickB, file, ta, msg, row].forEach(function (x) { card.appendChild(x); });
+  ov.appendChild(card); document.body.appendChild(ov);
+  var newPic = '';
+  pickB.onclick = function () { file.click(); };
+  file.onchange = function () {
+    var f = file.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas'), S = 200; c.width = S; c.height = S;
+        var m = Math.min(im.width, im.height), sx = (im.width - m) / 2, sy = (im.height - m) / 2;
+        c.getContext('2d').drawImage(im, sx, sy, m, m, 0, 0, S, S);
+        newPic = c.toDataURL('image/jpeg', 0.8); prev.src = newPic;
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  cancel.onclick = function () { ov.style.display = 'none'; };
+  save.onclick = function () {
+    if (!user) return;
+    var data = { bio: ta.value.trim().slice(0, 160) };
+    if (newPic) data.customPhoto = newPic;
+    db.collection('users').doc(user.uid).set(data, { merge: true }).then(function () {
+      bio = data.bio; if (newPic) pic = newPic; newPic = '';
+      applyBio(); applyPic(); ov.style.display = 'none';
+    }).catch(function () { msg.textContent = 'Could not save, try again.'; });
+  };
+  function openEdit() { ta.value = bio; prev.src = pic || (user && user.photoURL) || ''; newPic = ''; msg.textContent = ''; ov.style.display = 'flex'; }
+  function inject() {
+    var a = document.getElementById('tlAcct'), b = document.getElementById('tlBio');
+    if (!a || a.style.display !== 'block' || !b || document.getElementById('tlEditBtn')) return;
+    var show = el('p', 'margin:6px 0 10px;opacity:.85;word-wrap:break-word', bio || 'No bio yet.'); show.id = 'tlBioShow';
+    b.parentNode.insertBefore(show, b);
+    var eb = el('button', 'padding:8px 16px;background:#fff;color:#000;border:0;border-radius:6px;cursor:pointer', 'Edit profile'); eb.type = 'button'; eb.id = 'tlEditBtn';
+    eb.onclick = openEdit;
+    var r = b.querySelector('div'); if (r) r.insertBefore(eb, r.firstChild);
+    applyPic();
+  }
+  ready(function () {
+    db = firebase.firestore();
+    firebase.auth().onAuthStateChanged(function (u) {
+      user = u; bio = ''; pic = '';
+      if (!u) return;
+      db.collection('users').doc(u.uid).get().then(function (s) {
+        if (s.exists) { bio = s.data().bio || ''; pic = s.data().customPhoto || ''; }
+        applyBio(); applyPic(); setTimeout(applyPic, 1500);
+      });
+    });
     setInterval(inject, 600);
   });
 })();
