@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TruthLess</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="tl-extras.css?v=22">
+<link rel="stylesheet" href="tl-extras.css?v=23">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
 </head>
@@ -1389,7 +1389,7 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
   function S(e, o) { if (!e) return; for (var k in o) e.style.setProperty(k, o[k], 'important'); }
   function stack() {
     S(document.getElementById('plDisc'), { position: 'fixed', left: '14px', bottom: '128px', top: 'auto', transform: 'none', 'z-index': '2147482000' });
-    S(document.getElementById('plPanel'), { position: 'fixed', left: '14px', bottom: '186px', top: 'auto', 'max-height': 'calc(100vh - 210px)', 'overflow-y': 'auto', 'max-width': 'calc(100vw - 28px)', 'z-index': '2147482000' });
+    S(document.getElementById('plPanel'), { position: 'fixed', left: '14px', bottom: '244px', top: 'auto', 'max-height': 'calc(100vh - 270px)', 'overflow-y': 'auto', 'max-width': 'calc(100vw - 28px)', 'z-index': '2147482000' });
   }
   setInterval(stack, 500);
   window.addEventListener('resize', stack);
@@ -1828,7 +1828,7 @@ Copy-Item tl-extras.css _backup\tl-extras.css.pre-editprofile.bak
 $css = [IO.File]::ReadAllText("$PWD\tl-extras.css")
 [IO.File]::WriteAllText("$PWD\tl-extras.css", $css + "`n#tlBio textarea{display:none !important}`n#tlBio>div>button:first-child{display:none !important}`n", (New-Object Text.UTF8Encoding $false))
 $h = [IO.File]::ReadAllText("$PWD\index.html")
-$h = [regex]::Replace($h, 'tl-extras\.css\?v=\d+', 'tl-extras.css?v=22')
+$h = [regex]::Replace($h, 'tl-extras\.css\?v=\d+', 'tl-extras.css?v=23')
 $js = @'
 <script>
 (function () {
