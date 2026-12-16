@@ -153,7 +153,8 @@ const categories = [
   { title: "Hoodies", styles: ["Pullover Hoodie", "Zip-Up Hoodie", "Oversized Hoodie"] },
   { title: "Pants", styles: ["Joggers", "Straight Fit Pants", "Wide Leg Pants"] },
   { title: "Cargo Pants", styles: ["Relaxed Cargo", "Slim Cargo", "Baggy Cargo"] },
-  { title: "T-Shirts", styles: ["Oversized Boxy Tee", "Classic Crew Neck Tee", "Long Sleeve Tee"] }
+  { title: "T-Shirts", styles: ["Oversized Boxy Tee", "Classic Crew Neck Tee", "Long Sleeve Tee"] },
+  { title: "Button Ups", styles: ["Classic Button Up", "Oversized Button Up", "Short Sleeve Button Up"] }
 ];
 
 const modal = document.getElementById("modal");
@@ -197,7 +198,7 @@ typesView.querySelector(".back").addEventListener("click", () => {
 categories.forEach(cat => {
   const tab = document.createElement("div");
   tab.className = "tab-card";
-  tab.innerHTML = '<div class="img"><img src="' + ({"Hoodies":"images/clothing/hoodie.svg","Cargo Pants":"images/clothing/cargo.svg","T-Shirts":"images/clothing/tee.svg"}[cat.title] || "truthless-logo-white.png") + '" alt=""></div><h3>' + cat.title + '</h3><p class="view">View 3 styles &rarr;</p>';
+  tab.innerHTML = '<div class="img"><img src="' + ({"Button Ups":"images/clothing/button-up.svg","Hoodies":"images/clothing/hoodie.svg","Cargo Pants":"images/clothing/cargo.svg","T-Shirts":"images/clothing/tee.svg"}[cat.title] || "truthless-logo-white.png") + '" alt=""></div><h3>' + cat.title + '</h3><p class="view">View 3 styles &rarr;</p>';
   typesGrid.appendChild(tab);
 
   const view = document.createElement("div");
@@ -206,7 +207,7 @@ categories.forEach(cat => {
     '<button class="btn back">&larr; Back to Mark 1</button>' +
     '<h3 class="mark-title">TruthLess Mark 1 - ' + cat.title + '</h3>' +
     '<div class="grid">' +
-    cat.styles.map(s => '<div class="card"><div class="img"><img src="images/clothing/' + s.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.svg?v=14" alt=""></div><h3>' + s + '</h3><div class="swatches"></div></div>').join("") +
+    cat.styles.map(s => '<div class="card"><div class="img"><img src="images/clothing/' + s.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.svg?v=15" alt=""></div><h3>' + s + '</h3><div class="swatches"></div></div>').join("") +
     '</div>';
   views.appendChild(view);
 
@@ -229,7 +230,7 @@ function tlPaint(box, c) {
   if (src.indexOf("images/clothing/") !== 0) return false;
   const base = src.replace(/\.svg(\?.*)?$/, "").split("--")[0];
   box.style.background = "#111";
-  pic.src = base + "--" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".svg?v=14";
+  pic.src = base + "--" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".svg?v=15";
   return true;
 }
 function paint(box, c) { if (tlPaint(box, c)) return;
