@@ -1386,17 +1386,6 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
 </script>
 <script>
 (function () {
-  function S(e, o) { if (!e) return; for (var k in o) e.style.setProperty(k, o[k], 'important'); }
-  function stack() {
-    S(document.getElementById('plDisc'), { position: 'fixed', left: '14px', bottom: '128px', top: 'auto', transform: 'none', 'z-index': '2147482000' });
-    S(document.getElementById('plPanel'), { position: 'fixed', left: '14px', bottom: '244px', top: 'auto', 'max-height': 'calc(100vh - 270px)', 'overflow-y': 'auto', 'max-width': 'calc(100vw - 28px)', 'z-index': '2147482000' });
-  }
-  setInterval(stack, 500);
-  window.addEventListener('resize', stack);
-})();
-</script>
-<script>
-(function () {
   var db, user = null, unsubs = [], iFollow = {};
   function ready(cb) {
     if (window.firebase && firebase.apps && firebase.apps.length) {
@@ -2392,6 +2381,23 @@ $js = @'
     firebase.auth().onAuthStateChanged(function (u) { user = u; });
     setInterval(function () { inject(); btn = document.getElementById('tlVidBtn'); }, 600);
   });
+})();
+</script>
+<script>
+(function () {
+  function S(e, o) { if (!e) return; for (var k in o) e.style.setProperty(k, o[k], 'important'); }
+  function stack() {
+    var d = document.getElementById('plDisc'), p = document.getElementById('plPanel');
+    var rb = document.querySelector('button[title="Reels"]');
+    var size = d ? Math.round(d.getBoundingClientRect().width) || 44 : 44;
+    var gap = 12, base = 128;
+    S(d, { position: 'fixed', left: '14px', bottom: base + 'px', top: 'auto', transform: 'none', 'z-index': '2147482000' });
+    S(rb, { position: 'fixed', left: '14px', right: 'auto', top: 'auto', bottom: (base + size + gap) + 'px', width: size + 'px', height: size + 'px', 'font-size': Math.round(size * 0.42) + 'px', 'z-index': '2147482000' });
+    var pb = base + 2 * size + 2 * gap;
+    S(p, { position: 'fixed', left: '14px', bottom: pb + 'px', top: 'auto', 'max-height': 'calc(100vh - ' + (pb + 24) + 'px)', 'overflow-y': 'auto', 'max-width': 'calc(100vw - 28px)', 'z-index': '2147482000' });
+  }
+  setInterval(stack, 500);
+  window.addEventListener('resize', stack);
 })();
 </script>
 </body>
