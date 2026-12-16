@@ -988,14 +988,22 @@ document.addEventListener('error', function (e) {
     if (unsub) unsub();
     var list = document.getElementById('tlCList'); list.innerHTML = '';
     unsub = db.collection('comments').where('item', '==', name).onSnapshot(function (s) {
-      var a = []; s.forEach(function (d) { a.push(d.data()); });
+      var a = []; s.forEach(function (d) { var o = d.data(); o.id = d.id; a.push(o); });
       a.sort(function (x, y) { return (x.time ? x.time.seconds : 9e9) - (y.time ? y.time.seconds : 9e9); });
       list.innerHTML = '';
       if (!a.length) { var e = document.createElement('p'); e.style.opacity = '.6'; e.textContent = 'No comments yet.'; list.appendChild(e); }
       a.forEach(function (c) {
         var p = document.createElement('p'); p.style.margin = '0 0 6px';
         var b = document.createElement('b'); b.textContent = (c.name || 'Someone') + ': ';
-        p.appendChild(b); p.appendChild(document.createTextNode(c.text)); list.appendChild(p);
+        p.appendChild(b); p.appendChild(document.createTextNode(c.text));
+        var me = firebase.auth().currentUser;
+        if (me && c.id && (c.uid === me.uid || me.email === 'testycalls420@gmail.com')) {
+          var xb = document.createElement('button'); xb.type = 'button'; xb.textContent = ' \u22EE'; xb.title = 'Delete comment';
+          xb.style.cssText = 'background:none;border:0;color:#aaa;cursor:pointer;font-size:16px;margin-left:6px';
+          xb.onclick = function () { if (confirm('Delete this comment?')) db.collection('comments').doc(c.id).delete(); };
+          p.appendChild(xb);
+        }
+        list.appendChild(p);
       });
     });
   }
@@ -1109,7 +1117,7 @@ document.addEventListener('error', function (e) {
     row.appendChild(inp); row.appendChild(go); mp.appendChild(row);
     if (unsubMsgs) unsubMsgs();
     unsubMsgs = db.collection('messages').where('convo', '==', convoId(user.uid, x.uid)).onSnapshot(function (s) {
-      var a = []; s.forEach(function (d) { a.push(d.data()); });
+      var a = []; s.forEach(function (d) { var o = d.data(); o.id = d.id; a.push(o); });
       a.sort(function (p, q) { return (p.time ? p.time.seconds : 9e9) - (q.time ? q.time.seconds : 9e9); });
       log.innerHTML = '';
       if (!a.length) { var e = document.createElement('p'); e.style.opacity = '.6'; e.textContent = 'Say hi.'; log.appendChild(e); }
@@ -1228,6 +1236,19 @@ document.addEventListener('error', function (e) {
         menu.className = 'tlMenu';
         c.appendChild(dots); c.appendChild(menu);
       }
+      if (x.kind === 'comment' && user && user.email === 'testycalls420@gmail.com' && x.d.id) {
+        c.style.position = 'relative';
+        var cd = document.createElement('button'); cd.type = 'button'; cd.textContent = '\u22EE'; cd.title = 'More';
+        cd.style.cssText = 'position:absolute;top:8px;right:8px;background:none;border:0;color:#aaa;font-size:20px;line-height:1;cursor:pointer;padding:2px 8px';
+        var cm = document.createElement('div'); cm.className = 'tlMenu';
+        cm.style.cssText = 'display:none;position:absolute;top:34px;right:8px;background:#000;border:1px solid #444;border-radius:8px;z-index:5;overflow:hidden';
+        var cx = document.createElement('button'); cx.type = 'button'; cx.textContent = 'Delete comment';
+        cx.style.cssText = 'display:block;background:none;border:0;color:#ff5a5a;padding:8px 16px;cursor:pointer;font-size:.8rem;white-space:nowrap';
+        cx.onclick = function () { if (confirm('Delete this comment?')) db.collection('comments').doc(x.d.id).delete(); };
+        cm.appendChild(cx);
+        cd.onclick = function (ev) { ev.stopPropagation(); var op = cm.style.display === 'block'; document.querySelectorAll('#tlFeedList .tlMenu').forEach(function (m) { m.style.display = 'none'; }); cm.style.display = op ? 'none' : 'block'; };
+        c.appendChild(cd); c.appendChild(cm);
+      }
       list.appendChild(c);
     });
   }
@@ -1256,7 +1277,7 @@ document.addEventListener('error', function (e) {
       posts = []; s.forEach(function (d) { posts.push({ id: d.id, d: d.data() }); }); draw();
     });
     db.collection('comments').onSnapshot(function (s) {
-      comments = []; s.forEach(function (d) { comments.push(d.data()); }); draw();
+      comments = []; s.forEach(function (d) { var o = d.data(); o.id = d.id; comments.push(o); }); draw();
     });
     firebase.auth().onAuthStateChanged(function (u) { user = u; gate(); draw(); });
   });
