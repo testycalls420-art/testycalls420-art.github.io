@@ -1087,7 +1087,7 @@ document.addEventListener('error', function (e) {
     others.forEach(function (x) {
       var r = document.createElement('div');
       r.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #222;cursor:pointer';
-      var im = document.createElement('img'); im.src = x.photo || ''; im.style.cssText = 'width:32px;height:32px;border-radius:50%;object-fit:cover;background:#333';
+      var im = document.createElement('img'); im.src = x.customPhoto || x.photo || ''; im.style.cssText = 'width:32px;height:32px;border-radius:50%;object-fit:cover;background:#333';
       var nm = document.createElement('span'); nm.textContent = x.name || 'Someone'; nm.style.flex = '1';
       r.appendChild(im); r.appendChild(nm);
       if (unread[x.uid]) { var d = document.createElement('span'); d.textContent = unread[x.uid]; d.style.cssText = 'background:#ff1f1f;border-radius:10px;padding:1px 6px;font-size:.7rem'; r.appendChild(d); }
@@ -1438,7 +1438,7 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
     if (!others.length) { box.innerHTML = '<p style="opacity:.6">No one else yet.</p>'; return; }
     others.forEach(function (x) {
       var r = document.createElement('div'); r.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #222';
-      var im = document.createElement('img'); im.src = x.photo || ''; im.style.cssText = 'width:36px;height:36px;border-radius:50%;object-fit:cover;background:#333';
+      var im = document.createElement('img'); im.src = x.customPhoto || x.photo || ''; im.style.cssText = 'width:36px;height:36px;border-radius:50%;object-fit:cover;background:#333';
       var nm = document.createElement('span'); nm.style.flex = '1'; nm.textContent = x.name || 'Someone';
       var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.style.cssText = 'margin:0;padding:6px 14px';
       var on = !!iFollow[x.uid]; b.textContent = on ? 'Unfollow' : 'Follow';
@@ -1504,7 +1504,7 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
     if (!others.length) { box.innerHTML = '<p style="opacity:.6">No one else yet.</p>'; return; }
     others.forEach(function (x) {
       var r = document.createElement('div'); r.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #222';
-      var im = document.createElement('img'); im.src = x.photo || ''; im.style.cssText = 'width:36px;height:36px;border-radius:50%;object-fit:cover;background:#333';
+      var im = document.createElement('img'); im.src = x.customPhoto || x.photo || ''; im.style.cssText = 'width:36px;height:36px;border-radius:50%;object-fit:cover;background:#333';
       var nm = document.createElement('span'); nm.style.flex = '1'; nm.textContent = x.name || 'Someone';
       var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.style.cssText = 'margin:0;padding:6px 14px';
       var on = !!iFollow[x.uid]; b.textContent = on ? 'Unfollow' : 'Follow';
