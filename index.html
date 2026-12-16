@@ -1219,9 +1219,9 @@ document.addEventListener('error', function (e) {
       var top = document.createElement('div'); top.style.cssText = 'display:flex;gap:8px;align-items:center;font-size:.8rem;opacity:.8;margin-bottom:6px';
       var nm = document.createElement('b'); nm.textContent = x.d.name || 'Someone'; top.appendChild(nm);
       if (x.kind === 'comment') { var tag = document.createElement('span'); tag.textContent = 'commented on ' + (x.d.item || 'an item'); tag.style.cssText = 'background:#222;padding:1px 8px;border-radius:10px'; top.appendChild(tag); }
-      var tm = document.createElement('span'); tm.style.marginLeft = 'auto'; tm.textContent = x.d.time ? ago(x.d.time.seconds) : 'now'; top.appendChild(tm);
+      
       c.appendChild(top);
-      var tx = document.createElement('div'); tx.style.cssText = 'word-wrap:break-word;white-space:pre-wrap'; tx.textContent = x.d.text; c.appendChild(tx);
+      var tx = document.createElement('div'); tx.style.cssText = 'word-wrap:break-word;white-space:pre-wrap'; tx.textContent = x.d.text; c.appendChild(tx); var tm = document.createElement('div'); tm.style.cssText = 'font-size:.7rem;opacity:.6;text-align:right;margin-top:6px'; tm.textContent = x.d.time ? ago(x.d.time.seconds) : 'now'; c.appendChild(tm);
       if (x.kind === 'post' && user && (x.d.uid === user.uid || user.email === 'testycalls420@gmail.com')) {
         c.style.position = 'relative';
         var dots = document.createElement('button'); dots.type = 'button'; dots.textContent = '\u22EE'; dots.title = 'More';
