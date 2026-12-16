@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TruthLess</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="tl-extras.css?v=17">
+<link rel="stylesheet" href="tl-extras.css?v=18">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
 </head>
@@ -1385,18 +1385,14 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
 </script>
 <script>
 (function () {
-  var lift = 0;
-  function fit() {
-    var d = document.getElementById('tlDisc'), b = document.getElementById('tlSongBtn');
-    if (!d || !b) return;
-    var room = window.innerHeight - 64;
-    var bottom = b.getBoundingClientRect().bottom;
-    if (bottom > room) { lift += Math.ceil(bottom - room); }
-    else if (lift > 0 && bottom < room - 40) { lift = Math.max(0, lift - Math.floor(room - 40 - bottom)); }
-    d.style.setProperty('transform', 'translateY(' + (-lift) + 'px)', 'important');
+  function card() { var x = document.getElementById('plHead'); return x ? x.parentElement : null; }
+  function stack() {
+    var d = document.getElementById('tlDisc'), c = card();
+    if (d) { d.style.setProperty('position', 'fixed', 'important'); d.style.setProperty('left', '14px', 'important'); d.style.setProperty('bottom', '128px', 'important'); d.style.setProperty('top', 'auto', 'important'); d.style.setProperty('transform', 'none', 'important'); d.style.setProperty('z-index', '2147482000', 'important'); }
+    if (c) { c.style.setProperty('position', 'fixed', 'important'); c.style.setProperty('left', '14px', 'important'); c.style.setProperty('bottom', '186px', 'important'); c.style.setProperty('top', 'auto', 'important'); c.style.setProperty('max-height', 'calc(100vh - 210px)', 'important'); c.style.setProperty('overflow', 'auto', 'important'); c.style.setProperty('max-width', 'calc(100vw - 28px)', 'important'); c.style.setProperty('z-index', '2147482000', 'important'); }
   }
-  window.addEventListener('resize', function () { lift = 0; });
-  setInterval(fit, 700);
+  setInterval(stack, 500);
+  window.addEventListener('resize', stack);
 })();
 </script>
 </body>
