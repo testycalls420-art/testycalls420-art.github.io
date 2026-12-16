@@ -2031,6 +2031,33 @@ $js = @'
   });
 })();
 </script>
+<script>
+(function () {
+  function out() {
+    if (!window.firebase || !firebase.auth) return;
+    firebase.auth().signOut().then(function () {
+      var a = document.getElementById('tlAcct'); if (a) a.style.display = 'none';
+      var s = document.getElementById('tlSet'); if (s) s.style.display = 'none';
+    });
+  }
+  function mk(css) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Sign out'; b.className = 'tlSignOut';
+    b.style.cssText = css; b.onclick = out; return b;
+  }
+  function inject() {
+    var s = document.getElementById('tlSet');
+    if (s && !s.querySelector('.tlSignOut')) {
+      s.appendChild(mk('display:block;width:100%;margin-top:10px;padding:8px;background:none;border:1px solid #ff5a5a;color:#ff5a5a;border-radius:6px;cursor:pointer'));
+    }
+    var a = document.getElementById('tlAcct');
+    if (a && a.style.display === 'block' && !a.querySelector('.tlSignOut')) {
+      var box = a.querySelector('div');
+      if (box) box.appendChild(mk('display:block;margin:24px auto 10px;padding:8px 20px;background:none;border:1px solid #ff5a5a;color:#ff5a5a;border-radius:6px;cursor:pointer'));
+    }
+  }
+  setInterval(inject, 600);
+})();
+</script>
 </body>
 </html>
 
