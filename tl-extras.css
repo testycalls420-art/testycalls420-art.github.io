@@ -79,3 +79,4 @@ button[title="Reels"]{left:14px !important;right:auto !important;bottom:186px !i
 .card .img,#mBox{filter:none !important;mix-blend-mode:normal !important;opacity:1 !important}
 .card .img img,#mBox img{filter:none !important;mix-blend-mode:normal !important;opacity:1 !important;visibility:visible !important}
 .card .img>*:not(img):not(.tl-stock),#mBox>*:not(img):not(.tl-stock){display:none !important}
+.card .img,#mBox,.m-img{background:#000 !important}
