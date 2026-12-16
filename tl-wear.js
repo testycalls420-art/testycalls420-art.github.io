@@ -1,5 +1,5 @@
-﻿(function(){
-var KEY={'black':'black','dark blue':'dark-blue','dark red':'dark-red','grey':'grey','beige':'beige'};
+(function(){
+var KEY={'black':'black','dark blue':'dark-blue','dark red':'dark-red','grey':'grey','beige':'beige','white':'white'};
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function setPic(box,name,col){
  var img=box.querySelector('img');if(!img||!name)return;
