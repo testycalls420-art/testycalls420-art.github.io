@@ -2031,55 +2031,6 @@ $js = @'
   });
 })();
 </script>
-<script>
-(function () {
-  var db, user = null;
-  function ready(cb) {
-    if (window.firebase && firebase.apps && firebase.apps.length) {
-      if (firebase.firestore) { cb(); return; }
-      var s = document.createElement('script');
-      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
-      s.onload = cb; document.head.appendChild(s); return;
-    }
-    setTimeout(function () { ready(cb); }, 500);
-  }
-  var file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.style.display = 'none';
-  document.body.appendChild(file);
-  file.onchange = function () {
-    var f = file.files[0]; file.value = ''; if (!f || !user) return;
-    var r = new FileReader();
-    r.onload = function () {
-      var im = new Image();
-      im.onload = function () {
-        var M = 900, k = Math.min(1, M / Math.max(im.width, im.height));
-        var c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-        var data = c.toDataURL('image/jpeg', 0.72);
-        var cap = prompt('Caption (optional)') || '';
-        db.collection('media').add({ uid: user.uid, name: user.displayName || 'Someone', url: data, kind: 'image', caption: cap.slice(0, 200), time: firebase.firestore.FieldValue.serverTimestamp() })
-          .then(function () { alert('Posted'); })
-          .catch(function () { alert('Could not post. Check that the new Firebase rules are published.'); });
-      };
-      im.src = r.result;
-    };
-    r.readAsDataURL(f);
-  };
-  function inject() {
-    var b = document.getElementById('tlBio');
-    if (!b || document.getElementById('tlUpBtn')) return;
-    var row = b.querySelector('div'); if (!row) return;
-    var u = document.createElement('button'); u.id = 'tlUpBtn'; u.type = 'button'; u.textContent = 'Upload photo';
-    u.style.cssText = 'padding:8px 16px;background:none;color:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer';
-    u.onclick = function () { file.click(); };
-    row.appendChild(u);
-  }
-  ready(function () {
-    db = firebase.firestore();
-    firebase.auth().onAuthStateChanged(function (u) { user = u; });
-    setInterval(inject, 600);
-  });
-})();
-</script>
 </body>
 </html>
 
