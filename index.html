@@ -1394,6 +1394,72 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
   window.addEventListener('resize', stack);
 })();
 </script>
+<script>
+(function () {
+  var db, user = null, unsubs = [], iFollow = {};
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  var ov = document.createElement('div'); ov.id = 'tlAcct';
+  ov.style.cssText = 'display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#fff;z-index:2147483500;overflow:auto;padding:20px;box-sizing:border-box;text-align:center';
+  document.body.appendChild(ov);
+  function stop() { unsubs.forEach(function (f) { f(); }); unsubs = []; }
+  function close() { stop(); ov.style.display = 'none'; }
+  function stat(id, label) { return '<div style="min-width:80px"><div id="' + id + '" style="font-size:1.6rem;font-weight:bold">0</div><div style="font-size:.7rem;letter-spacing:2px;text-transform:uppercase;opacity:.7">' + label + '</div></div>'; }
+  function open() {
+    ov.innerHTML = '<button id="tlAcctX" type="button" class="btn" style="position:absolute;top:14px;right:14px;margin:0;padding:8px 14px">Close</button>'
+      + '<div style="max-width:520px;margin:50px auto 0">'
+      + '<img src="' + (user.photoURL || '') + '" style="width:96px;height:96px;border-radius:50%;object-fit:cover;background:#333">'
+      + '<h2 style="margin:12px 0 4px">' + (user.displayName || 'Someone').replace(/</g, '') + '</h2>'
+      + '<div style="display:flex;gap:28px;justify-content:center;margin:18px 0 26px">' + stat('tlAP', 'Posts') + stat('tlAF', 'Followers') + stat('tlAG', 'Following') + '</div>'
+      + '<h3 style="letter-spacing:3px;text-transform:uppercase;font-size:.8rem;text-align:left">People</h3><div id="tlAPeople" style="text-align:left"></div></div>';
+    ov.style.display = 'block';
+    document.getElementById('tlAcctX').onclick = close;
+    stop();
+    var uid = user.uid;
+    unsubs.push(db.collection('posts').where('uid', '==', uid).onSnapshot(function (s) { document.getElementById('tlAP').textContent = s.size; }));
+    unsubs.push(db.collection('follows').where('to', '==', uid).onSnapshot(function (s) { document.getElementById('tlAF').textContent = s.size; }));
+    unsubs.push(db.collection('follows').where('from', '==', uid).onSnapshot(function (s) {
+      document.getElementById('tlAG').textContent = s.size;
+      iFollow = {}; s.forEach(function (d) { iFollow[d.data().to] = true; }); drawPeople();
+    }));
+    unsubs.push(db.collection('users').onSnapshot(function (s) { window.tlAUsers = []; s.forEach(function (d) { window.tlAUsers.push(d.data()); }); drawPeople(); }));
+  }
+  function drawPeople() {
+    var box = document.getElementById('tlAPeople'); if (!box || !user) return;
+    box.innerHTML = '';
+    var others = (window.tlAUsers || []).filter(function (x) { return x.uid !== user.uid; });
+    if (!others.length) { box.innerHTML = '<p style="opacity:.6">No one else yet.</p>'; return; }
+    others.forEach(function (x) {
+      var r = document.createElement('div'); r.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #222';
+      var im = document.createElement('img'); im.src = x.photo || ''; im.style.cssText = 'width:36px;height:36px;border-radius:50%;object-fit:cover;background:#333';
+      var nm = document.createElement('span'); nm.style.flex = '1'; nm.textContent = x.name || 'Someone';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.style.cssText = 'margin:0;padding:6px 14px';
+      var on = !!iFollow[x.uid]; b.textContent = on ? 'Unfollow' : 'Follow';
+      b.onclick = function () {
+        var ref = db.collection('follows').doc(user.uid + '_' + x.uid);
+        if (on) ref.delete(); else ref.set({ from: user.uid, to: x.uid, time: firebase.firestore.FieldValue.serverTimestamp() });
+      };
+      r.appendChild(im); r.appendChild(nm); r.appendChild(b); box.appendChild(r);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var p = e.target && e.target.closest ? e.target.closest('#tlProfile, #tlPicWrap') : null;
+    if (!p || !user || !db) return;
+    e.preventDefault(); e.stopImmediatePropagation(); open();
+  }, true);
+  ready(function () {
+    db = firebase.firestore();
+    firebase.auth().onAuthStateChanged(function (u) { user = u; if (!u) close(); });
+  });
+})();
+</script>
 </body>
 </html>
 
