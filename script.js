@@ -1,4 +1,4 @@
-﻿const phone = "27681931776";
+const phone = "27681931776";
 
 const PF_SITE = "https://testycalls420-art.github.io/";
 const PRICES = {
@@ -13,7 +13,7 @@ const colours = [
   { name: "Dark Blue", hex: "#12203f", logo: "truthless-logo-white.png" },
   { name: "Dark Red", hex: "#5c0f16", logo: "truthless-logo-white.png" },
   { name: "Grey", hex: "#6e6e6e", logo: "truthless-logo-white.png" },
-  { name: "Beige", hex: "#d8c8a8", logo: "truthless-logo-black.png" }
+  { name: "White", hex: "#f2f2f2", logo: "truthless-logo-black.png" }
 ];
 
 const categories = [
