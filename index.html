@@ -1236,7 +1236,7 @@ document.addEventListener('error', function (e) {
         menu.className = 'tlMenu';
         c.appendChild(dots); c.appendChild(menu);
       }
-      if (x.kind === 'comment' && user && user.email === 'testycalls420@gmail.com' && x.d.id) {
+      if (x.kind === 'comment' && user && (x.d.uid === user.uid || user.email === 'testycalls420@gmail.com') && x.d.id) {
         c.style.position = 'relative';
         var cd = document.createElement('button'); cd.type = 'button'; cd.textContent = '\u22EE'; cd.title = 'More';
         cd.style.cssText = 'position:absolute;top:8px;right:8px;background:none;border:0;color:#aaa;font-size:20px;line-height:1;cursor:pointer;padding:2px 8px';
