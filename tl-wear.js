@@ -4,7 +4,7 @@ function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-
 function setPic(box,name,col){
  var img=box.querySelector('img');if(!img||!name)return;
  var url='images/wear/'+slug(name)+'--'+(KEY[(col||'black').toLowerCase()]||'black')+'.svg';
- if(img.getAttribute('src')!==url)img.setAttribute('src',url);
+ if(img.dataset.tlurl===url)return;if(img.getAttribute('src')!==url)img.setAttribute('src',url);
 }
 function all(){
  var n=document.getElementById('mName'),c=document.getElementById('mColour'),b=document.getElementById('mBox');
