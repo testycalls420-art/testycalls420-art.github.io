@@ -34,7 +34,7 @@
       return true;
     }
     if (mode !== 'random' && ok(mode)) return mode;
-    var o = PAL.filter(ok);
+    var o = PAL.filter(ok); if (/(pants|cargo|joggers)/.test(src) && mode === 'random') { o = o.filter(function (c) { return c !== PAL[2]; }); }
     return o[Math.floor(Math.random() * o.length)];
   }
   function apply(img) {
