@@ -1682,6 +1682,59 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
   });
 })();
 </script>
+<script>
+(function () {
+  var db, A = [], B = [], err = '';
+  function ready(cb) {
+    if (window.firebase && firebase.apps && firebase.apps.length) {
+      if (firebase.firestore) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      s.onload = cb; document.head.appendChild(s); return;
+    }
+    setTimeout(function () { ready(cb); }, 500);
+  }
+  function el(t, css, txt) { var e = document.createElement(t); if (css) e.style.cssText = css; if (txt) e.textContent = txt; return e; }
+  function kindOf(u) {
+    if (/youtu\.be|youtube\.com/i.test(u)) return 'yt';
+    if (/soundcloud\.com/i.test(u)) return 'sc';
+    if (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(u)) return 'video';
+    if (/\.(mp3|wav|ogg|m4a|aac)(\?|$)/i.test(u)) return 'audio';
+    return 'image';
+  }
+  var g = el('section', 'position:relative;z-index:50;max-width:900px;margin:40px auto;padding:0 12px;color:#fff;clear:both'); g.id = 'tlGrid';
+  g.appendChild(el('h2', 'letter-spacing:3px;text-transform:uppercase;font-size:1rem;margin:0 0 6px', 'All posts'));
+  var em = el('p', 'color:#ff5a5a;font-size:.8rem;margin:0 0 8px'); g.appendChild(em);
+  var box = el('div', 'display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px'); g.appendChild(box);
+  document.body.appendChild(g);
+  function tile(it) {
+    var t = el('div', 'position:relative;aspect-ratio:1/1;overflow:hidden;background:#111;border:1px solid #2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center');
+    var u = it.url, k = it.src === 'media' ? kindOf(u) : 'text', n;
+    if (k === 'image') { n = el('img', 'width:100%;height:100%;object-fit:cover'); n.src = u; t.appendChild(n); }
+    else if (k === 'video') { n = el('video', 'width:100%;height:100%;object-fit:cover'); n.src = u; n.muted = true; n.controls = true; n.playsInline = true; t.appendChild(n); }
+    else if (k === 'yt') { var m = u.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/); n = el('img', 'width:100%;height:100%;object-fit:cover'); n.src = m ? 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' : ''; t.appendChild(n); }
+    else if (k === 'sc' || k === 'audio') { t.appendChild(el('div', 'font-size:2.4rem', '\u266B')); if (k === 'audio') { var a = el('audio', 'position:absolute;bottom:0;left:0;width:100%'); a.src = u; a.controls = true; t.appendChild(a); } }
+    else { t.appendChild(el('div', 'padding:10px;font-size:.8rem;word-wrap:break-word;overflow:hidden;max-height:100%', it.text || '')); }
+    if (k !== 'text' && (it.url)) { t.style.cursor = 'pointer'; if (k !== 'video' && k !== 'audio') t.onclick = function () { window.open(u, '_blank'); }; }
+    var cap = el('div', 'position:absolute;left:0;right:0;bottom:0;padding:4px 6px;background:rgba(0,0,0,.6);font-size:.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis', (it.name || 'Someone') + (it.caption ? ': ' + it.caption : ''));
+    if (k !== 'audio') t.appendChild(cap);
+    return t;
+  }
+  function draw() {
+    em.textContent = err;
+    var all = A.concat(B);
+    all.sort(function (x, y) { return (y.time ? y.time.seconds : 9e9) - (x.time ? x.time.seconds : 9e9); });
+    box.innerHTML = '';
+    if (!all.length) { box.appendChild(el('p', 'opacity:.6', 'No posts yet.')); return; }
+    all.forEach(function (it) { box.appendChild(tile(it)); });
+  }
+  ready(function () {
+    db = firebase.firestore();
+    db.collection('media').onSnapshot(function (s) { A = []; s.forEach(function (d) { var o = d.data(); o.src = 'media'; A.push(o); }); draw(); }, function (e) { err = 'Media load failed: ' + e.code; draw(); });
+    db.collection('posts').onSnapshot(function (s) { B = []; s.forEach(function (d) { var o = d.data(); o.src = 'post'; B.push(o); }); draw(); }, function (e) { err = 'Posts load failed: ' + e.code; draw(); });
+  });
+})();
+</script>
 </body>
 </html>
 
