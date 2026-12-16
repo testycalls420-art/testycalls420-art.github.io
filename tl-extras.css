@@ -67,3 +67,4 @@ img,svg,video{max-width:100%}
   .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr)) !important}
   .modal-box,#modal>div{max-width:94vw !important;max-height:92vh !important;overflow:auto !important}
 }
+#tl-ctl{bottom:10px !important;left:14px !important}
