@@ -1298,16 +1298,38 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
     }
     setTimeout(function () { ready(cb); }, 500);
   }
-  var box = document.createElement('div'); box.id = 'tlSongC';
-  box.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #333;border-radius:8px;text-align:left;font-size:.8rem;color:#fff';
-  box.innerHTML = '<div style="letter-spacing:2px;text-transform:uppercase;font-size:.7rem;opacity:.7;margin-bottom:6px">Comment on song</div><div id="tlSCList" style="max-height:110px;overflow:auto"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="tlSCIn" maxlength="300" placeholder="Write a comment" style="flex:1;min-width:0;padding:6px;background:#111;color:#fff;border:1px solid #444"><button id="tlSCBtn" type="button" class="btn" style="margin:0;padding:6px 12px">Post</button></div><p id="tlSCMsg" style="font-size:.7rem;opacity:.7;margin:4px 0 0"></p>';
-  function mount() {
-    var f = document.getElementById('plFrame');
-    if (f && f.parentNode && !document.getElementById('tlSongC')) f.parentNode.insertBefore(box, f);
+  var btn = document.createElement('button'); btn.id = 'tlSongBtn'; btn.type = 'button'; btn.title = 'Comment on song';
+  btn.innerHTML = '&#128172;';
+  var panel = document.createElement('div'); panel.id = 'tlSongPanel';
+  panel.style.cssText = 'display:none;position:fixed;width:280px;background:#111;border:1px solid #444;border-radius:10px;padding:12px;z-index:2147483000;color:#fff;text-align:left;font-size:.8rem';
+  panel.innerHTML = '<div id="tlSCTitle" style="letter-spacing:2px;text-transform:uppercase;font-size:.7rem;opacity:.7;margin-bottom:6px">Comment on song</div><div id="tlSCList" style="max-height:150px;overflow:auto"></div><div style="display:flex;gap:6px;margin-top:8px"><input id="tlSCIn" maxlength="300" placeholder="Write a comment" style="flex:1;min-width:0;padding:6px;background:#000;color:#fff;border:1px solid #444"><button id="tlSCBtn" type="button" class="btn" style="margin:0;padding:6px 12px">Post</button></div><p id="tlSCMsg" style="font-size:.7rem;opacity:.7;margin:4px 0 0"></p>';
+  document.body.appendChild(panel);
+  function note() {
+    var all = document.querySelectorAll('button, div, span, a');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.id === 'tlSongBtn' || e.children.length > 1) continue;
+      if (e.textContent.trim() === '\u266B' || e.textContent.trim() === '\u266A' || e.textContent.trim() === '\u266C') {
+        var r = e.getBoundingClientRect();
+        if (r.width > 20 && r.width < 90) return e;
+      }
+    }
+    return document.getElementById('tlDisc') || null;
+  }
+  function place() {
+    var n = note(); if (!n) return;
+    var r = n.getBoundingClientRect();
+    var size = Math.round(r.width) || 48;
+    btn.style.cssText = 'position:fixed;z-index:2147483000;width:' + size + 'px;height:' + size + 'px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:#000;color:#fff;font-size:' + Math.round(size * 0.42) + 'px;cursor:pointer;left:' + Math.round(r.left) + 'px;top:' + Math.round(r.bottom + 10) + 'px';
+    if (!document.getElementById('tlSongBtn')) document.body.appendChild(btn);
+    var pr = btn.getBoundingClientRect();
+    panel.style.left = Math.max(8, Math.round(pr.right + 10)) + 'px';
+    panel.style.top = Math.round(pr.top) + 'px';
   }
   function listen(name) {
     if (unsub) { unsub(); unsub = null; }
     var list = document.getElementById('tlSCList'); if (!list) return;
+    document.getElementById('tlSCTitle').textContent = name && name !== 'Pick a song' ? name : 'Comment on song';
     list.innerHTML = '';
     if (!name || name === 'Pick a song') { var e0 = document.createElement('p'); e0.style.opacity = '.6'; e0.textContent = 'Pick a song to comment.'; list.appendChild(e0); return; }
     unsub = db.collection('comments').where('item', '==', name).onSnapshot(function (s) {
@@ -1330,20 +1352,30 @@ document.addEventListener('click', function () { document.querySelectorAll('#tlF
       });
     });
   }
-  document.addEventListener('click', function (e) {
-    if (!e.target || e.target.id !== 'tlSCBtn') return;
-    var inp = document.getElementById('tlSCIn'), msg = document.getElementById('tlSCMsg');
-    var u = firebase.auth().currentUser, t = inp.value.trim();
-    if (!u) { msg.textContent = 'Sign in to comment.'; return; }
-    if (!t || !cur || cur === 'Pick a song') return;
-    db.collection('comments').add({ item: cur, text: t.slice(0, 300), name: u.displayName || 'Someone', uid: u.uid, mentions: (t.match(/@\w+/g) || []).map(function (m) { return m.slice(1).toLowerCase(); }), time: firebase.firestore.FieldValue.serverTimestamp() })
-      .then(function () { inp.value = ''; msg.textContent = ''; })
-      .catch(function () { msg.textContent = 'Could not post, try again.'; });
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    place();
   });
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'tlSCBtn') {
+      var inp = document.getElementById('tlSCIn'), msg = document.getElementById('tlSCMsg');
+      var u = firebase.auth().currentUser, t = inp.value.trim();
+      if (!u) { msg.textContent = 'Sign in to comment.'; return; }
+      if (!t || !cur || cur === 'Pick a song') return;
+      db.collection('comments').add({ item: cur, text: t.slice(0, 300), name: u.displayName || 'Someone', uid: u.uid, mentions: (t.match(/@\w+/g) || []).map(function (m) { return m.slice(1).toLowerCase(); }), time: firebase.firestore.FieldValue.serverTimestamp() })
+        .then(function () { inp.value = ''; msg.textContent = ''; })
+        .catch(function () { msg.textContent = 'Could not post, try again.'; });
+      return;
+    }
+    if (panel.style.display === 'block' && !panel.contains(e.target) && e.target !== btn) panel.style.display = 'none';
+  });
+  window.addEventListener('resize', place);
+  window.addEventListener('scroll', place);
   ready(function () {
     db = firebase.firestore();
     setInterval(function () {
-      mount();
+      place();
       var n = document.getElementById('plNow');
       var name = n ? n.textContent.trim() : '';
       if (name !== cur) { cur = name; listen(cur); }
