@@ -1180,7 +1180,7 @@ document.addEventListener('error', function (e) {
     setTimeout(function () { ready(cb); }, 500);
   }
   var feed = document.createElement('section'); feed.id = 'tlFeed';
-  feed.style.cssText = 'max-width:640px;margin:30px auto;padding:0 16px;text-align:left;color:#fff';
+  feed.style.cssText = 'position:relative;z-index:50;max-width:640px;margin:30px auto;padding:0 16px;text-align:left;color:#fff;background:#000';
   feed.innerHTML = '<h2 style="letter-spacing:3px;text-transform:uppercase;font-size:1rem;margin:0 0 12px">Posts</h2>'
     + '<div id="tlPostBox" style="display:flex;gap:6px;margin-bottom:14px"><input id="tlPostIn" maxlength="500" placeholder="Write a post" style="flex:1;padding:10px;background:#111;color:#fff;border:1px solid #444"><button id="tlPostBtn" type="button" class="btn" style="margin:0;padding:10px 16px">Post</button></div>'
     + '<p id="tlPostMsg" style="font-size:.75rem;opacity:.7;margin:-8px 0 12px"></p><div id="tlFeedList"></div>';
