@@ -2302,8 +2302,43 @@ document.addEventListener('click', function (e) {
   }, 50);
 }, true);
 </script>
-</body>
+<div id="tl-order" style="position:fixed;bottom:16px;right:16px;z-index:99999;background:#111;color:#fff;border:1px solid #fff;padding:12px;font-family:sans-serif;width:220px;font-size:14px">
+<b>Order on WhatsApp</b><br><br>
+<select id="tlItem" style="width:100%"></select><br><br>
+<select id="tlSize" style="width:100%"><option>S</option><option>M</option><option>L</option><option>XL</option></select><br><br>
+<select id="tlColour" style="width:100%"><option>Black</option><option>White</option><option>Grey</option></select><br><br>
+<div id="tlPrice"></div><br>
+<button id="tlBuy" style="width:100%;padding:8px;background:#25D366;border:0;color:#000;font-weight:bold;cursor:pointer">Send order</button>
+</div>
+<script>
+(function(){
+  var PRICES = {
+    "Pullover Hoodie": 450,
+    "Zip-Up Hoodie": 480,
+    "Oversized Hoodie": 500,
+    "Joggers": 350,
+    "Slim Cargo": 420,
+    "T-Shirt": 220
+  };
+  var NUMBER = "27663210485";
+  var item = document.getElementById("tlItem");
+  Object.keys(PRICES).forEach(function(k){
+    var o = document.createElement("option"); o.textContent = k; item.appendChild(o);
+  });
+  function showPrice(){ document.getElementById("tlPrice").textContent = "Price: R" + PRICES[item.value]; }
+  item.onchange = showPrice; showPrice();
+  document.getElementById("tlBuy").onclick = function(){
+    var msg = "Hi TruthLess, I want to order:\n" +
+      "Item: " + item.value + "\n" +
+      "Size: " + document.getElementById("tlSize").value + "\n" +
+      "Colour: " + document.getElementById("tlColour").value + "\n" +
+      "Price: R" + PRICES[item.value];
+    window.open("https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  };
+})();
+</script></body>
 </html>
+
 
 
 
