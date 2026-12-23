@@ -44,7 +44,7 @@
     if (!/^images\/(wear|clothing)\/.+\.svg$/.test(base)) return;
     var c = pick(base);
     img.dataset.tlbase = base;
-    fetch(base + '?v=62').then(function (r) { return r.text(); }).then(function (t) {
+    fetch(base + '?v=63').then(function (r) { return r.text(); }).then(function (t) {
       if ((img.getAttribute('src') || '').split('?')[0] !== base) return;
       var n = t.replace(/(<[a-z]+ class="tl-trim"[^>]*? fill=")#[0-9a-fA-F]{6}/g, '$1' + c)
                .replace(/(<path class="tl-trims"[^>]*? stroke=")#[0-9a-fA-F]{6}/g, '$1' + c);
@@ -57,6 +57,7 @@
     var img = document.getElementById('mImg'); if (img) apply(img);
   }, 400);
 })();
+
 
 
 
